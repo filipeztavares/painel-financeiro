@@ -19,7 +19,7 @@ html.lb-demo body::after { content: 'DEMONSTRAÇÃO · valores fictícios'; posi
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Mulish:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" id="fonte-antiga" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Mulish:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: menu lateral fixo com módulos e submódulos; cada módulo mostra suas seções empilhadas. No celular o menu vira faixa rolável no topo. */
 :root {
@@ -492,7 +492,7 @@ td.fam-bar { min-width: 150px; }
 .score-peso { display: grid; gap: 4px; font-size: 12px; color: var(--muted); }
 .score-peso > span { display: flex; align-items: center; gap: 8px; }
 .score-peso-h { display: flex; align-items: center; gap: 6px; font-family: var(--f-head); font-size: 9.5px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: var(--faint); }
-.score-i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font: italic 600 10px/1 Georgia, serif; padding: 0; cursor: pointer; display: inline-grid; place-items: center; }
+.score-i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line); background: var(--panel); color: var(--muted); font: italic 600 10px/1 var(--f-head, system-ui, sans-serif); padding: 0; cursor: pointer; display: inline-grid; place-items: center; }
 .score-i:hover, .score-i.on { background: var(--accent); border-color: var(--accent); color: var(--panel); }
 .score-info { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--ink); background: var(--bg, rgba(0,0,0,.03)); border-radius: 6px; padding: 6px 8px; text-transform: none; letter-spacing: 0; font-weight: 400; }
 .score-info, .score-info * { white-space: normal; overflow-wrap: anywhere; }
@@ -813,7 +813,7 @@ tr.og td { font-weight: 700; background: var(--field); }
 th.sortable:hover { color: var(--accent); }
 th.sortable[data-sort="asc"]::after { content: " ▲"; color: var(--accent); }
 th.sortable[data-sort="desc"]::after { content: " ▼"; color: var(--accent); }
-.ibtn { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--faint); background: var(--panel); color: var(--muted); font: italic 700 10px/1 Georgia, serif; cursor: help; padding: 0; vertical-align: middle; }
+.ibtn { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--faint); background: var(--panel); color: var(--muted); font: italic 700 10px/1 var(--f-head, system-ui, sans-serif); cursor: help; padding: 0; vertical-align: middle; }
 .ibtn:hover, .ibtn:focus-visible { border-color: var(--accent); color: var(--accent); }
 .tip p { margin: 0 0 6px; font-weight: 600; }
 .tip ul { margin: 0; padding-left: 16px; }
@@ -891,6 +891,12 @@ tr.novo-row td { animation: novoRow 2.4s ease; }
 .chip.cu-op { background: var(--line); color: var(--muted); }
 .cu-mod .hint a, .cu-card a { color: var(--accent); }
 .hp-t .cu-tag { display: inline-flex; gap: 6px; align-items: center; }
+/* pp1: comece pelos obrigatórios */
+.cu-ob { border-left: 4px solid var(--accent); }
+.cu-ob .hp-lista { margin-top: 8px; }
+.cu-ob .cu-ob-mod { font-size: 11px; font-weight: 700; color: var(--muted); margin-right: 6px; }
+.cu-ob .cu-ob-acs { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.cu-ob .cu-ob-acs .hint { margin: 0; }
 /* ---------- linha do tempo e visões gerais ---------- */
 .tl { --tlw: 30%; position: relative; }
 .tl-h, .tl-r { display: grid; grid-template-columns: var(--tlw) 1fr; gap: 12px; align-items: center; }
@@ -1317,6 +1323,22 @@ a.lm-ir:hover { border-bottom-style: solid; }
 .vgc-pf { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 12px; max-width: 640px; }
 .vgc-res { margin-top: 12px; font-size: 13px; line-height: 1.5; max-width: 760px; }
 .vgc-barra { margin-top: 8px; max-width: 420px; } .vgc-barra i { background: var(--good); }
+#tbl-vgv tr.vgx-row td { padding-top: 0; }
+.vgx-in { position: sticky; left: 0; max-width: min(640px, calc(100vw - 96px)); white-space: normal; }
+.vgx-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; max-width: 420px; font-size: 13px; }
+.vgx-row .vgc-barra { margin: 6px 0 4px; }
+.vgx-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px; margin: 8px 0; }
+.vgx-form label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+.vgx-form input { width: 140px; }
+.vgx-hist { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 4px 0 8px; font-size: 12px; }
+.vgx-hist li { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 10px; border: 1px solid var(--line); border-radius: 999px; }
+.vgx-meses { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.vgx-m { display: inline-flex; flex-direction: column; min-width: 64px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.vgx-m b { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: capitalize; }
+.vgx-m.ok { background: var(--good-soft); border-color: transparent; color: var(--ink); }
+.vgx-m.falta { background: var(--warn-soft); border-color: transparent; color: var(--warn); }
+.vgx-aviso { color: var(--warn); margin-top: 4px; }
+@media (max-width: 640px) { .vgx-form input { width: 120px; } .vgx-m { min-width: 56px; } }
 .vgc-uso { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: flex-end; } .vgc-uso label { max-width: 240px; }
 .vgc-ckh { display: flex; flex-direction: column; gap: 4px; font-size: 13px; max-width: 420px; }
 .vgc-ck { list-style: none; padding: 0; margin: 12px 0; columns: 2; column-gap: 24px; } .vgc-ck li { break-inside: avoid; display: flex; align-items: center; gap: 4px; padding: 4px 0; font-size: 13px; }
@@ -1584,6 +1606,11 @@ tr.rd-hit td { background: color-mix(in srgb, var(--good) 9%, transparent); }
 .ag-ch.auto { font-style: italic; }
 .ag-mais { font-size: 10.5px; color: var(--muted); }
 .ag-lst { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.ag-ics { display: grid; gap: 10px; max-width: 640px; }
+.ag-ics p { margin: 0; }
+.ag-ics ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 13.5px; color: var(--muted); }
+.ag-ics ol b { color: var(--ink); }
+.ag-ics-ac { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .ag-lst li { display: flex; align-items: baseline; gap: 8px; }
 .ag-lst li > i { align-self: center; }
 .ag-lst .q { color: var(--muted); font-size: 12px; min-width: 78px; font-variant-numeric: tabular-nums; }
@@ -1639,6 +1666,7 @@ tr.rd-hit td { background: color-mix(in srgb, var(--good) 9%, transparent); }
   .fam-tbl td input, .fam-tbl td select { width: 100% !important; max-width: none; min-width: 0 !important; }
   .fam-tbl td:last-child .ng-ac { justify-content: flex-start; }
   .fam-tbl tfoot tr td:empty { display: none; }
+  .fam-tbl td input[type=checkbox] { width: auto !important; }
 }
 #ag-pop .sec-tog { display: none; }
 .ag-ch.rec { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--agc) 45%, transparent); }
@@ -2776,7 +2804,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 403</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 404</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -2851,7 +2879,8 @@ body.ct-modal { overflow: hidden; }
       <div class="tr-scroll"><svg id="tr-full" role="img"></svg></div>
       <div class="tr-leg"><span><i class="f"></i>feita</span><span><i></i>a fazer</span><span>★ completa um módulo (+300)</span></div>
     </section>
-    <section data-nav="Resumo" class="panel">
+    <section data-nav="Comece por aqui" class="panel cu-ob" id="cu-ob" hidden></section>
+    <section data-nav="Resumo" class="panel" id="cu-res-sec">
       <h2>Quanto já está configurado</h2>
       <p class="sub"><span class="chip warn">obrigatório</span> sem isso o módulo não calcula. <span class="chip cu-op">opcional</span> melhora o que você vê, mas dá para deixar para depois ou marcar que não tem.</p>
       <div class="cu-res" id="cu-res"></div>
@@ -2885,7 +2914,7 @@ body.ct-modal { overflow: hidden; }
     <div class="kpis" id="kpi-vgv"></div>
     <section data-nav="Minhas viagens" class="panel">
       <h2>Minhas viagens</h2>
-      <p class="sub">As viagens que você escolheu em Comparar. Toque em Roteiro para montar cidades, noites e passeios, e em PDF para gerar o plano da viagem para o celular ou para quem vai junto. O total usa o roteiro quando ele existe.</p>
+      <p class="sub">As viagens que você escolheu em Comparar. Toque em Roteiro para montar cidades, noites e passeios, e em PDF para gerar o plano da viagem para o celular ou para quem vai junto. O total usa o roteiro quando ele existe. Embaixo de cada viagem fica a caixinha: toque em + Guardei a cada mês que separar dinheiro.</p>
       <div class="tscroll"><table id="tbl-vgv"></table></div>
     </section>
     <section data-nav="Partes do módulo" class="panel">
@@ -3337,6 +3366,11 @@ body.ct-modal { overflow: hidden; }
       <div class="tscroll"><table id="tbl-famp"></table></div>
       <div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap"><button type="button" class="btn tiny" data-famadd="filho">+ Filho</button><button type="button" class="btn tiny" data-famadd="previsto">+ Filho previsto</button><button type="button" class="btn ghost tiny" data-famadd="conjuge">+ Cônjuge</button><button type="button" class="btn ghost tiny" data-famadd="dependente">+ Outro dependente</button><button type="button" class="btn ghost tiny" data-famadd="pet">+ Pet</button></div>
     </section>
+    <section data-nav="Datas especiais" class="panel">
+      <h2>Datas especiais</h2>
+      <p class="sub">Casamento, formatura, o dia em que o pet chegou. Cada data fica com uma pessoa da casa e aparece na Agenda no dia certo.</p>
+      <div id="famp-dts"></div>
+    </section>
     <section data-nav="Padrão de gastos" class="panel">
       <h2>Padrão de gastos</h2>
       <div id="famp-niv"></div>
@@ -3553,6 +3587,10 @@ body.ct-modal { overflow: hidden; }
     <section data-nav="Mostrar também" class="panel">
       <h2>Mostrar também</h2>
       <div id="agc-auto"></div>
+    </section>
+    <section data-nav="Levar para o Google Agenda" class="panel">
+      <h2>Levar para o Google Agenda</h2>
+      <div id="agc-ics"></div>
     </section>
   </section>
   <!-- ============ AGENDA: LISTAS DE COMPRAS ============ -->
@@ -3823,13 +3861,13 @@ body.ct-modal { overflow: hidden; }
             <button class="btn tiny ghost" type="button" data-irmod="neg" title="Negócios agora têm DRE e fluxo de caixa próprios no módulo Empreendimentos">Novo negócio › Empreendimentos</button>
           </div>
         </div>
-        <p class="sub" style="font-size:12.5px;margin:0 0 10px">Cadastre aqui imóveis, carros e outros bens, já comprados ou planejados: preço, entrada, financiamento e custos de ter. Quais entram em cada cenário você escolhe em 07. Cenários futuros; no plano, em 01. Meu plano. Compras já feitas seguem pagando as parcelas que faltam.</p>
+        <p class="sub" style="font-size:12.5px;margin:0 0 10px">Cadastre aqui imóveis, carros e outros bens, já comprados ou planejados: preço, entrada, financiamento e custos de ter. Quais entram em cada cenário você escolhe em Simulação; no plano, em Meu plano. Compras já feitas seguem pagando as parcelas que faltam.</p>
         <div id="compraMsg"></div>
         <div class="stack" id="comprasEd"></div>
       </section>
       <section data-nav="Formas de pagamento" class="panel">
         <div class="row"><h2>Comparar formas de pagamento</h2><label class="inline" style="font-size:12.5px">Compra <select id="pg-compra" style="width:auto"></select></label></div>
-        <p class="sub" style="font-size:12.5px;margin:0 0 10px">À vista, SAC, Price e consórcio para a compra escolhida, no mesmo mês, com a renda e a carteira do cenário <b id="pg-cen"></b> (07. Cenários futuros). Patrimônio em reais de hoje.</p>
+        <p class="sub" style="font-size:12.5px;margin:0 0 10px">À vista, SAC, Price e consórcio para a compra escolhida, no mesmo mês, com a renda e a carteira do cenário <b id="pg-cen"></b> (veja em Simulação). Patrimônio em reais de hoje.</p>
         <p class="sub" id="pg-quando" style="font-size:12.5px;margin:0 0 10px"></p><div class="cards" id="cards-pg"></div>
         <div class="chart" style="margin-top:12px"><div class="legend" id="lg-pg"></div><div id="ch-pg"></div><div class="readout" id="ro-pg"></div></div>
         <div id="pg-ent" class="pg-ent"></div>
@@ -4058,7 +4096,7 @@ body.ct-modal { overflow: hidden; }
       <div class="row" style="margin:0">
         <div style="display:flex;gap:6px;align-items:center">
           <button class="btn ghost tiny" type="button" id="gm-prev" aria-label="Mês anterior">‹</button>
-          <select id="gm-sel" style="width:auto"></select>
+          <select id="gm-sel" style="width:auto" aria-label="Mês"></select>
           <button class="btn ghost tiny" type="button" id="gm-next" aria-label="Próximo mês">›</button>
         </div>
         <button class="btn ghost tiny" type="button" id="g-usar">Ver no fechamento do mês</button>
@@ -4145,7 +4183,7 @@ body.ct-modal { overflow: hidden; }
         <div class="row"><h2>Fechamento do mês</h2>
           <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
             <button class="btn ghost tiny" type="button" id="fe-prev" aria-label="Mês anterior">‹</button>
-            <select id="fe-sel" style="width:auto"></select>
+            <select id="fe-sel" style="width:auto" aria-label="Mês do fechamento"></select>
             <button class="btn ghost tiny" type="button" id="fe-next" aria-label="Próximo mês">›</button>
             <button class="btn ghost tiny" type="button" id="fe-min">Recolher tudo</button><button class="btn ghost tiny" type="button" id="fe-max">Abrir tudo</button>
             <button class="btn tiny" type="button" id="fe-fechar">Fechar o mês</button>
@@ -4942,6 +4980,48 @@ html.onb-on,html.onb-on body{overflow:hidden!important}
 #onb-aviso.on{opacity:1;transform:translate(-50%,0)}
 @media (min-width:701px){#onb-aviso{bottom:28px}}
 </style>
+<style id="dir-lote1">
+/* Diretoria · lote 1 (v404) */
+/* sk1 contraste */
+html[data-lb]{--faint:#636C7E}
+html[data-lb][data-theme="dark"]{--faint:#9AA6BB}
+@media (prefers-color-scheme: dark){ html[data-lb]:not([data-theme="light"]){--faint:#9AA6BB} }
+html[data-lb="a"] .block-title .h1-det, html[data-lb="a"] .block-title .desc{color:#0E1A2B}
+html[data-lb] #ck-q, html[data-lb] .ck-sem-q{color:#A3B1C8}
+html[data-lb][data-theme="dark"] .seg button[data-jgtema][aria-pressed="true"], html[data-lb][data-theme="dark"] .ag-c.hoje .ag-n{color:#0E1A2B}
+@media (prefers-color-scheme: dark){ html[data-lb]:not([data-theme="light"]) .seg button[data-jgtema][aria-pressed="true"], html[data-lb]:not([data-theme="light"]) .ag-c.hoje .ag-n{color:#0E1A2B} }
+html[data-lb] .mm .z{color:var(--muted)}
+html[data-lb] .chip.cu-op{color:var(--ink);font-size:11px}
+html[data-lb] .cu-card.breve{opacity:1}
+html[data-lb] .hm-kv .l, html[data-lb] .kpi .l{font-size:11px}
+/* sk2 seta do menu fora do botão */
+.nav-group{position:relative}
+.nav-group > .caret{position:absolute;right:8px;top:var(--caret-top,8px);width:24px;height:24px;display:flex;align-items:center;justify-content:center;border:0;border-radius:6px;background:none;color:inherit;font:inherit;font-size:10px;opacity:.75;cursor:pointer;transition:transform .15s;padding:0}
+.nav-group > .caret:hover{background:rgba(255,255,255,.14);opacity:1}
+.nav-group > .caret:focus-visible{outline:2px solid #F0A46B;outline-offset:1px;opacity:1}
+.nav-group > .nav-head{padding-right:36px}
+@media (max-width: 900px){ .nav-group > .caret{display:none} .nav-group > .nav-head{padding-right:revert-layer} }
+html[data-secmenu="topo"] .nav-group > .caret{display:none!important}
+/* sk3 foco visível pelo teclado */
+.a6hit:focus-visible{stroke:var(--accent);stroke-width:2.5}
+.jg-sl:focus-visible path, .jg-sl:focus-visible .jg-hit{stroke:#F0A46B;stroke-width:3}
+.tr-scroll .tr-c:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* sk4 área de toque e sk9 fonte do "i" */
+.ibtn, .score-i{position:relative;font-family:var(--f-head, system-ui, sans-serif)!important}
+.ibtn::after, .score-i::after{content:"";position:absolute;inset:-8px}
+/* sk6 */
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* sk8 */
+#fe-hint{white-space:pre-line}
+/* des3 atalhos de Partes do módulo sem caixa de ícone */
+html[data-lb] .md-card .md-img{display:none}
+html[data-lb] .md-card{border-top:3px solid var(--mc, var(--accent))}
+/* des4 menu mais legível */
+html[data-lb] .nav-sub a{font-size:12.5px;color:rgba(255,255,255,.82)}
+html[data-lb] .nav-tools button{font-size:12px;color:rgba(255,255,255,.8)}
+html[data-lb] .nav-sec-h{font-size:11.5px;color:#A3B1C8}
+html[data-lb] .side-foot{font-size:11.5px}
+</style>
 <style>html:not(.site-fam) .nav-group:has([data-tab="familia"]),html:not(.site-fam) .lm-mod:has([data-lmtab="familia"]),html:not(.site-fam) tr:has([data-lmtab="familia"]){display:none!important}</style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -5253,7 +5333,7 @@ html.onb-on,html.onb-on body{overflow:hidden!important}
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 303;
+  const SITE_V = 304;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -6953,6 +7033,7 @@ function famNorm(p, s) {
   if (!FAM_TIPO[p.tipo]) p.tipo = 'dependente';
   p.nome = TXT(p.nome, 60) || FAM_TIPO[p.tipo]; p.nasc = /^\d{4}-\d{2}(-\d{2})?$/.test(p.nasc || '') ? p.nasc : '';
   p.dep = !!p.dep; p.renda = Math.max(0, +p.renda || 0);
+  p.datas = (Array.isArray(p.datas) ? p.datas : []).filter(x => x && typeof x === 'object').map(x => ({ id: typeof x.id === 'string' && x.id ? x.id : uid(), nome: TXT(x.nome, 60), data: /^\d{4}-\d{2}-\d{2}$/.test(x.data || '') ? x.data : '', anual: x.anual !== false }));
   if (p.tipo === 'filho') {
     p.uso = p.uso === 'real' ? 'real' : 'sim'; p.jaOrc = p.jaOrc !== false; p.fim = Math.min(30, Math.max(1, Math.round(+p.fim || 18)));
     if (!p.idades || typeof p.idades !== 'object' || Array.isArray(p.idades)) p.idades = {};
@@ -7393,6 +7474,7 @@ function renderFamPes() {
       <td data-l="Renda">${p.tipo === 'eu' ? '<span class="subdet">vem do Meu plano</span>' : p.tipo === 'pet' || p.tipo === 'filho' ? '' : `<input type="number" min="0" step="100" data-famf="${p.id}:renda" value="${p.renda || ''}" placeholder="0" aria-label="Renda líquida por mês">`}</td>
       <td data-l="Dependente">${p.tipo === 'pet' || p.tipo === 'eu' ? '' : `<label class="inline"><input type="checkbox" data-famf="${p.id}:dep"${p.dep ? ' checked' : ''}> <span>sim</span></label>`}</td>
       <td><div class="ng-ac">${p.tipo === 'filho' ? `<button type="button" class="btn tiny" data-famabre="${p.id}">Custos</button>` : ''}<button type="button" class="btn danger tiny" data-famdel="${p.id}">Remover</button></div></td></tr>`).join('')}</tbody>`;
+  famDatasRender();
   const nv = state.fam.nivel, au = famNivelAuto();
   $('famp-niv').innerHTML = `<div class="ng-top"><label>Padrão de gastos com os filhos<select data-famniv aria-label="Padrão de gastos">${[['auto', `Automático (${FAM_NIV[au].n})`]].concat(Object.entries(FAM_NIV).map(([k, x]) => [k, x.n])).map(([k, n]) => `<option value="${k}"${nv === k ? ' selected' : ''}>${n}</option>`).join('')}</select></label></div>
     <p class="subdet">Automático escolhe pela renda líquida da casa, hoje ${fm(famRendaCasa())}/mês (a sua renda do Meu plano mais a das outras pessoas): até ${fm(10000)} Econômico, até ${fm(30000)} Intermediário, acima disso Alto. Agora: <b>${FAM_NIV[famNivel()].n}</b>, ${FAM_NIV[famNivel()].d}. O padrão só muda os valores sugeridos; o que você digitar fica.</p>`;
@@ -7427,6 +7509,36 @@ function renderFamPes() {
     <p class="subdet">Valores em R$ de hoje; no Meu plano eles sobem com o IPCA. Em cinza, o sugerido pelo padrão de gastos; o que você digitar fica em preto. A fase muda sozinha conforme a idade${cur ? `: hoje ${esc(x.nome)} está em ${esc(cur.n)}` : ''}. Escola e faculdade com mais detalhe (mensalidade, reajuste, bolsa, como pagar) vão ficar no módulo Educação, ligadas a este cadastro.</p>`;
 }
 
+/* ---------- datas especiais (fam2) ---------- */
+const famDatasL = () => { const o = []; famL().forEach(p => (p.datas || []).forEach(x => o.push({ p, x }))); return o; };
+function famDatasRender() {
+  const box = $('famp-dts'); if (!box) return; const P = famL(), L = famDatasL();
+  if (!P.length) { box.innerHTML = '<p class="hint">Cadastre as pessoas da casa acima e depois volte aqui.</p>'; return; }
+  const b = (p, x, k) => `${p.id}:${x.id}:${k}`;
+  box.innerHTML = (L.length ? `<div class="tscroll"><table class="fam-tbl fam-dts"><thead><tr><th>O quê</th><th>Data</th><th>De quem</th><th>Repete</th><th></th></tr></thead><tbody>${L.map(({ p, x }) => `<tr>
+      <td class="name"><input type="text" data-famdt="${b(p, x, 'nome')}" value="${esc(x.nome)}" maxlength="60" placeholder="Ex.: Casamento" aria-label="O quê"></td>
+      <td data-l="Data"><input type="date" data-famdt="${b(p, x, 'data')}" value="${x.data}" aria-label="Data">${x.data ? '' : '<small class="subdet">sem data, não vai para a Agenda</small>'}</td>
+      <td data-l="De quem"><select data-famdt="${b(p, x, 'quem')}" aria-label="De quem">${P.map(y => `<option value="${y.id}"${y.id === p.id ? ' selected' : ''}>${esc(y.nome)}</option>`).join('')}</select></td>
+      <td data-l="Repete"><label class="inline"><input type="checkbox" data-famdt="${b(p, x, 'anual')}"${x.anual ? ' checked' : ''}> <span>todo ano</span></label></td>
+      <td><div class="ng-ac"><button type="button" class="btn danger tiny" data-famdtdel="${p.id}:${x.id}">Remover</button></div></td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">Nenhuma data ainda.</p>')
+    + '<div class="row" style="margin-top:10px"><button type="button" class="btn tiny" data-famdtadd>+ Data especial</button></div>';
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-famdtadd],[data-famdtdel]'); if (!t || !state.fam) return; e.preventDefault();
+  if (t.dataset.famdtadd != null) { const p = famEu(), x = { id: uid(), nome: '', data: '', anual: true }; p.datas.push(x); save(); renderTab();
+    setTimeout(() => { const el = document.querySelector(`[data-famdt="${p.id}:${x.id}:nome"]`); if (el) el.focus(); }, 30); return; }
+  const [pid, did] = t.dataset.famdtdel.split(':'), p = famAcha(pid); if (!p) return; const x = p.datas.find(y => y.id === did); if (!x) return;
+  if ((x.nome || x.data) && !confirmar(`Remover ${x.nome || 'esta data'}?`)) return;
+  p.datas = p.datas.filter(y => y.id !== did); save(); renderTab();
+});
+document.addEventListener('change', e => {
+  const t = e.target, d = (t && t.dataset) || {}; if (d.famdt == null || !state.fam) return;
+  const [pid, did, k] = d.famdt.split(':'), p = famAcha(pid); if (!p) return; const x = p.datas.find(y => y.id === did); if (!x) return;
+  if (k === 'quem') { const q = famAcha(t.value); if (q && q !== p) { p.datas = p.datas.filter(y => y !== x); q.datas.push(x); } }
+  else if (k === 'anual') x.anual = t.checked; else x[k] = t.value;
+  famNorm(p); save(); setTimeout(renderTab, 0);
+});
+
 /* ---------- eventos ---------- */
 function famRe() { famPeC.k = null; planCache = null; save(); if (famShared()) famComumAgendar(); setTimeout(renderTab, 0); }
 function famNovo(tipo) {
@@ -7454,7 +7566,7 @@ document.addEventListener('change', e => {
     if (k === 'tipo' && p.tipo !== 'filho') p.grupo = '';
     famNorm(p); if ((k === 'nasc' || k === 'uso') && p.grupo) famGrupo(p).forEach(y => { y[k] = p[k]; }); famRe(); return; }
   if (d.famgem) { const p = famAcha(d.famgem); if (!p) return; const n = +t.value, G = famGrupo(p);
-    if (n > G.length) { if (!p.grupo) p.grupo = uid(); for (let k = G.length; k < n; k++) { const c = famNorm(clone(p)); c.id = uid(); c.nome = 'Bebê ' + (famFilhos().length + 1); c.cus = clone(p.cus); c.cheg = { enxoval: p.cheg.enxoval }; c.lic = { on: false, meses: 1, paga: p.lic.paga }; state.fam.pessoas.push(c); } }
+    if (n > G.length) { if (!p.grupo) p.grupo = uid(); for (let k = G.length; k < n; k++) { const c = famNorm(clone(p)); c.id = uid(); c.nome = 'Bebê ' + (famFilhos().length + 1); c.cus = clone(p.cus); c.datas = []; c.cheg = { enxoval: p.cheg.enxoval }; c.lic = { on: false, meses: 1, paga: p.lic.paga }; state.fam.pessoas.push(c); } }
     else if (n < G.length) { const fora = G.slice(n); if (!confirmar(`Remover ${fora.map(y => y.nome).join(' e ')}?`)) { renderTab(); return; } state.fam.pessoas = state.fam.pessoas.filter(y => !fora.includes(y)); if (n === 1) G[0].grupo = ''; }
     famRe(); return; }
   if (d.famcheg) { const [id, k] = d.famcheg.split(':'), p = famAcha(id); if (!p) return; if (t.value === '' || !isFinite(+t.value)) delete p.cheg[k]; else p.cheg[k] = Math.max(0, +t.value); famRe(); return; }
@@ -8064,7 +8176,7 @@ document.addEventListener('change', e => {
 const AG_CAT = { comp: ['Compromisso', 'var(--s1)'], conta: ['Conta a pagar', 'var(--s2)'], saude: ['Saúde', 'var(--s6)'], escola: ['Escola e filhos', 'var(--s4)'], casa: ['Casa', 'var(--s7)'], trab: ['Trabalho', 'var(--s5)'], outro: ['Outro', 'var(--muted)'] };
 const AG_REP = { nao: 'Não repete', semana: 'Toda semana', mes: 'Todo mês', ano: 'Todo ano' };
 const AG_AVISO = [[-1, 'Sem aviso'], [0, 'No dia'], [1, '1 dia antes'], [3, '3 dias antes'], [7, '1 semana antes']];
-const AG_AUTO = { aniver: 'Aniversários da família', viag: 'Viagens', plano: 'Itens do Meu plano (compras, eventos, chegadas)' };
+const AG_AUTO = { aniver: 'Aniversários e datas especiais da família', viag: 'Viagens', plano: 'Itens do Meu plano (compras, eventos, chegadas)' };
 const AG_SEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const agHoje = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 let agMes = agHoje().slice(0, 7), agDia = agHoje(), agRasc = null; // agRasc = rascunho do pop-up (só vai para a agenda ao salvar)
@@ -8111,6 +8223,11 @@ function agOcorr(x, de, ate) {
 // datas exatas que vêm do resto do painel
 function agAutoDia(de, ate) {
   const out = [], oc = state.agenda.ocultos;
+  if (!oc.includes('aniver')) { try { famDatasL().forEach(({ p, x }) => { if (!x.data) return; const y0 = +x.data.slice(0, 4), md = x.data.slice(5), ys = [];
+    if (x.anual) { for (let y = Math.max(y0, +de.slice(0, 4)); y <= +ate.slice(0, 4); y++) ys.push(y); } else ys.push(y0);
+    const quem = p.tipo === 'eu' && /^voc[eê]$/i.test(p.nome) ? '' : ' de ' + p.nome;
+    ys.forEach(y => { const s = md === '02-29' && agDiasMes(y + '-02') < 29 ? y + '-02-28' : y + '-' + md; if (s < de || s > ate) return; const n = y - y0;
+      out.push({ id: 'famdt:' + x.id + ':' + y, data: s, hora: '', titulo: (x.nome || 'Data especial') + quem + (x.anual && n > 0 ? ` (${n} ${n > 1 ? 'anos' : 'ano'})` : ''), cat: 'fam', auto: 'aniver', tab: 'fampes' }); }); }); } catch (e) {} }
   if (!oc.includes('viag')) ((state.viag || {}).viagens || []).forEach(v => { if (v.st === 'concluida') return; [['ida', 'ida'], ['volta', 'volta']].forEach(([k, t]) => { const s = (v[k] || '').slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(s) && s >= de && s <= ate) out.push({ id: 'viag:' + v.id + ':' + k, data: s, hora: '', titulo: 'Viagem: ' + (v.nome || 'viagem') + ' (' + t + ')', cat: 'viag', auto: 'viag', tab: 'viagens' }); }); });
   return out;
 }
@@ -8220,6 +8337,7 @@ function renderAgCal() {
   const prox = agDoDia(h, new Date((agDiaN(h) + 30) * 864e5).toISOString().slice(0, 10));
   $('agc-prox').innerHTML = prox.length ? `<ul class="ag-lst">${prox.map(agLi).join('')}</ul>` : '<p class="hint">Nada nos próximos 30 dias. Toque em + Compromisso.</p>';
   $('agc-auto').innerHTML = Object.entries(AG_AUTO).map(([k, t]) => `<label class="inline"><input type="checkbox" data-agauto="${k}"${state.agenda.ocultos.includes(k) ? '' : ' checked'}> <span>${t}</span></label>`).join('');
+  agIcsRender();
 }
 const agLi = o => `<li><i style="--agc:${agCor(o)}"></i><span class="q">${agBr(o.data)}${o.hora ? ' ' + o.hora : ''}</span><span>${o.auto ? `<a href="#" data-tab="${o.tab}">${esc(o.titulo)}</a>` : `<a href="#" data-agev="${o.id}">${esc(o.titulo)}</a>${o.ir ? ` <a href="#" class="ag-ir" data-lmtab="${esc(o.ir.split('|')[0])}" data-lmsec="${esc(o.ir.split('|')[1] || '')}">abrir</a>` : ''}`}<small class="subdet">${o.auto ? 'do painel' : o.rec ? `de ${esc(o.rec.dono_nome || 'outra pessoa')}${o.rec.resposta === 'pendente' ? ' · aguardando você aceitar' : ''}` : (o.com && o.com.length ? `compartilhado com ${o.com.length} · ` : '') + esc([(AG_CAT[o.cat] || [''])[0], o.rep !== 'nao' ? AG_REP[o.rep].toLowerCase() : '', agQuem(o.quem)].filter(Boolean).join(' · '))}</small></span></li>`;
 const agLista = () => { const L = state.agenda.listas; return L.find(l => l.id === state.agenda.sel) || L[0] || null; };
@@ -8241,6 +8359,67 @@ function renderAgLis() {
 }
 
 /* ---------- eventos ---------- */
+/* ---------- ag2: levar para o Google Agenda (.ics) ---------- */
+function agIcsEsc(t) { return String(t || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function agIcsDobra(l) { // linhas de até 75 bytes (regra do formato)
+  const enc = new TextEncoder(), out = []; let cur = '', n = 0;
+  for (const ch of l) { const b = enc.encode(ch).length; if (n + b > (out.length ? 74 : 75)) { out.push(cur); cur = ''; n = 0; } cur += ch; n += b; }
+  out.push(cur); return out.join('\r\n ');
+}
+function agIcsEvs() {
+  const out = [], oc = state.agenda.ocultos;
+  agL().forEach(x => out.push({ uid: 'ag-' + x.id, ev: x }));
+  try { agConv.rec.filter(r => r.resposta === 'aceito' && r.ev && typeof r.ev === 'object').forEach(r => out.push({ uid: 'conv-' + r.id, ev: agNormEv({ ...r.ev, id: 'conv:' + r.id, com: [] }) })); } catch (e) {}
+  if (!oc.includes('viag')) ((state.viag || {}).viagens || []).forEach(v => { if (v.st === 'concluida') return; [['ida', 'ida'], ['volta', 'volta']].forEach(([k, t]) => { const d = (v[k] || '').slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(d)) out.push({ uid: 'viag-' + v.id + '-' + k, ev: { titulo: 'Viagem: ' + (v.nome || 'viagem') + ' (' + t + ')', data: d, hora: '', rep: 'nao', cat: 'outro', aviso: -1, nota: '' } }); }); });
+  if (!oc.includes('aniver')) { try { famL().forEach(p => { if (/^\d{4}-\d{2}-\d{2}$/.test(p.nasc || '')) out.push({ uid: 'aniver-' + p.id, ev: { titulo: p.tipo === 'eu' && /^voc[eê]$/i.test(p.nome || '') ? 'Seu aniversário' : 'Aniversário de ' + (p.nome || 'alguém'), data: p.nasc, hora: '', rep: 'ano', cat: 'outro', aviso: 1, nota: '' } }); }); } catch (e) {} 
+    // datas especiais da família (fam2), quando existirem: casamento, formatura...
+    try { famL().forEach(p => (Array.isArray(p.datas) ? p.datas : []).forEach(x => { if (!x || !/^\d{4}-\d{2}-\d{2}$/.test(x.data || '')) return; const quem = p.tipo === 'eu' && /^voc[eê]$/i.test(p.nome || '') ? '' : ' de ' + (p.nome || 'alguém');
+      out.push({ uid: 'famdt-' + x.id, ev: { titulo: (x.nome || 'Data especial') + quem, data: x.data, hora: '', rep: x.anual === false ? 'nao' : 'ano', cat: 'outro', aviso: 1, nota: '' } }); })); } catch (e) {} }
+  return out;
+}
+function agIcsTexto() {
+  const z = n => String(n).padStart(2, '0'), d8 = s => s.replace(/-/g, ''), agora = new Date();
+  const stamp = agora.getUTCFullYear() + z(agora.getUTCMonth() + 1) + z(agora.getUTCDate()) + 'T' + z(agora.getUTCHours()) + z(agora.getUTCMinutes()) + z(agora.getUTCSeconds()) + 'Z';
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LifeBoard//Agenda//PT-BR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:LifeBoard', 'X-WR-TIMEZONE:America/Sao_Paulo', 'BEGIN:VTIMEZONE', 'TZID:America/Sao_Paulo', 'BEGIN:STANDARD', 'DTSTART:19700101T000000', 'TZOFFSETFROM:-0300', 'TZOFFSETTO:-0300', 'TZNAME:-03', 'END:STANDARD', 'END:VTIMEZONE'];
+  const evs = agIcsEvs();
+  evs.forEach(({ uid, ev: x }) => {
+    L.push('BEGIN:VEVENT', 'UID:' + uid + '@lifeboard', 'DTSTAMP:' + stamp, 'SUMMARY:' + agIcsEsc(x.titulo));
+    if (x.hora) { const [h, m] = x.hora.split(':').map(Number), fim = new Date(2000, 0, 1, h + 1, m);
+      L.push('DTSTART;TZID=America/Sao_Paulo:' + d8(x.data) + 'T' + z(h) + z(m) + '00', 'DTEND;TZID=America/Sao_Paulo:' + (h === 23 ? d8(new Date(agDiaN(x.data) * 864e5 + 864e5).toISOString().slice(0, 10)) : d8(x.data)) + 'T' + z(fim.getHours()) + z(fim.getMinutes()) + '00'); }
+    else L.push('DTSTART;VALUE=DATE:' + d8(x.data), 'DTEND;VALUE=DATE:' + d8(new Date(agDiaN(x.data) * 864e5 + 864e5).toISOString().slice(0, 10)));
+    const dia = +x.data.slice(8, 10);
+    if (x.rep === 'semana') L.push('RRULE:FREQ=WEEKLY');
+    else if (x.rep === 'mes') L.push(dia > 28 ? 'RRULE:FREQ=MONTHLY;BYMONTHDAY=' + Array.from({ length: dia - 27 }, (_, i) => 28 + i).join(',') + ';BYSETPOS=-1' : 'RRULE:FREQ=MONTHLY');
+    else if (x.rep === 'ano') L.push('RRULE:FREQ=YEARLY');
+    const cat = (AG_CAT[x.cat] || [])[0]; if (cat && x.cat !== 'outro') L.push('CATEGORIES:' + agIcsEsc(cat));
+    if (x.nota) L.push('DESCRIPTION:' + agIcsEsc(x.nota));
+    if (+x.aviso >= 0) L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + agIcsEsc(x.titulo), 'TRIGGER:' + (x.hora ? (+x.aviso ? '-P' + (+x.aviso) + 'D' : '-PT0M') : (+x.aviso ? '-PT' + (+x.aviso * 24 - 9) + 'H' : 'PT9H')), 'END:VALARM');
+    L.push('END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  return { txt: L.map(agIcsDobra).join('\r\n') + '\r\n', n: evs.length };
+}
+let agIcsMsg = '';
+function agIcsRender() {
+  const box = $('agc-ics'); if (!box) return;
+  let n = 0; try { n = agIcsEvs().length; } catch (e) {}
+  box.innerHTML = `<div class="ag-ics">
+    <p>Baixe um arquivo com ${n === 1 ? 'o seu compromisso' : `os seus ${n} compromissos`} e importe no Google Agenda. Vão junto as repetições, os lembretes e as datas ligadas em Mostrar também que têm dia certo (viagens, aniversários e datas especiais da família).</p>
+    <div class="ag-ics-ac"><button type="button" class="btn tiny" data-agics${n ? '' : ' disabled'}>Baixar arquivo para o Google Agenda</button><span class="subdet" aria-live="polite">${esc(agIcsMsg)}</span></div>
+    <ol><li>Abra o <b>Google Agenda no computador</b> (calendar.google.com). O app do celular não importa arquivos.</li>
+    <li>Na engrenagem, vá em <b>Configurações › Importar e exportar</b>.</li>
+    <li>Escolha o arquivo baixado e a agenda de destino. Dica: crie antes uma agenda chamada LifeBoard, assim dá para apagar tudo de uma vez se quiser.</li></ol>
+    <p class="subdet">É uma cópia de agora. Se mudar algo aqui, baixe e importe de novo.</p></div>`;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-agics]'); if (!b || b.disabled) return; e.preventDefault();
+  const { txt, n } = agIcsTexto(), nome = 'lifeboard-agenda-' + agHoje() + '.ics';
+  let foi = false;
+  if (downloads) { try { await downloads.save({ filename: nome, data: txt }); foi = true; } catch (er) { if (er && er.code === 'declined') return; } }
+  if (!foi) { try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/calendar;charset=utf-8' })); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); foi = true; } catch (er) {} }
+  agIcsMsg = foi ? `Arquivo ${nome} gerado com ${n} ${n === 1 ? 'item' : 'itens'}.` : 'Este visualizador não deixa baixar arquivos. Tente pelo site.';
+  agIcsRender();
+});
 function agRe() { save(); setTimeout(() => { renderTab(); try { renderPess(); } catch (e) {} }, 0); }
 function agNovoItem(lid) { const l = state.agenda.listas.find(y => y.id === lid), inp = $('agl-novo'); if (!l) return; const n = TXT(inp && inp.value, 80); if (!n) { if (inp) inp.focus(); return; }
   l.itens.push(agNormLista({ itens: [{ nome: n, qtd: 1 }] }).itens[0]); agRe(); setTimeout(() => { const el = $('agl-novo'); if (el) el.focus(); }, 30); }
@@ -11382,7 +11561,47 @@ function vgCusNorm(x) {
   const c = x.cus; if (!Array.isArray(c.extras)) c.extras = []; if (!c.check || typeof c.check !== 'object' || Array.isArray(c.check)) c.check = {}; if (!Array.isArray(c.checkExtra)) c.checkExtra = [];
   if (!c.pag || typeof c.pag !== 'object') c.pag = {}; const p = c.pag; if (!VG_PAG[p.modo]) p.modo = 'caixinha'; p.n = Math.min(24, Math.max(1, Math.round(+p.n || 10)));
   if (!/^\d{4}-\d{2}$/.test(p.ini || '')) p.ini = mKey(HOJE_IDX + 1); p.guardado = Math.max(0, +p.guardado || 0); c.plano = !!c.plano; c.segOn = c.segOn !== false;
+  if (!Array.isArray(p.dep)) p.dep = []; p.dep = p.dep.filter(d => d && /^\d{4}-\d{2}$/.test(d.mes) && +d.valor > 0);
 }
+// caixinha mês a mês (viag2): meses do início até hoje, com quanto entrou em cada um
+function vgCxMeses(x) {
+  const p = x.cus.pag, iv = mIndex(x.ida.slice(0, 7)), por = {};
+  p.dep.forEach(d => { const i = mIndex(d.mes); por[i] = (por[i] || 0) + +d.valor; });
+  const ini = Math.min(mIndex(p.ini), ...Object.keys(por).map(Number)), fim = Math.min(HOJE_IDX, iv - 1), out = [];
+  for (let i = ini; i <= fim; i++) out.push({ i, v: por[i] || 0, atual: i === HOJE_IDX });
+  return out;
+}
+function vgCxTira(x) {
+  const ms = vgCxMeses(x); if (!ms.length) return '';
+  const vis = ms.slice(-8), antes = ms.length - vis.length, sem = ms.filter(m => !m.v && !m.atual).length;
+  return `<div class="vgx-meses" role="list" aria-label="Caixinha mês a mês">${antes ? `<span class="subdet">+${antes} ${antes === 1 ? 'mês' : 'meses'} antes</span>` : ''}${vis.map(m => `<span role="listitem" class="vgx-m${m.v ? ' ok' : m.atual ? '' : ' falta'}"><b>${mLabel(m.i)}</b>${m.v ? fm(m.v) : m.atual ? 'ainda não' : 'nada'}</span>`).join('')}</div>${sem ? `<p class="subdet vgx-aviso">${sem} ${sem === 1 ? 'mês passou' : 'meses passaram'} sem guardar. O valor por mês já foi recalculado para fechar a conta.</p>` : ''}`;
+}
+let vgCxAbre = null;
+function vgCxLinha(x) {
+  if (x.st === 'concluida') return '';
+  vgCusNorm(x); const T = vgCusLinhas(x).tot.proj, p = x.cus.pag;
+  let h;
+  if (!(T > 0)) h = `<span class="subdet">Caixinha: monte o roteiro para saber quanto guardar.</span>`;
+  else if (p.modo === 'parcelar') h = `<span class="subdet">Pagamento parcelado: ${p.n}× ${fm(T / p.n)} a partir de ${mLabel(mIndex(p.ini))}. Sem caixinha.</span>`;
+  else { const cx = vgCaixinha(x, T), pc = Math.min(1, p.guardado / T);
+    h = `<div class="vgx-top"><span><b>Caixinha:</b> ${fm(p.guardado)} de ${fm(T)} guardados <span class="subdet">(custo projetado para a data)</span></span><button type="button" class="btn tiny" data-vgxabre="${x.id}" aria-expanded="${vgCxAbre === x.id}">+ Guardei</button></div>
+      <div class="hp-barra vgc-barra" role="img" aria-label="${pct(pc, 0)} guardado"><i style="width:${(pc * 100).toFixed(1)}%"></i></div>
+      <p class="subdet">${cx.falta > 0 ? `Faltam ${fm(cx.falta)}: ${fm(cx.mes)} por mês até ${mLabel(cx.iv - 1 < cx.i0 ? cx.i0 : cx.iv - 1)}.` : 'Tudo guardado. A caixinha cobre a viagem.'}</p>
+      ${vgCxAbre === x.id ? `<div class="vgx-form"><label>Quanto guardou (R$)<input type="number" min="0" step="50" id="vgx-val" value="${cx.falta > 0 ? Math.round(cx.mes) : ''}"></label><label>Mês<input type="month" id="vgx-mes" value="${mKey(HOJE_IDX)}"></label><button type="button" class="btn tiny" data-vgxsalva="${x.id}">Salvar</button><button type="button" class="btn ghost tiny" data-vgxabre="">Cancelar</button></div>
+        ${p.dep.length ? `<ul class="vgx-hist">${p.dep.slice().sort((a, b) => a.mes < b.mes ? 1 : -1).slice(0, 12).map(d => `<li>${mLabel(mIndex(d.mes))} · ${fm(d.valor)}<button type="button" class="vg-x mini" data-vgxdel="${x.id}|${d.id}" aria-label="Tirar ${fm(d.valor)} de ${mLabel(mIndex(d.mes))}">×</button></li>`).join('')}</ul>` : ''}` : ''}
+      ${vgCxTira(x)}`; }
+  return `<tr class="vgx-row"><td colspan="6"><div class="vgx-in">${h}</div></td></tr>`;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-vgxabre],[data-vgxsalva],[data-vgxdel]'); if (!t || !state.viag) return; const d = t.dataset;
+  if (d.vgxabre != null) { vgCxAbre = d.vgxabre || null; vgRe(); if (vgCxAbre) setTimeout(() => { const i = $('vgx-val'); if (i) i.focus(); }, 0); return; }
+  if (d.vgxsalva) { const x = state.viag.viagens.find(y => y.id === d.vgxsalva); if (!x) return; vgCusNorm(x);
+    const val = Math.round(+$('vgx-val').value || 0), mes = $('vgx-mes').value; if (!(val > 0) || !/^\d{4}-\d{2}$/.test(mes)) { $('vgx-val').focus(); return; }
+    x.cus.pag.dep.push({ id: vgId(), mes, valor: val }); x.cus.pag.guardado = Math.round(x.cus.pag.guardado + val); vgCxAbre = null; save(); vgRe(); return; }
+  if (d.vgxdel) { const [id, did] = d.vgxdel.split('|'), x = state.viag.viagens.find(y => y.id === id); if (!x) return; vgCusNorm(x);
+    const dp = x.cus.pag.dep.find(y => y.id === did); if (!dp || !confirmar(`Tirar ${fm(dp.valor)} de ${mLabel(mIndex(dp.mes))} da caixinha?`)) return;
+    x.cus.pag.dep = x.cus.pag.dep.filter(y => y.id !== did); x.cus.pag.guardado = Math.max(0, Math.round(x.cus.pag.guardado - dp.valor)); save(); vgRe(); return; }
+});
 const vgAnos = x => Math.max(0, (new Date(x.ida + 'T12:00:00') - NOW) / (365.25 * 864e5));
 // linhas de custo: preço de hoje, já definido (preço travado) e projetado para a data da viagem
 function vgCusLinhas(x) {
@@ -11455,7 +11674,7 @@ function renderViagCus() { vgAutoTodos();
   $('vgc-pag').innerHTML = `<div class="seg">${Object.entries(VG_PAG).map(([k, nn]) => `<button type="button" data-vgcpag="${k}" aria-pressed="${p.modo === k}">${nn}</button>`).join('')}</div>
     <div class="vg-form vgc-pf">${p.modo === 'parcelar' ? `<label>Parcelas<input type="number" min="1" max="24" step="1" data-vgcp="n" value="${p.n}"></label><label>Primeira parcela<input type="month" data-vgcp="ini" value="${p.ini}"></label>` : `<label>Começar a guardar em<input type="month" data-vgcp="ini" value="${p.ini}"></label><label>Já guardado (R$)<input type="number" min="0" step="100" data-vgcp="guardado" value="${p.guardado || ''}" placeholder="0"></label>`}</div>
     ${!T.proj ? '' : p.modo === 'parcelar' ? `<div class="vgc-res"><b>${p.n}× ${fm(T.proj / p.n)}</b> de ${mLabel(pags[0].i)} a ${mLabel(pags[pags.length - 1].i)}.${pags[pags.length - 1].i > cx.iv ? ` <span class="subdet">${pags.filter(q => q.i > cx.iv).length} parcelas depois da volta.</span>` : ''} <span class="subdet">Parcelado sem juros; o dinheiro que fica investido enquanto isso rende no plano.</span></div>`
-      : `<div class="vgc-res"><b>${fm(cx.mes)} por mês</b> durante ${cx.n} ${cx.n === 1 ? 'mês' : 'meses'} (${mLabel(cx.i0)} a ${mLabel(cx.iv - 1 < cx.i0 ? cx.i0 : cx.iv - 1)}) para juntar ${fm(cx.falta)}${p.guardado ? ` além dos ${fm(p.guardado)} já guardados` : ''}. <span class="subdet">${p.modo === 'avista' ? 'Paga tudo no mês da viagem.' : 'A caixinha continua investida até a viagem; no plano, o gasto entra no mês da ida.'}</span><div class="hp-barra vgc-barra" title="${pct(Math.min(1, p.guardado / T.proj), 0)} guardado"><i style="width:${Math.min(100, p.guardado / T.proj * 100).toFixed(1)}%"></i></div></div>`}`;
+      : `<div class="vgc-res"><b>${fm(cx.mes)} por mês</b> durante ${cx.n} ${cx.n === 1 ? 'mês' : 'meses'} (${mLabel(cx.i0)} a ${mLabel(cx.iv - 1 < cx.i0 ? cx.i0 : cx.iv - 1)}) para juntar ${fm(cx.falta)}${p.guardado ? ` além dos ${fm(p.guardado)} já guardados` : ''}. <span class="subdet">${p.modo === 'avista' ? 'Paga tudo no mês da viagem.' : 'A caixinha continua investida até a viagem; no plano, o gasto entra no mês da ida.'}</span><div class="hp-barra vgc-barra" title="${pct(Math.min(1, p.guardado / T.proj), 0)} guardado"><i style="width:${Math.min(100, p.guardado / T.proj * 100).toFixed(1)}%"></i></div>${vgCxTira(x)}<div class="vg-pa"><button type="button" class="btn ghost tiny" data-tab="viagvg">+ Guardei (em Minhas viagens)</button></div></div>`}`;
   // plano futuro
   const it = vgItensMod().find(y => y.id === 'viag:' + x.id);
   let imp = '';
@@ -11769,7 +11988,7 @@ function renderViagVg() { vgAutoTodos();
     <td data-l="Datas">${vgBrd(x.ida)} a ${vgBrd(x.volta)}</td><td data-l="Quem">${x.pessoas} ${x.pessoas > 1 ? 'pessoas' : 'pessoa'} · ${(VG_EST[x.estilo] || VG_EST.meio).n.toLowerCase()}${x.tipo === 'sabatico' ? ' · <b>sabático</b>' : ''}</td>
     <td data-l="Total" class="vg-num">${(vgRotNorm(x, v), fm(x.rot.paradas.length ? vgRotResumo(x).total : x.total))}</td>
     <td data-l="Status"><select data-vgvst="${x.id}" aria-label="Status da viagem">${Object.entries(VG_VST).map(([k, n]) => `<option value="${k}"${x.st === k ? ' selected' : ''}>${n}</option>`).join('')}</select></td>
-    <td><div class="vg-pa"><button type="button" class="btn tiny" data-vgrabre="${x.id}">Roteiro</button><button type="button" class="btn ghost tiny" data-vgpdf="${x.id}">PDF <span class="vg-wip">Em andamento</span></button><button type="button" class="btn danger tiny" data-vgvdel="${x.id}">Remover</button></div></td></tr>`).join('')}</tbody>`;
+    <td><div class="vg-pa"><button type="button" class="btn tiny" data-vgrabre="${x.id}">Roteiro</button><button type="button" class="btn ghost tiny" data-vgpdf="${x.id}">PDF <span class="vg-wip">Em andamento</span></button><button type="button" class="btn danger tiny" data-vgvdel="${x.id}">Remover</button></div></td></tr>${vgCxLinha(x)}`).join('')}</tbody>`;
   const m = MODS.find(x => x.id === 'viag'), lk = [['viagens', 'Mapa e lugares', 'Onde já foi, a lista de lugares, as datas e o sorteio.'], ['viagcmp', 'Comparar', 'Os lugares lado a lado nas suas datas: época, custos, visto e o melhor mês.'], ['viagrot', 'Roteiro', 'Cidades, noites, trechos, rota mais barata, hospedagem e passeios.'], ['viagcus', 'Custos', 'Hoje x projetado, seguro, como pagar, Meu plano e checklist.'], ['viagdur', 'Durante a viagem', '+ Gasto no celular, saldo do dia e resumo por país e mês.']];
   $('vgv-links').innerHTML = lk.map(([t, n, d]) => `<button type="button" class="md-card" style="--mc:${m.corNav}" data-tab="${t}"><div class="md-img">${MOD_SVG.viag}</div><h3>${esc(n)}</h3><p>${esc(d)}</p></button>`).join('');
 }
@@ -12920,7 +13139,8 @@ function chart(el, roEl, n, series, fmtY, xLabel, startCursor, fmtR = fm) {
     s.v.forEach((v, j) => { if (v == null || !isFinite(v)) { pen = false; return; } d += (pen ? 'L' : 'M') + X(j).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; });
     return `<path data-si="${si}" d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w || 2}" stroke-linejoin="round" ${s.dash ? 'stroke-dasharray="5 4"' : ''}/>`;
   }).join('');
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img">${g}${zero}${xt}${paths}<line class="cursor" x1="0" x2="0" y1="${pt}" y2="${Hh - pb}" visibility="hidden"/><rect x="${pl}" y="${pt}" width="${W - pl - pr}" height="${Hh - pt - pb}" fill="transparent"/></svg>`;
+  const chNome = ((el.closest('section') || el).querySelector('h2, h3') || {}).textContent || 'Gráfico';
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(chNome.trim() + ': ' + series.map(x => x.name).filter(Boolean).join(', '))}">${g}${zero}${xt}${paths}<line class="cursor" x1="0" x2="0" y1="${pt}" y2="${Hh - pb}" visibility="hidden"/><rect x="${pl}" y="${pt}" width="${W - pl - pr}" height="${Hh - pt - pb}" fill="transparent"/></svg>`;
   const svg = el.querySelector('svg'), cur = svg.querySelector('.cursor');
   const show = t => {
     roEl.innerHTML = `<span>${xLabel(t)}</span>` + series.filter(s => s.v[t] != null).map(s => `<span style="color:${s.c}">● ${esc(s.name)}: <b>${fmtR(s.v[t])}</b></span>`).join('');
@@ -13210,7 +13430,7 @@ function buildCenarios() {
   $('cen-proprio').checked = !!cen.proprio; $('presetSeg').hidden = !cen.proprio;
   $('presetSeg').innerHTML = PRESETS.map(p => `<button type="button" data-preset="${p.id}" aria-pressed="${cen.preset === p.id}">${p.nome}</button>`).join('');
   // tabela de carteira (entradas fixas, saídas por id)
-  $('tbl-alvo').innerHTML = `<thead><tr><th>Classe</th><th>Líquido a.a.</th><th>Real</th><th class="barcell"></th><th>Risco</th><th>Alvo %</th><th>Hoje (R$)</th></tr></thead><tbody>${CLASSES.map(c => `
+  $('tbl-alvo').innerHTML = `<thead><tr><th>Classe</th><th>Líquido a.a.</th><th>Real</th><th class="barcell"><span class="sr-only">Barra</span></th><th>Risco</th><th>Alvo %</th><th>Hoje (R$)</th></tr></thead><tbody>${CLASSES.map(c => `
     <tr><td class="name">${c.nome}</td>
     <td id="o-net-${c.id}"></td><td id="o-real-${c.id}"></td><td class="barcell"><div class="bar" id="o-bar-${c.id}"></div></td>
     <td title="${c.liq}">${'●'.repeat(c.risco)}<span style="opacity:.25">${'●'.repeat(5 - c.risco)}</span></td>
@@ -14122,7 +14342,8 @@ $('cor-prev').addEventListener('click', e => {
   if (e.target.id === 'cor-go' && corPrev) {
     const tot = corTotais(), fl = corFluxos(), nomes = [];
     state.ativos = ativos().map(a => tot[a.id] != null ? (nomes.push(`${a.nome} ${fm2(tot[a.id])}`), Object.assign({}, a, { receb: Math.round(tot[a.id] * 100) / 100, fluxos: fl[a.id] })) : a);
-    save(); corPrev = null; renderCorPrev(); renderCarteira();
+    if (nomes.length) state.corImp = hojeISO();
+    save(); try { renderPess(); } catch (er) {} corPrev = null; renderCorPrev(); renderCarteira();
     $('cor-msg').textContent = `"Já recebido" atualizado: ${nomes.join(' · ')}.`;
     impPop('cor', nomes.length ? 'ok' : 'aviso', nomes.length ? `"Já recebido" atualizado em ${plural(nomes.length, 'aplicação', 'aplicações')}` : 'Nenhuma aplicação foi atualizada', nomes.length ? nomes : ['Nenhuma linha estava marcada para usar. Escolha a aplicação de cada linha e importe de novo.']);
   }
@@ -15562,7 +15783,7 @@ function renderGastos() {
       + rosca('Por grupo', Object.entries(porG).map(([g, v]) => ({ nome: g, v, c: corG[g] || 'var(--plan)' })), pct(t.tot / (orcTot || t.tot), 0), 'do orçamento') : ''; }
   const maxV = Math.max(1, ...cats().map(c => Math.max(t.porCat[c.nome] || 0, +c.orc || 0)));
   const extra = Object.keys(t.porCat).filter(c => !cats().find(x => x.nome === c)).map(nome => ({ nome, grupo: 'Estilo de vida', orc: 0 }));
-  $('tbl-cat').innerHTML = `<thead><tr><th>Categoria</th><th>Grupo</th><th>Gasto</th><th>Orçamento</th><th class="barcell"></th><th>Diferença</th></tr></thead><tbody>${cats().concat(extra).filter(c => t.porCat[c.nome] || c.orc).map(c => { const g = t.porCat[c.nome] || 0, o = +c.orc || 0, over = o && g > o;
+  $('tbl-cat').innerHTML = `<thead><tr><th>Categoria</th><th>Grupo</th><th>Gasto</th><th>Orçamento</th><th class="barcell"><span class="sr-only">Barra</span></th><th>Diferença</th></tr></thead><tbody>${cats().concat(extra).filter(c => t.porCat[c.nome] || c.orc).map(c => { const g = t.porCat[c.nome] || 0, o = +c.orc || 0, over = o && g > o;
     return `<tr><td class="name">${esc(c.nome)}</td><td class="name">${c.grupo}</td><td>${fm(g)}</td><td>${o ? fm(o) : '—'}</td><td class="barcell"><div class="bar" style="width:${Math.max(0, g / maxV * 100)}%;background:${over ? 'var(--bad)' : 'var(--accent)'}"></div></td><td class="${over ? 'neg' : ''}">${o ? (o - g >= 0 ? '' : '−') + fm(Math.abs(o - g)) : '—'}</td></tr>`; }).join('')}
     <tr><td class="name"><b>Total</b></td><td></td><td><b>${fm(t.tot)}</b></td><td>${fm(orcTot)}</td><td></td><td class="${t.tot > orcTot ? 'neg' : ''}">${(orcTot - t.tot >= 0 ? '' : '−') + fm(Math.abs(orcTot - t.tot))}</td></tr></tbody>`;
   render12();
@@ -16414,6 +16635,9 @@ function calcPlano(extra, cenSim) {
   const ipX = cs ? (+(cs.aj || {}).ipca || 0) / 100 : 0, rendaX = cs ? +cs.extra || 0 : 0, cusP = cs ? cusPcts(cs) : {}, cusI = cs && /^\d{4}-\d{2}$/.test(cs.custoDe || '') ? mIndex(cs.custoDe) : 0;
   const P = state.plan, i0 = mIndex(P.inicio), fim = Math.max(i0 + Math.round((+P.anos || 10) * 12), HOJE_IDX + Math.round(state.cfg.anos * 12) + 13, mdFimIdx(), scFimIdx());
   const L = linhasPlano(), cur = {}, salL = L.find(l => l.key === 'rec~sal');
+  // benefícios do emprego de hoje (Trajetória): somam na renda como já somam nas opções futuras
+  let empH = null; try { empH = state.carr && Array.isArray(state.carr.emps) ? ctEmpAtual() : null; } catch (e) { empH = null; }
+  const benH = empH && ['clt', 'pj', 'socio'].includes(empH.tipo) ? +empH.ben || 0 : 0, benHFim = empH && empH.fim ? mIndex(empH.fim) : Infinity;
   (state.orc.regimes || []).forEach(r => regDeds(r).forEach(d => { const key = 'ded~' + d.id;
     L.push({ key, ck: key + '@' + r.id, nome: d.nome, tipo: 'ded', pct: d.modo === 'pct', calc: ['inss', 'irrf', 'inss11', 'irrf11'].includes(d.modo) ? d.modo : undefined, base: +d.valor || 0, reaj: d.modo === 'fixo' ? 'ipca_anual' : 'nenhum', pctA: 0, mesA: 1, reg: r.id, o: d }); }));
   L.forEach(l => { if (!l.reg && l.tipo === 'ded' && MOD_DED.includes(l.key.slice(4))) l.modDed = true; });
@@ -16454,6 +16678,7 @@ function calcPlano(extra, cenSim) {
       if (i === mIndex(rg.mes)) x += (+rg.resc || 0) + (+rg.fgts || 0) + (+rg.saida || 0);
       if (+rg.seg > 0 && rg.segDe && rg.segAte && i >= mIndex(rg.segDe) && i <= mIndex(rg.segAte)) x += +rg.seg;
       if (x) { evRec += x; evs['reg:' + rg.id] = x; } }
+    if (!rg && benH > 0 && i <= benHFim) { evRec += benH; evs['carr:ben'] = benH; }
     // compras do plano
     let parc = 0, lump = 0, posse = 0, rendaB = 0; const porCompra = [];
     let venda = 0;
@@ -16505,8 +16730,8 @@ function renderPlano() {
   renderItens();
   // mudanças programadas
   const L = pl.L.filter(l => !l.reg), opL = sel => L.map(l => `<option value="${esc(l.key)}" ${l.key === sel ? 'selected' : ''}>${esc(l.nome)}${l.pct ? ' (%)' : ''}</option>`).join('');
-  $('tbl-mud').innerHTML = `<thead><tr><th>Linha</th><th>A partir de</th><th>Novo valor</th><th></th></tr></thead><tbody>${(P.mud || []).map(m => `<tr><td class="name"><select data-bind="plmud:${m.id}:key" aria-label="Linha">${opL(m.key)}</select></td><td><input type="month" data-bind="plmud:${m.id}:mes" value="${esc(m.mes)}" aria-label="A partir de"></td><td><input type="number" step="100" data-bind="plmud:${m.id}:valor" value="${+m.valor || 0}" aria-label="Novo valor"></td><td><button class="btn danger tiny" type="button" data-delpl="mud:${m.id}">remover</button></td></tr>`).join('') || '<tr><td class="name" colspan="4"><span class="subdet">Nenhuma mudança. Ex.: salário bruto R$ 22.000 a partir de mar/27.</span></td></tr>'}</tbody>`;
-  $('tbl-ev').innerHTML = `<thead><tr><th>Evento</th><th>Tipo</th><th>Valor</th><th>Mês</th><th>Todo ano</th><th></th></tr></thead><tbody>${(P.ev || []).map(e => `<tr><td class="name"><input type="text" class="name" data-bind="plev:${e.id}:nome" value="${esc(e.nome)}" aria-label="Nome do evento"></td><td class="name"><select data-bind="plev:${e.id}:tipo" aria-label="Tipo"><option value="gasto" ${e.tipo !== 'receita' ? 'selected' : ''}>Gasto</option><option value="receita" ${e.tipo === 'receita' ? 'selected' : ''}>Receita</option></select></td><td><input type="number" step="500" data-bind="plev:${e.id}:valor" value="${+e.valor || 0}" aria-label="Valor"></td><td><input type="month" data-bind="plev:${e.id}:mes" value="${esc(e.mes)}" aria-label="Mês"></td><td><input type="checkbox" data-bind="plev:${e.id}:anual" ${e.anual ? 'checked' : ''} aria-label="Repete todo ano"></td><td><button class="btn danger tiny" type="button" data-delpl="ev:${e.id}">remover</button></td></tr>`).join('') || '<tr><td class="name" colspan="6"><span class="subdet">Nenhum evento. Ex.: férias de R$ 15.000 em dezembro, todo ano; bônus em março.</span></td></tr>'}${soPlanEvs().map(e => `<tr><td class="name">${esc(e.nome)}</td><td class="name">Receita</td><td>${fm(e.valor)}</td><td>${mLabel(mIndex(e.mes))}</td><td></td><td><a class="lm-ir" data-lmtab="stock" data-lmsec="Evento de liquidez">vem de Stock options</a></td></tr>`).join('')}</tbody>`;
+  $('tbl-mud').innerHTML = `<thead><tr><th>Linha</th><th>A partir de</th><th>Novo valor</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody>${(P.mud || []).map(m => `<tr><td class="name"><select data-bind="plmud:${m.id}:key" aria-label="Linha">${opL(m.key)}</select></td><td><input type="month" data-bind="plmud:${m.id}:mes" value="${esc(m.mes)}" aria-label="A partir de"></td><td><input type="number" step="100" data-bind="plmud:${m.id}:valor" value="${+m.valor || 0}" aria-label="Novo valor"></td><td><button class="btn danger tiny" type="button" data-delpl="mud:${m.id}">remover</button></td></tr>`).join('') || '<tr><td class="name" colspan="4"><span class="subdet">Nenhuma mudança. Ex.: salário bruto R$ 22.000 a partir de mar/27.</span></td></tr>'}</tbody>`;
+  $('tbl-ev').innerHTML = `<thead><tr><th>Evento</th><th>Tipo</th><th>Valor</th><th>Mês</th><th>Todo ano</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody>${(P.ev || []).map(e => `<tr><td class="name"><input type="text" class="name" data-bind="plev:${e.id}:nome" value="${esc(e.nome)}" aria-label="Nome do evento"></td><td class="name"><select data-bind="plev:${e.id}:tipo" aria-label="Tipo"><option value="gasto" ${e.tipo !== 'receita' ? 'selected' : ''}>Gasto</option><option value="receita" ${e.tipo === 'receita' ? 'selected' : ''}>Receita</option></select></td><td><input type="number" step="500" data-bind="plev:${e.id}:valor" value="${+e.valor || 0}" aria-label="Valor"></td><td><input type="month" data-bind="plev:${e.id}:mes" value="${esc(e.mes)}" aria-label="Mês"></td><td><input type="checkbox" data-bind="plev:${e.id}:anual" ${e.anual ? 'checked' : ''} aria-label="Repete todo ano"></td><td><button class="btn danger tiny" type="button" data-delpl="ev:${e.id}">remover</button></td></tr>`).join('') || '<tr><td class="name" colspan="6"><span class="subdet">Nenhum evento. Ex.: férias de R$ 15.000 em dezembro, todo ano; bônus em março.</span></td></tr>'}${soPlanEvs().map(e => `<tr><td class="name">${esc(e.nome)}</td><td class="name">Receita</td><td>${fm(e.valor)}</td><td>${mLabel(mIndex(e.mes))}</td><td></td><td><a class="lm-ir" data-lmtab="stock" data-lmsec="Evento de liquidez">vem de Stock options</a></td></tr>`).join('')}</tbody>`;
   // eventos e mudanças que estão só na simulação: marcados nas tabelas
   [['ev', 'plev', 'nome'], ['mud', 'plmud', 'key']].forEach(([lst, bd, campo]) => (P[lst] || []).filter(x => x.sim).forEach(x => { const el = document.querySelector(`[data-bind="${bd}:${x.id}:${campo}"]`), td = el && el.closest('td'); if (td && !td.querySelector('.ev-simchip')) td.insertAdjacentHTML('beforeend', `<a href="#" class="chip amber ev-simchip" data-simir="${lst}:${x.id}" title="Não conta no plano. Abrir na Simulação">só simulação</a>`); }));
   // KPIs
@@ -16558,6 +16783,7 @@ function renderPlanoMM(pl) {
   g('rec', 'Receita líquida', i => M(i).liq, [...L.filter(l => l.tipo === 'rec').map(l => Lh(l.key === 'rec~sal' && (state.orc.regimes || []).length ? 'Salário ou faturamento' : l.nome, i => M(i).v[l.key] || 0, true)), ...L.filter((l, j) => l.tipo === 'ded' && L.findIndex(x => x.key === l.key) === j).map(l => Lh(`− ${l.nome}`, i => -(M(i).v[l.key] || 0)))]);
   g('custos', 'Custos', i => -M(i).custos, GRUPOS.flatMap(gr => L.filter(l => l.tipo === 'cat' && l.grupo === gr.id).map(l => Lh(`${l.nome}`, i => -(M(i).v[l.key] || 0)))));
   g('compras', 'Compras e eventos', i => M(i).rendaB + M(i).evRec - M(i).evGas - M(i).parc - M(i).lump - M(i).posse, [
+    Lh('Benefícios e extras do trabalho', i => Object.keys(M(i).evs).filter(k => k === 'carr:ben' || k.startsWith('reg:')).reduce((t, k) => t + (+M(i).evs[k] || 0), 0)),
     Lh('Parcelas', i => -M(i).parc), Lh('Entradas e compras à vista', i => -M(i).lump), Lh('Custos de ter − o que deixa de pagar', i => -M(i).posse), Lh('Renda dos bens', i => M(i).rendaB),
     ...planEvs(state.plan).filter((e, k, a) => a.findIndex(y => y.id === e.id) === k).map(e => Lh(e.nome || 'Evento', i => (M(i).evs[e.id] || 0) * (e.tipo === 'receita' ? 1 : -1)))]);
   g('sobra', 'Sobra do mês', i => M(i).sobra, [], 'res');
@@ -16913,7 +17139,7 @@ function renderOrcamento() {
   const ult = fechados.length ? fechamento(fechados[fechados.length - 1]) : null;
   // receitas e deduções
   const brutoT = pm.bruto;
-  $('tbl-orc-rec').innerHTML = `<thead><tr><th>Linha</th><th>Como</th><th>Valor</th><th>Reajuste</th><th>Neste mês</th><th></th></tr></thead><tbody>
+  $('tbl-orc-rec').innerHTML = `<thead><tr><th>Linha</th><th>Como</th><th>Valor</th><th>Reajuste</th><th>Neste mês</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody>
     <tr class="og"><td class="name" colspan="6">Receitas</td></tr>
     ${state.orc.receitas.map(r => `<tr><td class="name"><input type="text" class="name" data-bind="orcrec:${r.id}:nome" value="${esc(r.nome)}" aria-label="Nome da receita"></td><td class="name">R$ por mês</td><td><input type="number" step="100" data-bind="orcrec:${r.id}:valor" value="${+r.valor || 0}" aria-label="Valor de ${esc(r.nome)}"></td>${reajCel('orcrec', r.id, r, 'rec', r.nome)}<td>${fm(pm.v['rec~' + r.id])}</td><td><button class="btn danger tiny" type="button" data-delorc="rec:${r.id}">remover</button></td></tr>`).join('')}
     <tr><td class="name" colspan="6"><button class="btn ghost tiny" type="button" data-addorc="rec">+ Receita</button></td></tr>
@@ -16925,7 +17151,7 @@ function renderOrcamento() {
   const media = {}; let nM = 0;
   const msMed = mesesMedia(); msMed.forEach(m => { const t = totaisMes(m); nM++; Object.entries(t.porCat).forEach(([c, x]) => { media[c] = (media[c] || 0) + x; }); });
   const gr = GRUPOS.map(g => g.id);
-  $('tbl-orc-cat').innerHTML = `<thead><tr><th>Categoria</th><th>Grupo</th><th>Valor de hoje (R$/mês)</th><th>Reajuste</th><th>${msMed.length ? 'Média ' + rotMedia(msMed) : 'Média dos 3 meses'}</th><th></th></tr></thead><tbody>
+  $('tbl-orc-cat').innerHTML = `<thead><tr><th>Categoria</th><th>Grupo</th><th>Valor de hoje (R$/mês)</th><th>Reajuste</th><th>${msMed.length ? 'Média ' + rotMedia(msMed) : 'Média dos 3 meses'}</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody>
     ${gr.map(g => { const cs = cats().filter(c => (c.grupo || 'Estilo de vida') === g); if (!cs.length) return '';
       return `<tr class="og"><td class="name">${g}</td><td></td><td>${fm(cs.reduce((s, c) => s + (+c.orc || 0), 0))}</td><td></td><td>${nM ? fm(cs.reduce((s, c) => s + (media[c.nome] || 0), 0) / nM) : '—'}</td><td></td></tr>` +
       cs.map(c => `<tr><td class="name">${esc(c.nome)}</td><td class="name"><select data-bind="orccat:${esc(c.nome)}:grupo" aria-label="Grupo de ${esc(c.nome)}">${gr.map(x => `<option ${x === c.grupo ? 'selected' : ''}>${x}</option>`).join('')}</select></td><td><input type="number" step="50" data-bind="orccat:${esc(c.nome)}:orc" value="${+c.orc || 0}" aria-label="Orçamento de ${esc(c.nome)}"></td>${reajCel('orccat', c.nome, c, 'cat', c.nome)}<td>${nM ? fm((media[c.nome] || 0) / nM) : '—'}</td><td><button class="btn danger tiny" type="button" data-delorc="cat:${esc(c.nome)}">remover</button></td></tr>`).join(''); }).join('')}
@@ -16997,7 +17223,7 @@ function renderFechamento() {
     ${tot('Investimentos no fim do mês', F.tp.fim, F.tr.fim, 1, 'mm-g saldo', null, `aguardando checkpoint de ${mLabel(F.i)} <button type="button" class="btn tiny" data-ircp="${mk}">Registrar checkpoint</button>`)}
     ${F.tr.naoExp == null ? '' : `<tr class="mm-s fe-nexp"><td class="name">Diferença não explicada <span class="subdet">checkpoint − (início + sobra + rendimento)</span></td><td><span class="z">—</span></td><td class="${Math.abs(F.tr.naoExp) < 0.5 ? '' : F.tr.naoExp > 0 ? 'pos' : 'neg'}">${(F.tr.naoExp > 0 ? '+' : F.tr.naoExp < 0 ? '−' : '') + fm(Math.abs(F.tr.naoExp))}</td><td colspan="2" class="name"><span class="subdet">${F.cpPrev ? pct(F.tr.naoExp / F.cpPrev, 2) + ' do saldo inicial' : ''}</span></td></tr>`}
   </tbody>`;
-  $('fe-hint').textContent = `${F.temLanc ? `Custos reais vêm dos ${totaisMes(mk).n} lançamentos de Gastos deste mês; digite um valor para substituir.` : 'Ainda não há lançamentos de Gastos neste mês: os custos reais aparecem quando houver, ou digite direto.'} ${F.cpPrev == null ? 'Sem checkpoint do mês anterior, o rendimento projetado não é calculado.' : ''} ${F.cpNow == null ? `O real do fim do mês vem do checkpoint de ${mLabel(F.i)}.` : ''} ${F.assumido.rend === 'est' ? 'O rendimento real é estimado pelas taxas de cada aplicação da Carteira (CDI e IPCA do ano, antes do IR); digite o valor do extrato da corretora, se tiver. A diferença não explicada mostra o que sobra: entradas e saídas fora dos lançamentos, variação de ações e fundos ou erro do checkpoint.' : ''}`.trim();
+  $('fe-hint').textContent = [F.temLanc ? `Custos reais: ${totaisMes(mk).n} lançamentos de Gastos deste mês. Digite um valor para trocar.` : 'Sem lançamentos de Gastos neste mês. Importe a fatura em Gastos ou digite os custos aqui.', F.cpPrev == null ? 'Para ver o rendimento projetado, registre o checkpoint do mês anterior.' : '', F.cpNow == null ? `O real do fim do mês vem do checkpoint de ${mLabel(F.i)}.` : ''].filter(Boolean).join('\n') + ('\n' + `${F.assumido.rend === 'est' ? 'O rendimento real é estimado pelas taxas de cada aplicação da Carteira (CDI e IPCA do ano, antes do IR); digite o valor do extrato da corretora, se tiver. A diferença não explicada mostra o que sobra: entradas e saídas fora dos lançamentos, variação de ações e fundos ou erro do checkpoint.' : ''}`.trim()).trimEnd();
   render12();
 }
 const feAbertos = new Set();
@@ -17297,6 +17523,7 @@ const BUILD = { carrtraj: () => {}, modulos: () => {}, simcen: () => {}, agcal: 
 // (i) de cada seção: o que mostra e de onde vêm os números (chave: aba:data-nav)
 const INFO_SEC = {
   'comousar:Resumo': 'Para cada módulo: se já tem o mínimo para funcionar (os obrigatórios), quantos opcionais você resolveu e um botão para o próximo passo. Um opcional conta como resolvido quando você preenche ou marca que não tem.',
+  'comousar:Comece por aqui': 'Os passos sem os quais o painel não calcula nada. Com eles feitos, o resto é opcional: você escolhe o que faz sentido e pode deixar para depois.',
   'comousar:Simulação': 'Os passos da Simulação. Nada é obrigatório: serve para comparar caminhos antes de decidir o que vale em Finanças.',
   'comousar:Finanças': 'Os passos das Finanças. Os três obrigatórios são a base de tudo: sem renda, aplicações e checkpoint, o plano não tem de onde partir.',
   'comousar:Carreira': 'Os passos de Carreira. Todos são opcionais.',
@@ -17328,10 +17555,11 @@ const INFO_SEC = {
   'indnum:Quanto precisa durar': 'Pela idade: o número é o valor que, rendendo o rendimento real escolhido, paga o custo todo mês, corrigido pela inflação, até a idade escolhida, e acaba em zero. Taxa fixa: número = custo do ano ÷ taxa; o dinheiro dura para sempre se o rendimento real for maior que a taxa. O rendimento é real (acima da inflação) e líquido de IR; em branco, usa 4% ao ano, mais prudente que o do Meu plano para um período de 40 a 50 anos.',
   'comousar:Família': 'Os passos da Família. Todos são opcionais.',
   'comousar:Agenda': 'Os passos da Agenda. Todos são opcionais.',
-  'agcal:Mês': 'Toque num dia para ver o que tem nele, ou num compromisso para editar. Em itálico, as datas que vêm do resto do painel (viagens).',
+  'agcal:Mês': 'Toque num dia para ver o que tem nele, ou num compromisso para editar. Em itálico, as datas que vêm do resto do painel (viagens e datas especiais da família).',
   'agcal:Dia escolhido': 'Tudo o que cai no dia tocado, inclusive as repetições.',
   'agcal:Próximos 30 dias': 'A agenda em lista, de hoje até 30 dias, com as repetições.',
   'agcal:Do painel neste mês': 'O que o resto do painel marca para este mês sem dia exato: aniversários (mês de nascimento), chegada de filho, compras e eventos do Meu plano.',
+  'agcal:Levar para o Google Agenda': 'Baixa um arquivo com os seus compromissos para importar no Google Agenda (ou em outro calendário). Vai uma cópia de agora: se mudar algo aqui, baixe e importe de novo.',
   'agcal:Mostrar também': 'Escolha quais datas do resto do painel entram no calendário. Elas não ficam salvas na agenda: mudam sozinhas quando você muda o módulo de origem.',
   'aglis:Minhas listas': 'O preço é por unidade e opcional. Vigiar preço cria o produto no Radar de preços com o nome do item. Tirar os marcados apaga o que você já comprou.',
   'famvg:Filhos': 'Fase agora e custo por mês usam a idade de hoje. O total soma do próximo mês (ou do nascimento) até a idade final, em R$ de hoje, mais o parto e o enxoval dos previstos.',
@@ -17339,6 +17567,7 @@ const INFO_SEC = {
   'famvg:Linha do tempo': 'Cada filho do nascimento (ou de hoje) até a idade final do custo. Tracejado: só simulação.',
   'famvg:Partes do módulo': 'Atalhos para as partes do módulo.',
   'fampes:Pessoas da casa': 'Renda líquida por mês das outras pessoas: soma com a sua para sugerir o padrão de gastos e entra na divisão proporcional em Orçamento da casa. Dependente no IR: cada um abate R$ 2.275,08 por ano da base na declaração completa, valor aproximado da tabela vigente.',
+  'fampes:Datas especiais': 'Com “todo ano” marcado, a data volta na Agenda a cada ano, com quantos anos faz (Casamento, 5 anos). Sem marcar, aparece só uma vez. Para tirar da Agenda, desmarque Aniversários e datas especiais em Agenda › Mostrar também.',
   'fampes:Padrão de gastos': 'Muda só os valores sugeridos. Econômico: metade do Intermediário e escola pública. Alto: 1,8 vez o Intermediário. Os valores sugeridos são estimativas de 2026, aproximadas.',
   'fampes:Filhos': 'Previsto: nascimento no futuro. Gêmeos e trigêmeos ficam ligados: mesmo nascimento, um parto e uma licença, enxoval e custos de cada bebê. Licença sem renda: a sua renda líquida do plano para nesses meses, como no sabático.',
   'famvg:Orçamento da casa': 'Resumo do Orçamento da casa: contas por mês, quanto cada um põe, o saldo de quem deve a quem até este mês e a reserva da família.',
@@ -17393,7 +17622,7 @@ const INFO_SEC = {
   'inicio:Total dos módulos': 'Para cada módulo, quanto os itens do cenário Real mudam o investido no fim do plano (já incluído no plano). Para ver o efeito de outros itens, use o módulo Simulação.',
   'trabvg:Próximos no tempo': 'A linha do tempo só com os itens deste módulo: bens e eventos com as parcelas até o fim, e os valores a receber e a pagar.',
   'trabvg:Partes do módulo': 'Atalhos para as partes do módulo.',
-  'viagvg:Minhas viagens': 'As viagens escolhidas no Comparar, com datas, pessoas, estilo, total estimado no momento da escolha e o status.',
+  'viagvg:Minhas viagens': 'As viagens escolhidas no Comparar, com datas, pessoas, estilo, total estimado no momento da escolha e o status. Embaixo de cada uma, a caixinha: quanto já guardou, quanto falta por mês até a ida e o que entrou em cada mês.',
   'viagvg:Partes do módulo': 'Atalhos para Mapa e lugares e Comparar.',
   'viagens:Mapa': 'Países em azul: onde você já foi. Laranja e amarelo: países com lugares Quero ir ou Talvez na sua lista. Os pontos são os lugares; países pequenos demais para o mapa aparecem como bolinhas. As barras mostram quantos países de cada continente você já conhece.',
   'viagens:Datas': 'As datas, o número de pessoas e o estilo (econômica, meio a meio ou luxo) valem para todos os lugares: o total estimado da lista, o sorteio e o Comparar mudam juntos. Tipo de viagem filtra o sorteio.',
@@ -17537,8 +17766,10 @@ document.addEventListener('click', e => { const b = (e.target.closest && e.targe
   secRecolhidas = secRecolhidas.includes(k) ? secRecolhidas.filter(x => x !== k) : [...secRecolhidas, k];
   try { localStorage.setItem('painel-secoes-recolhidas', JSON.stringify(secRecolhidas)); } catch (err) {} prepSecoes(); });
 let prepT = 0; new MutationObserver(() => { clearTimeout(prepT); prepT = setTimeout(prepSecoes, 60); }).observe(document.body, { childList: true, subtree: true });
+// sk2 (Diretoria): a seta sai de dentro do botão do menu e vira um botão ao lado
+document.querySelectorAll('.nav-head > .caret[data-navtog]').forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'caret'; b.dataset.navtog = c.dataset.navtog; const nm = (c.parentNode.textContent || '').replace('▾', '').trim(); b.setAttribute('aria-label', 'Abrir ou recolher as partes de ' + nm); b.textContent = '▾'; c.parentNode.after(b); c.remove(); });
 function aplicarNav() {
-  document.querySelectorAll('.nav-group').forEach(g => { const id = g.querySelector('.nav-head').dataset.tab; g.classList.toggle('fechado', !(navAbertos ? navAbertos.includes(id) : id === tab)); });
+  document.querySelectorAll('.nav-group').forEach(g => { const id = g.querySelector('.nav-head').dataset.tab, ab = navAbertos ? navAbertos.includes(id) : id === tab; g.classList.toggle('fechado', !ab); const c = g.querySelector(':scope > .caret'); if (c) { c.setAttribute('aria-expanded', String(ab)); const h = g.querySelector('.nav-head'); if (h.offsetHeight) g.style.setProperty('--caret-top', (h.offsetTop + (h.offsetHeight - 24) / 2) + 'px'); } });
   aplicarSecoes();
 }
 let secFechadas = [];
@@ -17585,9 +17816,9 @@ const MODS = [
   { id: 'trab', corNav: '#3FB8AF', nome: 'Bens e compromissos', cor: 'var(--s2)', vg: 'trabvg', desc: 'Imóveis, carros e outros bens, eventos como casamento e reforma, e dívidas a receber e a pagar. O que entra no plano vai para o Meu plano.', tabs: ['trabvg', 'compras'] },
   { id: 'carr', corNav: '#B39DDB', nome: 'Carreira', cor: 'var(--s5)', vg: 'carrtraj', desc: 'Trajetória: seus empregos por período, com os reajustes, e opções para o futuro lado a lado. PJ e PF: CLT contra PJ e quanto pedir. Stock options: vesting e liquidez.', tabs: ['carrtraj', 'pjpf', 'stock'] },
   { id: 'viag', corNav: '#5fc2f5', nome: 'Viagens', cor: 'var(--s8)', vg: 'viagens', desc: 'Mapa de onde já foi e de onde quer ir, sorteio, comparação de destinos nas suas datas o roteiro com a rota mais barata, os custos ligados ao Meu plano e os gastos durante a viagem.', tabs: ['viagvg', 'viagens', 'viagcmp', 'viagrot', 'viagcus', 'viagdur'] },
-  { id: 'neg', corNav: '#a3e05a', nome: 'Empreendimentos', cor: 'var(--s7)', vg: 'negvg', desc: 'Suas ideias e empresas: DRE com as suas linhas, fluxo de caixa, quanto pôr e quanto chega para você no Meu plano. Abrir empresa com a comparação de regimes, oportunidades de custo, pesquisa de mercado com IA, viabilidade, contabilidade fácil, preço, valuation, sócios e comparação.', tabs: ['negvg', 'negcad', 'negdre', 'negfc', 'negabr', 'negeco', 'negpesq', 'negviab', 'negcont', 'negval', 'negprec', 'negsoc', 'negcmp'] },
-  { id: 'fam', corNav: '#fb7185', nome: 'Família', cor: 'var(--s6)', vg: 'famvg', desc: 'Quem mora com você e os filhos, já nascidos ou previstos (gêmeos também): quanto cada um custa em cada fase, a chegada, a licença e o efeito no Meu plano. E o orçamento da casa: meu, seu e nosso, divisão das contas, quem deve a quem e a reserva da família. No site, a família compartilha o orçamento e as metas, e cada um escolhe o que mostra.', tabs: ['famvg', 'fampes', 'famcasa', 'famcomp'] },
-  { id: 'agen', corNav: '#34d399', nome: 'Agenda', cor: 'var(--s7)', vg: 'agcal', desc: 'Calendário com seus compromissos e contas, lembretes, as datas que o painel já conhece (viagens, aniversários, compras) e listas de compras.', tabs: ['agcal', 'aglis'] },
+  { id: 'neg', corNav: '#8FC27A', nome: 'Empreendimentos', cor: 'var(--s7)', vg: 'negvg', desc: 'Suas ideias e empresas: DRE com as suas linhas, fluxo de caixa, quanto pôr e quanto chega para você no Meu plano. Abrir empresa com a comparação de regimes, oportunidades de custo, pesquisa de mercado com IA, viabilidade, contabilidade fácil, preço, valuation, sócios e comparação.', tabs: ['negvg', 'negcad', 'negdre', 'negfc', 'negabr', 'negeco', 'negpesq', 'negviab', 'negcont', 'negval', 'negprec', 'negsoc', 'negcmp'] },
+  { id: 'fam', corNav: '#E58A9A', nome: 'Família', cor: 'var(--s6)', vg: 'famvg', desc: 'Quem mora com você e os filhos, já nascidos ou previstos (gêmeos também): quanto cada um custa em cada fase, a chegada, a licença e o efeito no Meu plano. E o orçamento da casa: meu, seu e nosso, divisão das contas, quem deve a quem e a reserva da família. No site, a família compartilha o orçamento e as metas, e cada um escolhe o que mostra.', tabs: ['famvg', 'fampes', 'famcasa', 'famcomp'] },
+  { id: 'agen', corNav: '#5DBE98', nome: 'Agenda', cor: 'var(--s7)', vg: 'agcal', desc: 'Calendário com seus compromissos e contas, lembretes, as datas que o painel já conhece (viagens, aniversários, compras) e listas de compras.', tabs: ['agcal', 'aglis'] },
   { id: 'indep', corNav: '#8B7FD6', nome: 'Independência financeira', cor: 'var(--s3)', vg: 'indvg', desc: 'Quando dá para parar de trabalhar: o seu número, a data pelo Meu plano, quanto falta para a sua meta e os marcos no caminho. Alavancas mostram o que adianta a data. Renda passiva, INSS e previdência vêm a seguir.', tabs: ['indvg', 'indnum', 'indalv'] },
   { id: 'preco', corNav: '#EF6F5E', nome: 'Radar de preços', cor: 'var(--s2)', vg: 'rdvg', desc: 'O que você quer comprar e o preço que aceita pagar: histórico, selo de preço baixo ou alto, à vista ou parcelado, quando o dinheiro fica pronto e a compra no Meu plano. A pesquisa automática todo dia e o aviso no sino vêm a seguir.', tabs: ['rdvg', 'rdprod', 'rdcomp'] },
   { id: 'edu', corNav: '#60a5fa', nome: 'Educação', cor: 'var(--s4)', breve: true, desc: 'Cursos, faculdade, pós e a escola dos filhos: quanto custam ao longo dos anos, como pagar e o retorno esperado na carreira.', tabs: [] }
@@ -17621,7 +17852,7 @@ function cuPassos() {
   return {
     fin: {
       sobre: 'O centro do app. Junta a sua renda, os gastos, os investimentos e o plano para o futuro. Os outros módulos mandam para cá o que planejam, e é aqui que você vê o total.',
-      precisa: 'Para funcionar, precisa de <b>renda e custos</b>, das <b>aplicações que você já tem</b> e de um <b>primeiro checkpoint</b>. Sem isso, o plano futuro, a Projeção e as projeções ficam vazios.',
+      precisa: 'Para funcionar, precisa de <b>renda e custos</b>, das <b>aplicações que você já tem</b> e de um <b>primeiro checkpoint</b>. Sem isso, o plano futuro e as projeções ficam vazios.',
       passos: [
         { id: 'renda', ob: true, t: 'Renda e custos do mês', d: 'Salário ou faturamento, impostos e quanto gasta por categoria. É a base do plano.', ok: rec, tab: 'orcamento', sec: 'Receitas e custos' },
         { id: 'cart', ob: true, t: 'O que você já tem aplicado', d: 'Cadastre cada aplicação ou suba o PDF da corretora.', ok: ativos().length > 0, tab: 'carteira', sec: 'Cadastrar aplicação' },
@@ -17746,7 +17977,7 @@ function trSvg(lista, ini, cols, svgId) {
   lista.forEach((c, i) => { const [x, y] = pos[i], cor = c.m.corNav, n = ini + i + 1, eu = i === cur;
     h += `<g class="tr-c" tabindex="0" role="link" data-jgir="${esc(c.p.tab || c.m.vg || '')}" data-jgsec="${esc(c.p.sec || '')}"><title>${esc(c.m.nome)}: ${esc(c.p.t)}${c.ok ? ' (feita)' : ''}</title>
       <rect x="${x - S / 2}" y="${y - S / 2}" width="${S}" height="${S}" rx="14" fill="${c.ok ? cor : 'var(--panel)'}" stroke="${eu ? 'var(--accent)' : cor}" stroke-width="${c.ok ? 0 : eu ? 4 : 3}"/>`;
-    h += eu ? `<g transform="translate(${x} ${y - 9})"><circle r="9" fill="var(--accent)"/><path d="M-8 22 Q0 3 8 22 Z" fill="var(--accent)"/></g>` : `<text x="${x}" y="${y + 6}" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="17" fill="${c.ok ? '#0F1F3D' : 'var(--ink)'}">${n}</text>`;
+    h += eu ? `<g transform="translate(${x} ${y - 9})"><circle r="9" fill="var(--accent)"/><path d="M-8 22 Q0 3 8 22 Z" fill="var(--accent)"/></g>` : `<text x="${x}" y="${y + 6}" text-anchor="middle" font-family="var(--f-head, sans-serif)" font-weight="700" font-size="17" fill="${c.ok ? '#0F1F3D' : 'var(--ink)'}">${n}</text>`;
     h += `<text x="${x}" y="${y + S / 2 + 16}" text-anchor="middle" font-family="Mulish, sans-serif" font-size="11.5" fill="var(--muted)">${linhas(c.p.t).map((l, k) => `<tspan x="${x}" dy="${k ? 13 : 0}">${esc(l)}</tspan>`).join('')}</text>`;
     if (c.fim) h += `<path transform="translate(${x + S / 2 - 11} ${y - S / 2 - 11}) scale(.9)" d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.5 5.7 21l1.5-7L2 9.3l7-.8z" fill="#F2C14E" stroke="var(--panel)" stroke-width="1.5"/>`;
     h += '</g>'; });
@@ -17766,6 +17997,21 @@ document.addEventListener('keydown', e => { const g = e.target.closest && e.targ
 function renderComoUsar() {
   try { renderTrilha(); } catch (er) { console.error(er); }
   const P = cuPassos(), vis = MODS.filter(m => m.id !== 'uso' && modLiberado(m) && (m.breve || modEscolhido(m)));
+  // pp1: primeiro só os obrigatórios; os opcionais aparecem quando eles ficam prontos ou com "Ver passos opcionais"
+  const obs = [], op = { n: 0, f: 0 };
+  vis.forEach(m => { const x = P[m.id]; if (!x) return; x.passos.forEach(p => { if (p.ob) obs.push({ m, p }); else { op.n++; if (p.ok) op.f++; } }); });
+  const faltam = obs.filter(o => !o.p.ok).length, soOb = faltam > 0 && !cuOpcAberto;
+  const cob = $('cu-ob');
+  if (cob) { cob.hidden = !obs.length;
+    const li = (o, i) => `<li class="${o.p.ok ? 'ok' : ''}"><span class="hp-n">${o.p.ok ? '✓' : i + 1}</span><div class="hp-t"><b class="cu-tag"><span class="cu-ob-mod">${esc(o.m.nome)}</span>${esc(o.p.t)}</b><span>${esc(o.p.d)}</span></div>
+      ${o.p.ok ? '<span class="chip ok">feito</span>' : `<div class="hp-acs">${o.p.pular ? `<button type="button" class="btn ghost tiny" data-passo-pular="${o.p.id}">${esc(o.p.pular)}</button>` : ''}<button type="button" class="btn tiny" data-lmtab="${o.p.tab}" data-lmsec="${esc(o.p.sec)}">Configurar</button></div>`}</li>`;
+    const resta = op.n - op.f;
+    cob.innerHTML = (faltam ? `<h2>Faltam ${faltam} ${faltam > 1 ? 'passos' : 'passo'} para o painel funcionar</h2><p class="sub">Comece por aqui. Sem ${faltam > 1 ? 'eles' : 'ele'}, o painel não tem de onde partir. O resto é opcional e pode ficar para depois.</p>`
+        : `<h2>O painel já funciona</h2><p class="sub">${obs.length > 1 ? `Os ${obs.length} passos obrigatórios estão feitos` : 'O passo obrigatório está feito'}. Agora escolha, entre os opcionais abaixo, o que faz sentido para você.</p>`)
+      + `<ol class="hp-lista">${obs.map(li).join('')}</ol>`
+      + (faltam && op.n ? `<div class="cu-ob-acs"><button type="button" class="btn ghost tiny" id="cu-opc-tg" aria-expanded="${cuOpcAberto}" aria-controls="cu-res-sec">${cuOpcAberto ? 'Esconder passos opcionais' : 'Ver passos opcionais'}</button><span class="hint">${resta ? (() => { const nm = vis.filter(m => P[m.id] && P[m.id].passos.some(p => !p.ob && !p.ok)).length; return `${resta} ${resta > 1 ? 'opcionais' : 'opcional'} em ${nm} ${nm > 1 ? 'módulos' : 'módulo'}, para quando quiser`; })() : 'Todos os opcionais já estão resolvidos'}</span></div>` : '');
+  }
+  if ($('cu-res-sec')) $('cu-res-sec').hidden = soOb;
   $('cu-res').innerHTML = vis.map(m => {
     const x = P[m.id], ic = `<span class="ic">${MOD_SVG[m.id]}</span>`;
     if (!x) return `<div class="cu-card breve" style="--mc:${m.corNav}"><h3>${ic}${esc(m.nome)}</h3><div class="cu-l"><span>${esc(m.desc)}</span></div><span class="chip">Em breve</span></div>`;
@@ -17779,7 +18025,7 @@ function renderComoUsar() {
   }).join('');
   MODS.forEach(m => {
     const box = $('cu-' + m.id); if (!box) return;
-    box.hidden = !vis.includes(m); if (box.hidden) return; box.style.setProperty('--mc', m.cor);
+    box.hidden = !vis.includes(m) || soOb; if (box.hidden) return; box.style.setProperty('--mc', m.cor);
     const x = P[m.id];
     if (!x) { box.innerHTML = `<h2>${esc(m.nome)}</h2><p class="cu-sobre">${esc(m.desc)}</p><p class="cu-precisa">Ainda em construção. Quando ficar pronto, os passos dele aparecem aqui.</p>`; prepSecoes(); return; }
     const linha = (p, i) => `<li class="${p.ok ? 'ok' : ''}"><span class="hp-n">${p.ok ? '✓' : i + 1}</span><div class="hp-t"><b class="cu-tag">${esc(p.t)} ${p.ob ? '<span class="chip warn">obrigatório</span>' : '<span class="chip cu-op">opcional</span>'}</b><span>${esc(p.d)}</span></div>
@@ -17794,6 +18040,14 @@ function renderComoUsar() {
   });
   prepSecoes();
 }
+// pp1: botão "Ver passos opcionais" e atalhos (menu, links) que apontam para uma parte escondida
+let cuOpcAberto = false;
+document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#cu-opc-tg'); if (!b) return; cuOpcAberto = !cuOpcAberto; try { renderComoUsar(); } catch (er) { console.error(er); }
+  if (cuOpcAberto) { const r = $('cu-res-sec'); if (r) r.scrollIntoView({ behavior: 'smooth', block: 'start' }); } else { const t = $('cu-opc-tg'); if (t) t.focus(); } });
+document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[data-go="comousar"], [data-lmtab="comousar"]'); if (!a || cuOpcAberto) return;
+  const tp = $('p-comousar'); if (!tp) return; const h = a.getAttribute('href'), sc = a.dataset.lmsec;
+  const el = h && h.length > 1 && h[0] === '#' ? document.getElementById(h.slice(1)) : sc ? [...tp.querySelectorAll('[data-nav]')].find(x => x.dataset.nav === sc) : null;
+  if (el && el.id !== 'cu-ob' && tp.contains(el) && el.hidden) { cuOpcAberto = true; try { renderComoUsar(); } catch (er) { console.error(er); } } }, true);
 /* ---------- linha do tempo, impacto dos itens e visões gerais (Fase 2, etapa 3) ---------- */
 const itensVisiveis = () => itensModulos().filter(x => { const m = MODS.find(y => y.id === x.mod); return m && modVisivel(m); });
 // efeito de cada item no investido do plano: real = plano − plano sem ele; simulação = plano com ele − plano
@@ -17902,7 +18156,7 @@ function plHojeRapido() {
 }
 function modResumo(m) {
   try {
-    if (m.id === 'uso') { const t = cuTotais(); return t.obF === t.ob ? `Obrigatórios feitos · <b>${t.f} de ${t.n}</b> passos` : `<b>${t.obF} de ${t.ob}</b> obrigatórios feitos`; }
+    if (m.id === 'uso') { const t = cuTotais(); return t.obF === t.ob ? `Obrigatórios feitos · <b>${t.f} de ${t.n}</b> passos` : `Faltam <b>${t.ob - t.obF}</b> ${t.ob - t.obF > 1 ? 'passos' : 'passo'} para o painel funcionar`; }
     if (m.id === 'fin') { const v = plHojeRapido(); return v ? `Patrimônio hoje <b>${fm(v)}</b>` : 'Comece pelos primeiros passos'; }
     if (m.id === 'trab') {
       const C = state.compras || [], nb = C.filter(ehBem).length, ne = C.filter(b => b.tipo === 'evento').length, nd = C.filter(ehFin).length, parts = [];
@@ -17912,7 +18166,7 @@ function modResumo(m) {
       return parts.length ? parts.join(' · ') : 'Nada cadastrado ainda';
     }
     if (m.id === 'carr') { const ns = ((state.so || {}).empresas || []).length;
-      return ns ? `<b>${ns}</b> ${ns > 1 ? 'empresas' : 'empresa'} com stock options` : 'PJ e PF e stock options'; }
+      return ns ? `<b>${ns}</b> ${ns > 1 ? 'empresas' : 'empresa'} com stock options` : 'Trajetória, PJ e PF e stock options'; }
     if (m.id === 'neg') { const L = ngLista(); if (!L.length) return 'Cadastre uma ideia ou empresa'; const v = L.reduce((t, x) => t + ngCalcC(x).voceMad, 0); return `<b>${L.length}</b> ${L.length > 1 ? 'negócios' : 'negócio'} · ${v < 0 ? '−' : ''}${fm(Math.abs(v))}/mês para você quando maduros`; }
     if (m.id === 'preco') return rdResumoMod();
     if (m.id === 'agen') { const A = state.agenda || { evs: [], listas: [] }, h = agHoje(), p = agDoDia(h, new Date((agDiaN(h) + 7) * 864e5).toISOString().slice(0, 10)).length, it = A.listas.reduce((t, l) => t + l.itens.filter(i => !i.ok).length, 0);
@@ -17977,13 +18231,19 @@ AVISOS_PESSOAIS.push(() => {
   return out;
 });
 
+// fin3: lembrete dos extratos da corretora até a primeira importação
+AVISOS_PESSOAIS.push(() => {
+  const L = ativos(); if (!L.length || state.corImp || L.some(a => Array.isArray(a.fluxos) && a.fluxos.length)) return [];
+  return [{ id: 'corext', mod: 'fin', quando: '', msg: 'Carteira: importe os extratos da corretora (PDF) para o rendimento usar as datas reais de juros e resgates.', tab: 'carteira', sec: 'Cadastrar aplicação' }];
+});
+
 /* ---------- Jogo: pontos, níveis e casas (derivados do que já está no painel) ---------- */
 const JG_NIVEIS = [[0, 'Começando'], [400, 'Organizado'], [1000, 'Planejador'], [2000, 'Estrategista'], [4000, 'Independente']];
 const JG_PTS = { casa: 20, ck: 40, fech: 100, cp: 80, dentro: 150, modulo: 300, guia: 10 };
 function jgMods() { return MODS.filter(m => modLiberado(m) && (m.breve || modEscolhido(m))); }
 function jgProg(m) {
   if (m.breve) return null;
-  if (m.id === 'uso') { const t = cuTotais(); return t.n ? { f: t.f, n: t.n } : null; }
+  if (m.id === 'uso') { const t = cuTotais(); return t.ob && t.obF < t.ob ? { f: t.obF, n: t.ob, ob: true } : t.n ? { f: t.f, n: t.n } : null; }
   const x = cuPassos()[m.id]; if (!x || !x.passos.length) return null;
   return { f: x.passos.filter(p => p.ok).length, n: x.passos.length, prox: x.passos.find(p => !p.ok) };
 }
@@ -18029,9 +18289,10 @@ function renderJogo() {
   if (jgRot == null) jgRot = -ST / 2;
   if (jgSel >= N) jgSel = 0;
   let h = '';
-  vis.forEach((m, i) => { const a0 = i * ST + GAP, a1 = (i + 1) * ST - GAP, mid = (a0 + a1) / 2, [ix, iy] = pt(mid, R0 + (R1 - R0) * .6), [nx, ny] = pt(mid, R0 + (R1 - R0) * .26), g = jgProg(m), cor = m.breve ? 'var(--line)' : m.corNav;
+  const atv = vis.filter(x => !x.breve);
+  vis.forEach((m, i) => { const nA = atv.indexOf(m) + 1, a0 = i * ST + GAP, a1 = (i + 1) * ST - GAP, mid = (a0 + a1) / 2, [ix, iy] = pt(mid, R0 + (R1 - R0) * .6), [nx, ny] = pt(mid, R0 + (R1 - R0) * .26), g = jgProg(m), cor = m.breve ? 'var(--line)' : m.corNav;
     const ic = String(MOD_SVG[m.id] || '').replace('<svg ', `<svg x="${f2(ix - 17)}" y="${f2(iy - 17)}" width="34" height="34" `).replace(/stroke="currentColor"/, `stroke="${m.breve ? 'var(--muted)' : '#0F1F3D'}"`);
-    h += `<g class="jg-sl${i === jgSel ? ' on' : ''}" data-jgi="${i}" tabindex="0" role="button" aria-label="Módulo ${i + 1}: ${esc(m.nome)}"><path class="jg-hit" d="${ann(i * ST, (i + 1) * ST, R0 - 6, R1 + 20)}" fill="transparent"/><g class="jg-f"><path class="jg-shape" d="${ann(a0, a1, R0, R1)}" fill="${cor}"/><path d="${arc(a0 + 1, a1 - 1, R1 + 11)}" stroke="var(--line)" stroke-width="5" stroke-linecap="round" fill="none"/>${g && g.f ? `<path d="${arc(a0 + 1, a0 + 1 + (a1 - a0 - 2) * Math.min(1, g.f / g.n), R1 + 11)}" stroke="${cor}" stroke-width="5" stroke-linecap="round" fill="none"/>` : ''}<g class="jg-ic">${ic}</g><g class="jg-ic"><text x="${f2(nx)}" y="${f2(ny + 5)}" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="15" fill="${m.breve ? 'var(--muted)' : '#0F1F3D'}" opacity=".7">${i + 1}</text></g></g></g>`; });
+    h += `<g class="jg-sl${i === jgSel ? ' on' : ''}" data-jgi="${i}" tabindex="0" role="button" aria-label="${m.breve ? `${esc(m.nome)} (em breve)` : `Módulo ${nA}: ${esc(m.nome)}`}"><path class="jg-hit" d="${ann(i * ST, (i + 1) * ST, R0 - 6, R1 + 20)}" fill="transparent"/><g class="jg-f"><path class="jg-shape" d="${ann(a0, a1, R0, R1)}" fill="${cor}"/><path d="${arc(a0 + 1, a1 - 1, R1 + 11)}" stroke="var(--line)" stroke-width="5" stroke-linecap="round" fill="none"/>${g && g.f ? `<path d="${arc(a0 + 1, a0 + 1 + (a1 - a0 - 2) * Math.min(1, g.f / g.n), R1 + 11)}" stroke="${cor}" stroke-width="5" stroke-linecap="round" fill="none"/>` : ''}<g class="jg-ic">${ic}</g><g class="jg-ic"><text x="${f2(nx)}" y="${f2(ny + 5)}" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="700" font-size="15" fill="${m.breve ? 'var(--muted)' : '#0F1F3D'}" opacity=".7">${m.breve ? '' : nA}</text></g></g></g>`; });
   h += `<circle cx="${CX}" cy="${CY}" r="${R0 - 6}" fill="var(--panel)" stroke="var(--line)"/>`;
   const g0 = $('jg-rot'); g0.innerHTML = h; g0.style.transform = `rotate(${jgRot}deg)`; g0.querySelectorAll('.jg-ic').forEach(x => x.style.transform = `rotate(${-jgRot}deg)`);
   jgGrow(jgSel, true); jgMostra(jgSel);
@@ -18061,9 +18322,10 @@ function jgMostra(i) {
   const vis = jgMods(), m = vis[i]; if (!m) return; const g = jgProg(m), sug = jgSugestao(vis);
   $('jg-hn').textContent = ''; $('jg-hn').hidden = true; $('jg-ht').textContent = m.nome; $('jg-ht').classList.toggle('longo', m.nome.length > 11);
   const prox = g && g.prox ? g.prox : null, pct = g ? Math.round(g.f / g.n * 100) : null;
-  $('jg-info').innerHTML = `<span class="jg-casa">Módulo ${i + 1} de ${vis.length}${m.breve ? ' · em breve' : ''}${m === sug ? ' · próxima jogada sugerida' : ''}</span><h3>${esc(m.nome)}</h3><p>${esc(m.desc)}</p>
+  const atv = vis.filter(x => !x.breve);
+  $('jg-info').innerHTML = `<span class="jg-casa">${m.breve ? 'Em breve' : `Módulo ${atv.indexOf(m) + 1} de ${atv.length}`}${m === sug ? ' · próxima jogada sugerida' : ''}</span><h3>${esc(m.nome)}</h3><p>${esc(m.desc)}</p>
     ${m.breve ? '' : `<div class="jg-res">${modResumo(m)}</div>`}
-    ${g ? `<div><div class="jg-pl"><span>${g.f} de ${g.n} passos concluídos</span><span>${pct}% completo</span></div><div class="jg-bar"><span style="width:${pct}%;background:${m.corNav}"></span></div></div>` : ''}
+    ${g ? `<div><div class="jg-pl"><span>${g.f} de ${g.n} ${g.ob ? 'obrigatórios feitos' : 'passos concluídos'}</span><span>${pct}% completo</span></div><div class="jg-bar"><span style="width:${pct}%;background:${m.corNav}"></span></div></div>` : ''}
     ${prox ? `<a href="#" class="jg-prox" data-jgir="${esc(prox.tab || '')}" data-jgsec="${esc(prox.sec || '')}"><span><b>Próximo passo: ${esc(prox.t)}</b><small>${esc(prox.d || '')}</small></span><span class="jg-pt">+${JG_PTS.casa}</span></a>` : g && g.f === g.n ? `<div class="jg-prox"><span><b>Módulo completo</b><small>Valeu +${JG_PTS.modulo} pontos.</small></span></div>` : ''}
     <div class="jg-bts">${m.breve ? '<button type="button" class="btn" disabled>Em breve</button>' : `<button type="button" class="btn" data-irmod="${m.id}">Entrar no módulo</button>`}<button type="button" class="btn ghost" id="jg-girar">Próxima jogada</button></div>`;
 }
@@ -18112,7 +18374,7 @@ function renderMissoes() {
 }
 function renderJgRes() {
   const box = $('jg-res'); if (!box) return;
-  const fin = MODS.find(m => m.id === 'fin'), g = fin ? jgProg(fin) : null, idx = jgMods().indexOf(fin);
+  const fin = MODS.find(m => m.id === 'fin'), g = fin ? jgProg(fin) : null, idx = jgMods().filter(m => !m.breve).indexOf(fin);
   let pat = null; try { pat = plHojeRapido(); } catch (e) {}
   let D = null; try { D = ckDados(); } catch (e) {}
   const usado = D && D.tp ? D.tg / D.tp : null;
@@ -18993,7 +19255,7 @@ const LM_MODS = [
   ['aglis', 'Listas de compras com itens para marcar, quantidade, preço estimado e o total que falta.', 'antes de ir ao mercado.'],
   'Família',
   ['famvg', 'O resumo da família: quantas pessoas, o custo dos filhos hoje, a próxima chegada, o IR com dependentes, o efeito no patrimônio e a linha do tempo.', 'para ver quanto os filhos pesam no plano.'],
-  ['fampes', 'Quem mora com você e os filhos, já nascidos ou previstos (gêmeos também), com o custo de cada fase, a chegada e a licença.', 'quando a família mudar ou para planejar um filho.'],
+  ['fampes', 'Quem mora com você e os filhos, já nascidos ou previstos (gêmeos também), com o custo de cada fase, a chegada, a licença e as datas especiais que vão para a Agenda.', 'quando a família mudar ou para planejar um filho.'],
   ['famcasa', 'As contas da casa: o que é meu, seu e nosso, a divisão de cada conta (igual, proporcional à renda ou fixo), quem deve a quem no mês com o botão Acertar e a reserva de emergência da família.', 'todo mês, para lançar quem pagou e acertar as contas.'],
   ['famcomp', 'A família no site: criar, convidar e sair; o que cada um mostra (renda, gastos, patrimônio); o patrimônio de vocês somado e as metas da família.', 'para dividir o painel com quem mora com você.'],
   'Independência financeira',
@@ -19860,7 +20122,7 @@ function jorSimDb(real) {
       if (tr && !cad && tx) { tx.style.display = 'none'; const x = +tx.getAttribute('x') - 9, y = +tx.getAttribute('y') - 14;
         tx.insertAdjacentHTML('afterend', `<path class="jor-cad" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(.75)" d="${CAD}" fill="var(--muted)"/>`); }
       else if (!tr && cad) { cad.remove(); if (tx) tx.style.display = ''; }
-      if (m) s.setAttribute('aria-label', `Módulo ${+s.dataset.jgi + 1}: ${m.nome}${tr ? ' (bloqueado)' : ''}`);
+      if (m) s.setAttribute('aria-label', m.breve ? `${m.nome} (em breve)` : `Módulo ${vis.filter(x => !x.breve).indexOf(m) + 1}: ${m.nome}${tr ? ' (bloqueado)' : ''}`);
     });
     if ($('jg-rot') && $('jg-rot').children.length) { try { jgMostra(jgSel); } catch (e) {} }
   }
@@ -19868,7 +20130,7 @@ function jorSimDb(real) {
   { const o = jgMostra; jgMostra = function (i) { o(i); if (!ativa()) return; const m = jgMods()[i], box = $('jg-info'); if (!m || !box) return;
     box.querySelectorAll('.jg-prox').forEach(x => x.remove());
     const b = box.querySelector('.jg-bts .btn:not(.ghost)'), ca = box.querySelector('.jg-casa');
-    if (rodaTr(m)) { if (ca) ca.textContent = `Módulo ${i + 1} de ${jgMods().length} · bloqueado`; if (b) { b.outerHTML = `<button type="button" class="btn ghost" data-irmod="${m.id}"><span class="jor-lock"></span> Bloqueado</button>`; } }
+    if (rodaTr(m)) { if (ca) { const at = jgMods().filter(x => !x.breve); ca.textContent = `Módulo ${at.indexOf(m) + 1} de ${at.length} · bloqueado`; } if (b) { b.outerHTML = `<button type="button" class="btn ghost" data-irmod="${m.id}"><span class="jor-lock"></span> Bloqueado</button>`; } }
     else if (b) b.textContent = m.id === 'uso' ? 'Começar o passo a passo' : m.id === 'fin' ? 'Entrar em Finanças' : 'Entrar no módulo'; }; }
   { const o = jgPick; jgPick = function (i) { const m = jgMods()[i];   // um clique na fatia já abre o módulo
     if (ativa()) { if (m && m.fixo) return irFin(); if (rodaTr(m)) { if (i !== jgSel) o(i); return bloqMod(m); } if (m && !m.breve) { if (i !== jgSel) o(i); return showTab(m.vg || m.tabs[0]); } return o(i); }
@@ -21334,7 +21596,7 @@ Object.keys(INT_POS).forEach(t => { const r0 = RENDER[t]; if (!r0) return; RENDE
   function admin() { try { return !!ehAdmin(); } catch (e) { return false; } }
   function getVar() { if (!admin()) return VARS[0][0]; let v = VARS[0][0]; try { v = localStorage.getItem(VK) || VARS[0][0]; } catch (e) {} return VARS.some(x => x[0] === v) ? v : VARS[0][0]; }
   function setVar(v) { try { localStorage.setItem(VK, v); } catch (e) {} aplicaVar(); }
-  function aplicaVar() { const v = getVar(); if (v === 'atual') root.removeAttribute('data-lb'); else root.setAttribute('data-lb', v); pintaTop(); pintaProto(); }
+  function aplicaVar() { const v = getVar(); if (v === 'atual') root.removeAttribute('data-lb'); else root.setAttribute('data-lb', v); const fa = document.getElementById('fonte-antiga'); if (fa) fa.disabled = v !== 'atual'; pintaTop(); pintaProto(); }
   function modDe(t) { try { return MODS.find(m => (m.tabs || []).includes(t)) || null; } catch (e) { return null; } }
   function escuroAgora() { const t = root.getAttribute('data-theme'); if (t) return t === 'dark'; return matchMedia('(prefers-color-scheme: dark)').matches; }
   function setTema(t) { try { localStorage.setItem('painel-tema', t); } catch (e) {} try { jgAplicaTema(); } catch (e) { root.setAttribute('data-theme', t === 'claro' ? 'light' : 'dark'); } try { if (typeof tab !== 'undefined' && tab === 'modulos') renderJogo(); } catch (e) {} pintaTop(); pintaProto(); }
@@ -21382,7 +21644,7 @@ Object.keys(INT_POS).forEach(t => { const r0 = RENDER[t]; if (!r0) return; RENDE
     root.style.setProperty('--m', m ? (m.corNav || '#F0A46B') : '#F0A46B');
     document.querySelectorAll('.block-title h1').forEach(h => {
       const p = h.closest('[role=tabpanel]'); const mm = p ? modDe(p.id.slice(2)) : null;
-      if (mm) { const i = MODS.indexOf(mm) + 1; h.setAttribute('data-lbmod', 'Módulo ' + i + ' de ' + MODS.length + ' · ' + mm.nome); h.setAttribute('data-lbmodn', mm.nome); }
+      if (mm) { let at = MODS; try { at = jgMods(); } catch (e) {} at = at.filter(x => !x.breve); const i = at.indexOf(mm) + 1; h.setAttribute('data-lbmod', i ? 'Módulo ' + i + ' de ' + at.length + ' · ' + mm.nome : mm.nome); h.setAttribute('data-lbmodn', mm.nome); }
     });
     pintaTop(); pintaSecs();
   }
