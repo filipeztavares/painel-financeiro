@@ -2804,7 +2804,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 404</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 405</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -5333,7 +5333,7 @@ html[data-lb] .side-foot{font-size:11.5px}
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 304;
+  const SITE_V = 305;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -12625,7 +12625,16 @@ function catRenDeep(o) {
   return o;
 }
 // lançamentos: devolve os meses que mudaram (para regravar)
-function catRenGastos(g) { const M = []; if (!g || typeof g !== 'object') return M; Object.keys(g).forEach(m => { let ch = false; (Array.isArray(g[m]) ? g[m] : []).forEach(it => { if (it && typeof it.cat === 'string' && catRen(it.cat) !== it.cat) { it.cat = catRen(it.cat); ch = true; } }); if (ch) M.push(m); }); return M; }
+// fin1: Pier (seguro de celular) sai de Carro para Serviços; gastos de pet vão para Pet. Só lançamentos antigos e só uma vez.
+const FIN1_PET = /pet ?love|petz|cobasi|petepet|\bpet\b|4 patas|my vets|veterinar/;
+function fin1Hist(it) {
+  if (!it || it.fin1 || typeof it.cat !== 'string' || !(String(it.data || '') < '2026-12-01')) return false;
+  const d = normDesc(it.desc); let nv = null;
+  if (/pier seguradora/.test(d) && it.cat === 'Carro') nv = 'Serviços';
+  else if (FIN1_PET.test(d) && ['Serviços', 'Assinaturas', 'Outros'].includes(it.cat)) { try { if (cats().some(c => c.nome === 'Pet')) nv = 'Pet'; } catch (e) {} }
+  if (!nv) return false; it.cat = nv; it.fin1 = 1; return true;
+}
+function catRenGastos(g) { const M = []; if (!g || typeof g !== 'object') return M; Object.keys(g).forEach(m => { let ch = false; (Array.isArray(g[m]) ? g[m] : []).forEach(it => { if (it && typeof it.cat === 'string' && catRen(it.cat) !== it.cat) { it.cat = catRen(it.cat); ch = true; } if (fin1Hist(it)) ch = true; }); if (ch) M.push(m); }); return M; }
 function normalizar(s) {
   // o que vem do banco chega congelado (somente leitura); copiar antes de usar como estado editável
   s = merge(clone(DEFAULTS), clone(s || {}));
@@ -15513,7 +15522,7 @@ let SHEET_ID = null;   // planilha de gastos do dono (privado/base); outros perf
 const SHEETS = 'Google Sheets';
 const CATS_PADRAO = [
   ['Moradia', 'Fixos', 0], ['Contas da Casa', 'Fixos', 0], ['Assinaturas', 'Fixos', 0], ['Saúde', 'Fixos', 0], ['Educação', 'Fixos', 0],
-  ['Mercado', 'Essenciais', 0], ['Transporte (Uber/99/Táxi)', 'Essenciais', 0], ['Carro', 'Essenciais', 0], ['Serviços', 'Essenciais', 0],
+  ['Mercado', 'Essenciais', 0], ['Transporte (Uber/99/Táxi)', 'Essenciais', 0], ['Carro', 'Essenciais', 0], ['Serviços', 'Essenciais', 0], ['Pet', 'Essenciais', 0],
   ['Restaurantes e Delivery', 'Estilo de vida', 0], ['Lazer (Saídas)', 'Estilo de vida', 0], ['Lazer (Videogames)', 'Estilo de vida', 0], ['Viagem', 'Estilo de vida', 0],
   ['Roupas', 'Estilo de vida', 0], ['Casa (Eletro e Decoração)', 'Estilo de vida', 0], ['Presentes', 'Estilo de vida', 0], ['Compras (fora do padrão)', 'Estilo de vida', 0], ['Outros', 'Estilo de vida', 0]
 ].map(([nome, grupo, orc]) => ({ nome, grupo, orc }));
@@ -15522,7 +15531,10 @@ const GRUPOS = [{ id: 'Fixos', c: 'var(--s3)' }, { id: 'Essenciais', c: 'var(--s
 const CAMPOS = [['data', 'Data'], ['desc', 'Descrição'], ['valor', 'Valor'], ['comp', 'Competência'], ['cat', 'Categoria'], ['forma', 'Forma de pagamento'], ['conta', 'Conta ou cartão'], ['parcela', 'Parcela'], ['obs', 'Observação']];
 let gastos = {}; // 'AAAA-MM' -> [itens]
 let gMes = mKey(HOJE_IDX), mcp = null, downloads = null, csvData = null;
-const cats = () => (state.gastosCfg && state.gastosCfg.cats && state.gastosCfg.cats.length ? state.gastosCfg.cats : CATS_PADRAO);
+// fin1: quem já tem categorias salvas ganha a Pet uma vez (se apagar depois, não volta)
+function catPetV1() { const g = state.gastosCfg; if (!g || !Array.isArray(g.cats) || !g.cats.length || g.petV1) return;
+  try { g.petV1 = 1; if (!g.cats.some(c => c.nome === 'Pet')) { const i = g.cats.findIndex(c => c.nome === 'Serviços'); g.cats.splice(i < 0 ? g.cats.length : i + 1, 0, { nome: 'Pet', grupo: 'Essenciais', orc: 0 }); } } catch (e) {} }
+const cats = () => { catPetV1(); return state.gastosCfg && state.gastosCfg.cats && state.gastosCfg.cats.length ? state.gastosCfg.cats : CATS_PADRAO; };
 const grupoDe = cat => (cats().find(c => c.nome === cat) || { grupo: 'Estilo de vida' }).grupo;
 const chave = it => [it.data, String(it.desc || '').trim().toLowerCase(), Math.round((+it.valor || 0) * 100)].join('|');
 const allItens = () => Object.values(gastos).flat();
@@ -15558,6 +15570,7 @@ const tokenDe = d => (String(d || '').toLowerCase().normalize('NFD').replace(/[\
 // regras de categoria para descrições de fatura de cartão (ordem importa: a primeira que casar vence)
 const REGRAS_CAT = [
   [/pagamento recebido|pagamento de fatura|pagamento efetuado|inclusao de pagamento|pagamento fatura|pag fatura|pagto fatura|pgto fatura|pagamento recebido|pagamento debito automatico/, null],
+  [/pet ?love|petz|cobasi|petepet|\bpet\b|4 patas|my vets|veterinar/, ['Pet', 'Serviços']],   // fin1: antes de Saúde ("clinica")
   [/omolavanderia|lavanderi|lavande|barbearia|cabeleir/, 'Serviços'],
   [/ifood club/, 'Assinaturas'],
   [/sendas|assai|daki|carrefour|pao de acucar|minuto pa|oxxo|swift|mercearia|hortifruti|atacad|supermerc|frigorifico/, 'Mercado'],
@@ -15569,7 +15582,8 @@ const REGRAS_CAT = [
   [/airbnb|localiza|movida|unidas|latam|gol linhas|azul linhas|booking|hotel|decolar|expedia|clickbus|buser|concessionaria|tamoios/, 'Viagem'],
   [/uberrides|\buber\b|99app|99 ?pop|^pop \d|cabify|99\*? ?corridas/, 'Transporte (Uber/99/Táxi)'],
   [/99food|ifd\*|ifood|rappi|madero|outback|mcdonald|arcos dourados|burger|pizz|restaurante|lanchonete|doceria|padaria|churrascaria|cafeteria/, 'Restaurantes e Delivery'],
-  [/\bzul\b|zona azul|estapar|estacionamento|auto ?posto|posto |shell|ipiranga|sem parar|conectcar|veloe|pier seguradora|seguro auto/, 'Carro'],
+  [/pier seguradora/, 'Serviços'],   // seguro do celular (Filipe, 30/11/2026)
+  [/\bzul\b|zona azul|estapar|estacionamento|auto ?posto|posto |shell|ipiranga|sem parar|conectcar|veloe|seguro auto/, 'Carro'],
   [/pet ?love|petz|cobasi|petepet|\bpet\b/, ['Pet', 'Serviços']],
   [/corello|renner|hering|zara|riachuelo|centauro|nike|adidas|netshoes|c&a/, 'Roupas'],
   [/klaas flores|floricult|sephora|granado|o boticario|presente/, 'Presentes'],
@@ -16156,7 +16170,7 @@ function acharExt(txt) {
 const REGRAS_EXT = [
   [/pagamento de fatura|pagamento fatura|pagamento (da |do )?cartao|pagto fatura|^banco c6 s\.?a\.?$/, 'ign'], [/salario|remuneracao|pro.?labore|folha de pag|\bproventos? salar/, 'rec'], [/aplicacao|resgate|dinheiro guardado|\brdb\b|\bcdb\b|tesouro|poupanca|caixinha|cofrinho|credito em conta/, 'ign'],
   [/das-simples|das simples|simples nacional/, 'ded:das'], [/pjbank|contab/, 'ded:contab'], [/servicos empresariais|f\.z\.t/, 'rec'],
-  [/cond edif|condominio|\bcond\b/, 'Moradia'], [/grpqa|aluguel|imobiliaria|iptu|pm sao paulo|prefeitura/, 'Moradia'],
+  [/cond edif|condominio|\bcond\b/, 'Moradia'], [/grpqa|aluguel|imobiliaria|iptu|prefeitura/, 'Moradia'],
   [/portoseg|porto seguro|auto posto|\bposto\b|combust|estacion|detran|ipva|autoban|auto ban|pedagio|sem parar|conectcar|veloe/, 'Carro'],
   [/sabesp|enel|eletropaulo|comgas|vivo|claro|\btim\b|internet/, 'Contas da Casa']
 ];
