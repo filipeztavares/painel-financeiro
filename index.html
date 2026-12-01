@@ -1776,6 +1776,13 @@ tr.rd-hit td { background: color-mix(in srgb, var(--good) 9%, transparent); }
 #p-famseg .fseg-ap td .sim-uso { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; }
 .fseg-reg { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .fseg-reg p { margin: 0 0 8px; font-size: 13.5px; } .fseg-reg p:last-child { margin: 0; }
+#p-famseg .ftt-t td .ftt-outro { display: block; width: 100%; max-width: 280px; margin-top: 6px; }
+#p-famseg .ftt-t td.name select { max-width: 280px; min-width: 200px; }
+.ftt-t td .ftt-v { display: block; margin-top: 3px; }
+#p-famseg .ftt-t td input[type=number] { width: 110px; }
+.ftt-tutor { margin-top: 12px; }
+.ftt-alerta { margin: 8px 0 0; padding: 8px 12px; border-radius: 8px; font-size: 13px; color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, transparent); }
+@media (max-width: 640px) { #p-famseg .ftt-t td input[type=number], #p-famseg .ftt-t td .ftt-outro, #p-famseg .ftt-t td.name select { width: 100% !important; max-width: none; min-width: 0; } }
 .fseg-fontes { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); } .fseg-fontes li { margin: 3px 0; }
 @media (max-width: 640px) {
   .fseg-t tr { grid-template-columns: minmax(0, 1fr) auto !important; gap: 4px 12px !important; }
@@ -2902,7 +2909,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span></div><div class="src">Focus atualizado toda segunda · versão 411</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span></div><div class="src">Focus atualizado toda segunda · versão 412</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -3576,10 +3583,15 @@ body.ct-modal { overflow: hidden; }
       <p class="sub">Uma estimativa de quem fica com o quê pelo patrimônio de hoje, e quanto custa o inventário.</p>
       <div id="fams-her"></div>
     </section>
+    <section data-nav="Testamento" class="panel">
+      <h2>Testamento</h2>
+      <p class="sub">Escolha quem recebe a parte que é livre e quem cuida dos filhos se faltarem os pais. O painel mostra a herança com testamento e monta um rascunho para levar ao cartório.</p>
+      <div id="fams-test"></div>
+    </section>
     <section data-nav="Onde está escrito" class="panel">
       <h2>Onde está escrito</h2>
       <ul class="fseg-fontes">
-        <li>Código Civil (Lei 10.406/2002): seguro de vida fora da herança, art. 794; regimes de bens, arts. 1.641 e 1.658 a 1.688; união estável, art. 1.725; testamento e legítima, arts. 1.789, 1.845, 1.846 e 1.850; quem herda e em que ordem, arts. 1.829 a 1.839.</li>
+        <li>Código Civil (Lei 10.406/2002): seguro de vida fora da herança, art. 794; regimes de bens, arts. 1.641 e 1.658 a 1.688; união estável, art. 1.725; testamento e legítima, arts. 1.789, 1.801, 1.845, 1.846, 1.850, 1.864, 1.865, 1.967 e 1.969; tutor indicado pelos pais, arts. 1.729 e 1.731; quem herda e em que ordem, arts. 1.829 a 1.839.</li>
         <li>STF, RE 878.694 (2017): companheiro herda como cônjuge. Súmula 377 do STF: bens comprados juntos na separação obrigatória.</li>
         <li>STJ, REsp 1.368.123 (2015): na comunhão parcial, o cônjuge herda só nos bens particulares. REsp 1.382.170 (2015): na separação total, o cônjuge herda junto com os filhos.</li>
         <li>Lei 6.858/1980: FGTS pago aos dependentes. Lei paulista 10.705/2000: ITCMD de 4% em São Paulo (cada estado tem a sua alíquota).</li>
@@ -5594,7 +5606,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 311;
+  const SITE_V = 312;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -7909,7 +7921,99 @@ function famSegNorm(s) {
   if (!Array.isArray(g.apol)) g.apol = []; g.apol = g.apol.filter(a => a && typeof a === 'object' && a.id);
   g.apol.forEach(a => { a.nome = TXT(a.nome, 60) || 'Seguro de vida'; if (typeof a.quem !== 'string') a.quem = ''; a.cob = Math.max(0, +a.cob || 0); a.premio = Math.max(0, +a.premio || 0);
     if (!/^\d{4}-\d{2}$/.test(a.ini || '')) a.ini = mKey(HOJE_IDX); if (!/^\d{4}-\d{2}$/.test(a.fim || '') || a.fim < a.ini) a.fim = ''; a.dia = Math.min(31, Math.max(0, Math.round(+a.dia || 0))); a.uso = a.uso === 'real' ? 'real' : 'sim'; });
+  famTestNorm(g);
 }
+/* ---------- fam1b: testamento fácil (rascunho guiado), dentro de Seguro da família ----------
+   state.fam.seg.test = { itens: [{ id, quem (pessoaId | '' = outra pessoa ou instituição), outro, tipo 'pct'|'valor'|'bem', pct, valor, bem (id da compra) }], tutor ('' | pessoaId | 'outro'), tutorOutro }
+   Regras: legítima e parte disponível (CC arts. 1.789, 1.845, 1.846), tutor (1.729), testemunhas (1.801), testamento público (1.864, 1.865), redução (1.967), revogação (1.969). */
+// TXT ainda não existe quando a normalização roda no carregamento: texto limpo aqui mesmo
+const famTestTx = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
+function famTestNorm(g) {
+  if (!g.test || typeof g.test !== 'object' || Array.isArray(g.test)) g.test = {}; const T = g.test;
+  if (!Array.isArray(T.itens)) T.itens = []; T.itens = T.itens.filter(x => x && typeof x === 'object' && x.id);
+  T.itens.forEach(x => { if (typeof x.quem !== 'string') x.quem = ''; x.outro = famTestTx(x.outro, 80); if (!['pct', 'valor', 'bem'].includes(x.tipo)) x.tipo = 'pct';
+    x.pct = Math.min(100, Math.max(0, +x.pct || 0)); x.valor = Math.max(0, +x.valor || 0); if (typeof x.bem !== 'string') x.bem = ''; });
+  if (typeof T.tutor !== 'string') T.tutor = ''; T.tutorOutro = famTestTx(T.tutorOutro, 80);
+}
+const famTestBens = () => { try { return bensHoje().filter(x => x.tenho && ehBem(x.b)).map(x => ({ id: x.b.id, nome: x.b.nome || 'Bem', valor: x.valor })); } catch (e) { return []; } };
+const famTestMenores = () => famFilhos().filter(p => { const i = famIdade(p, HOJE_IDX); return i == null || i < 18; });
+function famTestCalc() {
+  const g = famSeg(), T = g.test, H = famSegHer(), B = famTestBens(), fr = H.P.monte > 0 ? H.her / H.P.monte : 0;
+  const its = T.itens.map(x => { let v = 0, rot = ''; const p = x.quem ? famAcha(x.quem) : null;
+    if (x.tipo === 'pct') { v = H.livre * x.pct / 100; rot = x.pct + '% da metade livre'; }
+    else if (x.tipo === 'valor') { v = x.valor; rot = 'valor fixo'; }
+    else { const b = B.find(y => y.id === x.bem); v = b ? b.valor * fr : 0; rot = b ? b.nome : 'escolha o bem'; }
+    return { x, v, rot, nome: p ? p.nome : (x.outro || 'Outra pessoa'), pid: p ? p.id : '' }; });
+  const usado = its.reduce((t, i) => t + i.v, 0), k = H.her > 0 ? Math.max(0, H.her - usado) / H.her : 0;
+  const rows = H.L.map(r => ({ nome: r.nome, q: r.q, mea: r.mea, lei: r.her * k, test: its.filter(i => i.pid && i.pid === r.pid).reduce((t, i) => t + i.v, 0) }));
+  its.filter(i => !(i.pid && H.L.some(r => r.pid === i.pid))).forEach(i => { const e = rows.find(r => r.q === 'testamento' && r.nome === i.nome); if (e) e.test += i.v; else rows.push({ nome: i.nome, q: 'testamento', mea: 0, lei: 0, test: i.v }); });
+  return { H, its, usado, passa: Math.max(0, usado - H.livre), rows, B };
+}
+const famTestTutorNome = () => { const T = famSeg().test; if (T.tutor === 'outro') return T.tutorOutro || ''; const p = T.tutor ? famAcha(T.tutor) : null; return p ? p.nome : ''; };
+function renderFamTest() {
+  const box = $('fams-test'); if (!box || !state.fam || !state.fam.seg) return;
+  const T = famSeg().test, C = famTestCalc(), H = C.H, P = famL().filter(p => p.tipo !== 'pet' && p.tipo !== 'eu'), M = famTestMenores();
+  const linha = i => { const x = i.x, b = k => `${x.id}:${k}`; return `<tr>
+    <td class="name"><select data-ftt="${b('quem')}" aria-label="Para quem">${P.map(p => `<option value="${p.id}"${x.quem === p.id ? ' selected' : ''}>${esc(p.nome)}</option>`).join('')}<option value=""${x.quem ? '' : ' selected'}>Outra pessoa ou instituição</option></select>${x.quem ? '' : `<input type="text" data-ftt="${b('outro')}" value="${esc(x.outro)}" maxlength="80" placeholder="Nome" aria-label="Nome de quem recebe" class="ftt-outro">`}</td>
+    <td data-l="O quê"><select data-ftt="${b('tipo')}" aria-label="O que recebe">${[['pct', 'Parte da metade livre'], ['valor', 'Valor fixo'], ['bem', 'Um bem']].map(([v, t]) => `<option value="${v}"${x.tipo === v ? ' selected' : ''}>${t}</option>`).join('')}</select></td>
+    <td data-l="Quanto">${x.tipo === 'pct' ? `<input type="number" min="0" max="100" step="5" data-ftt="${b('pct')}" value="${x.pct || ''}" placeholder="%" aria-label="Porcentagem da metade livre">`
+      : x.tipo === 'valor' ? `<input type="number" min="0" step="1000" data-ftt="${b('valor')}" value="${x.valor || ''}" placeholder="R$" aria-label="Valor">`
+      : `<select data-ftt="${b('bem')}" aria-label="Qual bem"><option value="">${C.B.length ? 'Escolha o bem' : 'Nenhum bem cadastrado'}</option>${C.B.map(y => `<option value="${y.id}"${x.bem === y.id ? ' selected' : ''}>${esc(y.nome)}</option>`).join('')}</select>`}<small class="subdet ftt-v">${fm(i.v)}</small></td>
+    <td><div class="ng-ac"><button type="button" class="btn danger tiny" data-fttdel="${x.id}">Remover</button></div></td></tr>`; };
+  const tut = M.length ? `<div class="ng-form ftt-tutor"><label>Tutor de ${esc(M.map(p => p.nome).join(' e '))} se faltarem os pais<select data-ftg="tutor" aria-label="Tutor dos filhos">
+      <option value=""${T.tutor ? '' : ' selected'}>Não indicar</option>${P.filter(p => p.tipo !== 'filho').map(p => `<option value="${p.id}"${T.tutor === p.id ? ' selected' : ''}>${esc(p.nome)}</option>`).join('')}<option value="outro"${T.tutor === 'outro' ? ' selected' : ''}>Outra pessoa</option></select></label>
+      ${T.tutor === 'outro' ? `<label>Nome do tutor<input type="text" data-ftg="tutorOutro" value="${esc(T.tutorOutro)}" maxlength="80"></label>` : ''}</div>
+      <p class="subdet">Os pais podem indicar o tutor em testamento, e essa indicação vem antes da dos parentes (arts. 1.729 e 1.731). Quem decide no fim é o juiz.</p>` : '';
+  const pode = T.itens.length > 0 || !!famTestTutorNome();
+  box.innerHTML = `<p class="subdet">${H.nec ? `Metade da herança (${fm(H.her - H.livre)}) é dos herdeiros necessários e não muda. Sobre a outra metade, <b>${fm(H.livre)}</b> hoje, você decide.` : `Sem herdeiros necessários, você decide sobre toda a herança: <b>${fm(H.livre)}</b> hoje.`}</p>
+    ${T.itens.length ? `<div class="tscroll"><table class="fam-tbl ftt-t"><thead><tr><th>Para quem</th><th>O quê</th><th>Quanto</th><th></th></tr></thead><tbody>${C.its.map(linha).join('')}</tbody></table></div>` : '<p class="hint">Ninguém escolhido ainda. Sem testamento vale a divisão da lei, mostrada em Herança.</p>'}
+    <div class="row" style="margin-top:10px"><button type="button" class="btn tiny" data-fttadd>+ Para alguém</button></div>
+    ${tut}
+    ${T.itens.length ? `<div class="tscroll"><table class="fam-tbl fseg-her"><thead><tr><th>Quem</th><th class="ng-num">Pela lei</th><th class="ng-num">Pelo testamento</th><th class="ng-num">Total com a metade do casal</th></tr></thead><tbody>
+      ${C.rows.map(r => `<tr><td class="name">${esc(r.nome)} <small class="subdet">${r.q}</small></td><td class="ng-num" data-l="Pela lei">${r.lei ? fm(r.lei) : '—'}</td><td class="ng-num" data-l="Pelo testamento">${r.test ? fm(r.test) : '—'}</td><td class="ng-num" data-l="Total"><b>${fm(r.mea + r.lei + r.test)}</b></td></tr>`).join('')}</tbody></table></div>
+      ${C.passa ? `<p class="ftt-alerta">Passa da metade livre em <b>${fm(C.passa)}</b>. Nessa parte o testamento pode ser reduzido para proteger os herdeiros necessários (art. 1.967).</p>` : `<p class="subdet">Cabe na metade livre: usa ${fm(C.usado)} de ${fm(H.livre)}.</p>`}` : ''}
+    <div class="row" style="margin-top:10px;gap:6px;flex-wrap:wrap;align-items:center"><button type="button" class="btn" data-fttpdf${pode ? '' : ' disabled'}>Baixar o rascunho (PDF)</button><span class="subdet" id="ftt-msg"></span></div>
+    <p class="subdet">O rascunho não vale como testamento. Para valer, leve ao cartório de notas: o tabelião escreve, você lê e assina com duas testemunhas (testamento público, arts. 1.864 e 1.865). As testemunhas não podem receber nada no testamento (art. 1.801). Dá para mudar quantas vezes quiser (art. 1.969). Os valores usam o patrimônio de hoje.</p>`;
+}
+async function famTestPdf() {
+  const J = await carregarJsPdf(), d = new J({ unit: 'mm', format: 'a4' }), C = famTestCalc(), H = C.H, eu = famL().find(p => p.tipo === 'eu'), nomeEu = eu && !/^voc[eê]$/i.test(eu.nome) ? eu.nome : '[seu nome completo]', tutor = famTestTutorNome(), M = famTestMenores();
+  let y = 20; const W = 180;
+  const tx = (s, o = {}) => { const sz = o.sz || 11; d.setFont('helvetica', o.b ? 'bold' : 'normal'); d.setFontSize(sz); d.splitTextToSize(vgPdfTx(s), W).forEach(l => { if (y > 282) { d.addPage(); y = 20; } d.text(l, 15, y); y += sz * 0.48; }); y += o.gap == null ? 2.5 : o.gap; };
+  tx('RASCUNHO DE TESTAMENTO', { b: 1, sz: 15, gap: 1 });
+  tx('Este rascunho não vale como testamento. Leve ao cartório de notas para fazer o testamento público (Código Civil, arts. 1.864 e 1.865). Os campos entre colchetes você completa lá.', { sz: 9, gap: 7 });
+  tx(`Eu, ${nomeEu}, [nacionalidade], [estado civil], RG [número], CPF [número], morador(a) em [endereço], de livre e espontânea vontade, faço este testamento.`, { gap: 5 });
+  let n = 1;
+  if (H.nec) tx(`${n++}. Respeito a parte dos meus herdeiros necessários, que é metade da herança (arts. 1.789, 1.845 e 1.846). O que está abaixo vale só sobre a outra metade.`);
+  C.its.forEach(i => { const x = i.x; tx(`${n++}. Deixo para ${i.nome}${x.quem ? '' : ' [CPF ou CNPJ]'} ${x.tipo === 'pct' ? `${x.pct}% da minha parte disponível` : x.tipo === 'valor' ? `a quantia de ${fm(x.valor)}` : `o bem ${i.rot} [descrever com matrícula, registro ou placa]`}.`); });
+  if (tutor && M.length) tx(`${n++}. Se faltarem os pais, indico ${tutor} como tutor(a) de ${M.map(p => p.nome).join(' e ')} (art. 1.729).`);
+  tx(`${n++}. O restante dos meus bens fica com os meus herdeiros, como a lei manda.`, { gap: 8 });
+  tx('[cidade], [data]', { gap: 12 }); tx('____________________________________', { gap: 1 }); tx(nomeEu, { gap: 10 });
+  tx('O que levar ao cartório', { b: 1, sz: 12 });
+  ['Documento com foto e CPF.', 'Certidão de casamento ou de nascimento atualizada.', 'Documentos dos bens citados: matrícula do imóvel, documento do carro, extratos.', 'Nome completo e CPF ou CNPJ de quem vai receber.', 'Duas testemunhas maiores de idade que não recebam nada no testamento (art. 1.801).'].forEach(s => tx('- ' + s, { gap: 1 }));
+  y += 5; tx('Estimativa pelo patrimônio de hoje (LifeBoard)', { b: 1, sz: 12 });
+  C.rows.forEach(r => tx(`${r.nome}: ${fm(r.mea + r.lei + r.test)}${r.mea ? ` (metade do casal ${fm(r.mea)})` : ''}${r.test ? ` (pelo testamento ${fm(r.test)})` : ''}`, { sz: 10, gap: 1 }));
+  y += 3; tx(C.passa ? `Atenção: passa da parte disponível em ${fm(C.passa)} e pode ser reduzido (art. 1.967).` : `Usa ${fm(C.usado)} de ${fm(H.livre)} da parte disponível.`, { sz: 10 });
+  tx('É uma estimativa para planejar. Para decidir, fale com um advogado ou com o tabelião.', { sz: 9 });
+  return d.output('blob');
+}
+document.addEventListener('click', async e => {
+  const t = e.target.closest && e.target.closest('[data-fttadd],[data-fttdel],[data-fttpdf]'); if (!t || !state.fam || !state.fam.seg) return; e.preventDefault(); const T = famSeg().test;
+  if (t.dataset.fttadd != null) { const P = famL().filter(p => p.tipo !== 'pet' && p.tipo !== 'eu'); T.itens.push({ id: uid(), quem: P.length ? P[0].id : '', outro: '', tipo: 'pct', pct: 0, valor: 0, bem: '' }); famRe(); return; }
+  if (t.dataset.fttdel) { const x = T.itens.find(y => y.id === t.dataset.fttdel); if (!x) return; if ((x.pct || x.valor || x.bem) && !confirmar('Remover esta parte do testamento?')) return; T.itens = T.itens.filter(y => y !== x); famRe(); return; }
+  if (t.dataset.fttpdf != null && !t.disabled) { const msg = $('ftt-msg'); t.disabled = true; if (msg) msg.textContent = 'Gerando…';
+    try { const blob = await famTestPdf(), nome = 'rascunho-testamento-' + agHoje() + '.pdf';
+      if (downloads) { try { await downloads.save({ filename: nome, data: blob }); if (msg) msg.textContent = ''; t.disabled = false; return; } catch (er) { if (er && er.code === 'declined') { if (msg) msg.textContent = ''; t.disabled = false; return; } } }
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); if (msg) msg.textContent = 'Rascunho baixado.';
+    } catch (er) { if (msg) msg.textContent = 'Não consegui gerar o PDF agora. Tente de novo em instantes.'; }
+    t.disabled = false; }
+});
+document.addEventListener('change', e => {
+  const t = e.target, d = (t && t.dataset) || {}; if ((d.ftt == null && d.ftg == null) || !state.fam || !state.fam.seg) return; const T = famSeg().test;
+  if (d.ftg != null) T[d.ftg] = t.value;
+  else { const [id, k] = d.ftt.split(':'), x = T.itens.find(y => y.id === id); if (!x) return; x[k] = ['pct', 'valor'].includes(k) ? +t.value || 0 : t.value; }
+  famSegNorm(state); famRe();
+});
+
 const famSeg = () => state.fam.seg;
 const famSegA = id => famSeg().apol.find(a => a.id === id);
 const famConj = () => famL().find(p => p.tipo === 'conjuge');
@@ -7924,11 +8028,11 @@ function famSegPatr() {
 function famSegHer() {
   const g = famSeg(), P = famSegPatr(), sp = famConj(), R = sp ? FSEG_REG[g.regime] : null, F = famFilhos().filter(p => !famPrevisto(p));
   const pct = !R ? 0 : R.comum != null ? R.comum : g.comum, comum = P.monte * pct / 100, part = P.monte - comum, mea = sp ? comum / 2 : 0, her = P.monte - mea;
-  const L = []; if (sp) L.push({ nome: sp.nome, q: 'cônjuge', mea, her: 0 });
+  const L = []; if (sp) L.push({ nome: sp.nome, pid: sp.id, q: 'cônjuge', mea, her: 0 });
   let ln = '';
   if (F.length) {
     let cs = 0; if (sp && R.conc !== 'nao') { const base = R.conc === 'part' ? part : her; cs = F.length >= 3 ? base / 4 : base / (F.length + 1); L[0].her = cs; }
-    F.forEach(p => L.push({ nome: p.nome, q: 'descendente', mea: 0, her: (her - cs) / F.length }));
+    F.forEach(p => L.push({ nome: p.nome, pid: p.id, q: 'descendente', mea: 0, her: (her - cs) / F.length }));
     ln = sp ? (R.conc === 'nao' ? 'Filhos herdam tudo; o cônjuge fica com a metade dele (art. 1.829, I).' : `Filhos e cônjuge dividem${R.conc === 'part' ? ' os bens que eram só seus' : ' a herança'} (arts. 1.829, I, e 1.832${F.length >= 3 ? '; o cônjuge fica com pelo menos 1/4' : ''}).`) : 'Os filhos dividem em partes iguais (arts. 1.829, I, e 1.834).';
   } else if (sp) {
     const pa = +g.pais, cs = pa === 2 ? her / 3 : pa === 1 ? her / 2 : her; L[0].her = cs;
@@ -18671,6 +18775,7 @@ const INFO_SEC = {
   'famseg:Seu seguro': 'Cobertura é quanto a família recebe. O valor por mês entra no Meu plano do mês que vem até a data de fim (ou o fim do plano), corrigido pelo IPCA. Com o dia de pagar, a Agenda mostra o pagamento todo mês e avisa 3 dias antes.',
   'famseg:Regime de bens': 'Do casal: o que entra na metade do cônjuge (meação). Na comunhão universal é tudo; nas separações, nada. Nos outros regimes, você informa a parte, porque o painel não sabe de quem é cada bem.',
   'famseg:Herança': 'Inventário = investimentos (sem previdência e FGTS) + bens + valores a receber − dívidas. Metade do casal sai antes da herança. Estimativa simples: não considera testamento, doações, filhos de outra relação nem filhos ainda não nascidos.',
+  'famseg:Testamento': 'Parte da metade livre: porcentagem da parte disponível (metade da herança quando há filhos, pais ou cônjuge). Um bem: conta a sua parte do bem, sem a metade do casal. O que o testamento deixa sai da herança; o resto se divide pela lei, na mesma proporção da tabela de Herança. Estimativa simples, pelo patrimônio de hoje.',
   'famseg:Onde está escrito': 'As regras usadas na conta e onde cada uma está.',
   'famcomp:Família no site': 'A família existe só no site (Supabase), com o login de cada pessoa. Todos da família editam o Orçamento da casa e as Metas da família; a última gravação vale. Sair da família devolve o seu orçamento de antes, que fica guardado no seu painel.',
   'famcomp:O que eu mostro': 'Tudo: o total e o detalhe (renda bruta e descontos, gastos por grupo, patrimônio por classe). Só totais: um número por área. Nada: a área não aparece para ninguém. O seu painel atualiza esses números sozinho quando você está no site.',
@@ -18837,7 +18942,7 @@ function infoSecoes() {
       if (h && !h.id) h.append(btn); else if (h) h.after(btn); else if (lg) lg.append(btn); }); });
 }
 infoSecoes();
-const RENDER = { carrtraj: renderCarrTraj, modulos: renderModulos, simcen: renderSimCen, agcal: renderAgCal, aglis: renderAgLis, comousar: renderComoUsar, inicio: renderHome, trabvg: renderTrabVg, viagvg: renderViagVg, viagens: renderViagens, viagcmp: renderViagCmp, viagrot: renderViagRot, viagcus: renderViagCus, viagdur: renderViagDur, negvg: renderNegVg, negcad: renderNegCad, negdre: renderNegDre, negreal: renderNegReal, negfc: renderNegFc, negabr: renderNegAbr, negeco: renderNegEco, negpesq: renderNegPesq, negviab: renderNegViab, negcont: renderNegCont, negprec: renderNegPrec, negval: renderNegVal, negsoc: renderNegSoc, negcmp: renderNegCmp, famvg: renderFamVg, fampes: renderFamPes, famcasa: renderFamCasa, famcomp: renderFamComp, famseg: renderFamSeg, indvg: renderIndVg, indnum: renderIndNum, indalv: renderIndAlv, rdvg: renderRdVg, rdprod: renderRdProd, rdcomp: renderRdComp, leia: () => {}, global: renderGlobal, cenarios: renderCenarios, compras: renderCenarios, carteira: renderCarteira, comparador: renderComparador, simulador: renderSimulador, gastos: () => { renderGastos(); renderFechamento(); renderHistorico(); }, orcamento: renderOrcamento, config: renderConfig, pjpf: renderPj, stock: renderStock, familia: renderFamilia, patrimonio: renderPatr };
+const RENDER = { carrtraj: renderCarrTraj, modulos: renderModulos, simcen: renderSimCen, agcal: renderAgCal, aglis: renderAgLis, comousar: renderComoUsar, inicio: renderHome, trabvg: renderTrabVg, viagvg: renderViagVg, viagens: renderViagens, viagcmp: renderViagCmp, viagrot: renderViagRot, viagcus: renderViagCus, viagdur: renderViagDur, negvg: renderNegVg, negcad: renderNegCad, negdre: renderNegDre, negreal: renderNegReal, negfc: renderNegFc, negabr: renderNegAbr, negeco: renderNegEco, negpesq: renderNegPesq, negviab: renderNegViab, negcont: renderNegCont, negprec: renderNegPrec, negval: renderNegVal, negsoc: renderNegSoc, negcmp: renderNegCmp, famvg: renderFamVg, fampes: renderFamPes, famcasa: renderFamCasa, famcomp: renderFamComp, famseg: () => { renderFamSeg(); renderFamTest(); }, indvg: renderIndVg, indnum: renderIndNum, indalv: renderIndAlv, rdvg: renderRdVg, rdprod: renderRdProd, rdcomp: renderRdComp, leia: () => {}, global: renderGlobal, cenarios: renderCenarios, compras: renderCenarios, carteira: renderCarteira, comparador: renderComparador, simulador: renderSimulador, gastos: () => { renderGastos(); renderFechamento(); renderHistorico(); }, orcamento: renderOrcamento, config: renderConfig, pjpf: renderPj, stock: renderStock, familia: renderFamilia, patrimonio: renderPatr };
 function renderTab() { planCache = null; try { RENDER[tab](); } catch (err) { console.error(err); setSave('erro ao recalcular: ' + (err && err.message || err)); } sidePts(); }
 // pontos acumulados embaixo do nome, no topo do menu
 function sidePts() { const el = $('side-pts'); if (!el || !state) return; try { const d = jgPontos();
