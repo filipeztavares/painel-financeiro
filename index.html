@@ -1391,6 +1391,19 @@ a.lm-ir:hover { border-bottom-style: solid; }
 .vgi-tbl tr.off td { opacity: .55; } .vgi-tbl select { max-width: 150px; }
 .vgi-prev .vg-pa { margin-top: 10px; } .vgi-erro { color: var(--warn); }
 .vgi-top { margin-bottom: 6px; }
+.ngx-e { color: var(--good, #2E8F6B); font-weight: 600; } .ngx-s { color: var(--ink); }
+.ngx-tbl select { max-width: 220px; } .ngx-tbl select.ngx-sem { border-color: var(--warn); }
+.ngx-mm th small { display: block; font-weight: 400; color: var(--faint); font-size: 11px; text-transform: none; letter-spacing: 0; }
+@media (max-width: 640px) {
+  .ngx-tbl tr { grid-template-columns: 1fr 1fr; }
+  .ngx-tbl td[data-l="Descrição"], .ngx-tbl td[data-l="Vai para"] { grid-column: 1 / -1; }
+  .ngx-tbl td:first-child { grid-row: auto; }
+  .ngx-mm thead { display: none; }
+  .ngx-mm tr { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .ngx-mm td { border: 0 !important; padding: 0 !important; text-align: left; }
+  .ngx-mm td[data-l="Mês"], .ngx-mm tr.ng-sub td:first-child { grid-column: 1 / -1; font-weight: 700; }
+  .ngx-mm td[data-l]:not([data-l="Mês"])::before { content: attr(data-l); display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; color: var(--faint); font-family: var(--f-head); }
+}
 @media (max-width: 640px) {
   .vgi-tbl thead { display: none; }
   .vgi-tbl tr { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
@@ -1586,6 +1599,35 @@ ul.ng-acordo li { margin-bottom: 4px; }
 .ind-sl input[type="range"] { width: 100%; accent-color: var(--accent); }
 .ind-sl small { color: var(--muted); font-size: 12px; }
 @media (max-width: 700px) { .ind-alv { grid-template-columns: minmax(0, 1fr); } }
+.ind-renda td input[type="number"] { width: 92px; }
+.ind-renda td input[type="text"] { width: 100%; min-width: 130px; }
+.ind-renda td select { min-width: 120px; }
+.ind-renda .auto td { color: var(--muted); }
+.ind-renda-add { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ind-faixa { margin: 12px 0 4px; padding: 12px 14px; border-radius: 8px; background: var(--accent-soft); }
+.ind-faixa .t { font-family: var(--f-head); font-size: 18px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.ind-faixa .t b { color: var(--accent); }
+.ind-faixa .d { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.ind-hist { display: flex; align-items: flex-end; gap: 3px; height: 120px; margin: 16px 0 22px; }
+.ind-hist .b { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+.ind-hist .b i { display: block; width: 100%; min-height: 2px; border-radius: 3px 3px 0 0; background: var(--s3); opacity: .45; }
+.ind-hist .b.faixa i { opacity: .8; }
+.ind-hist .b.moda i { background: var(--accent); opacity: 1; }
+.ind-hist .b span { position: absolute; left: 50%; bottom: -18px; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.ind-hist .b.moda span { color: var(--ink); font-weight: 700; }
+.ind-est-lin { display: grid; gap: 8px; }
+.ind-est-lin p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink); }
+.ind-est-lin p b { color: var(--accent); }
+@media (max-width: 700px) {
+  .ind-renda thead { display: none; }
+  .ind-renda, .ind-renda tbody { display: block; }
+  .ind-renda tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .ind-renda td { display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 0; border: 0; text-align: left; }
+  .ind-renda td.full .btn { align-self: flex-start; }
+  .ind-renda td[data-l]::before { content: attr(data-l); font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .ind-renda td input[type="number"], .ind-renda td input[type="text"], .ind-renda td select { width: 100%; min-width: 0; }
+  .ind-renda td.full { grid-column: 1 / -1; }
+}
 /* fim independência */
 /* Radar de preços */
 .rd-graf { width: 100%; height: auto; max-height: 260px; display: block; margin: 8px 0 4px; }
@@ -1723,6 +1765,23 @@ tr.rd-hit td { background: color-mix(in srgb, var(--good) 9%, transparent); }
 .fam-parte span { min-width: 0; padding: 4px 8px; font-size: 11px; font-weight: 600; color: #fff; background: var(--s6); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .fam-parte span:nth-child(2) { background: var(--s1); } .fam-parte span:nth-child(3) { background: var(--s4); } .fam-parte span:nth-child(4) { background: var(--s5); }
 .fam-tbl td .fam-bar { height: 6px; margin: 6px 0 0; }
+.fseg-t { max-width: 640px; }
+.fseg-t td.ng-num { white-space: nowrap; }
+.fseg-t td.name { white-space: normal; }
+#p-famseg .fseg-ap td input[type=number] { width: 104px; }
+#p-famseg .fseg-ap td input[type=month] { width: 138px; }
+#p-famseg .fseg-ap td input[data-fsa$=":dia"] { width: 58px; }
+#p-famseg .fseg-ap td select { min-width: 104px; }
+#p-famseg .fseg-ap td.name input[type=text] { min-width: 130px; }
+#p-famseg .fseg-ap td .sim-uso { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; }
+.fseg-reg { margin-top: 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.fseg-reg p { margin: 0 0 8px; font-size: 13.5px; } .fseg-reg p:last-child { margin: 0; }
+.fseg-fontes { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); } .fseg-fontes li { margin: 3px 0; }
+@media (max-width: 640px) {
+  .fseg-t tr { grid-template-columns: minmax(0, 1fr) auto !important; gap: 4px 12px !important; }
+  .fseg-t td.name { grid-column: auto !important; }
+  #p-famseg .fseg-ap td input[type=number], #p-famseg .fseg-ap td input[type=month] { width: 100% !important; }
+}
 .fam-sh { margin: 0 0 10px; padding: 8px 12px; border-left: 3px solid var(--s6); background: color-mix(in srgb, var(--s6) 8%, transparent); border-radius: 8px; font-size: 13px; }
 
 /* ---------- Checkpoint da semana ---------- */
@@ -2803,22 +2862,24 @@ body.ct-modal { overflow: hidden; }
           <div class="nav-group"><button type="button" class="nav-head" data-tab="negvg"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>Visão geral</button><div class="nav-sub" data-sub="negvg"></div></div>
           <div class="nav-group"><button type="button" class="nav-head" data-tab="negcad"><span class="ico">01</span>Meus negócios<span class="caret" data-navtog="negcad" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negcad"></div></div>
           <div class="nav-group"><button type="button" class="nav-head" data-tab="negdre"><span class="ico">02</span>Meu DRE<span class="caret" data-navtog="negdre" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negdre"></div></div>
-          <div class="nav-group"><button type="button" class="nav-head" data-tab="negfc"><span class="ico">03</span>Fluxo de caixa<span class="caret" data-navtog="negfc" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negfc"></div></div>
-          <div class="nav-group"><button type="button" class="nav-head" data-tab="negabr"><span class="ico">04</span>Abrir empresa<span class="caret" data-navtog="negabr" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negabr"></div></div>
-          <div class="nav-group"><button type="button" class="nav-head" data-tab="negeco"><span class="ico">05</span>Oportunidades de custo<span class="caret" data-navtog="negeco" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negeco"></div></div>
-          <div class="nav-group"><button type="button" class="nav-head" data-tab="negpesq"><span class="ico">06</span>Pesquisa de mercado<span class="caret" data-navtog="negpesq" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negpesq"></div></div>
-          <div class="nav-group"><button type="button" class="nav-head" data-tab="negviab"><span class="ico">07</span>Viabilidade<span class="caret" data-navtog="negviab" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negviab"></div></div>
-          <div class="nav-group"><button type="button" class="nav-head" data-tab="negcont"><span class="ico">08</span>Contabilidade fácil<span class="caret" data-navtog="negcont" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negcont"></div></div>
-          <div class="nav-group"><button type="button" class="nav-head" data-tab="negval"><span class="ico">09</span>Valuation<span class="caret" data-navtog="negval" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negval"></div></div>
-          <div class="nav-group"><button type="button" class="nav-head" data-tab="negprec"><span class="ico">10</span>Precificação<span class="caret" data-navtog="negprec" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negprec"></div></div>
-          <div class="nav-group"><button type="button" class="nav-head" data-tab="negsoc"><span class="ico">11</span>Sócios<span class="caret" data-navtog="negsoc" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negsoc"></div></div>
-          <div class="nav-group"><button type="button" class="nav-head" data-tab="negcmp"><span class="ico">12</span>Comparar negócios<span class="caret" data-navtog="negcmp" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negcmp"></div></div>
+          <div class="nav-group"><button type="button" class="nav-head" data-tab="negreal"><span class="ico">03</span>Real x DRE<span class="caret" data-navtog="negreal" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negreal"></div></div>
+          <div class="nav-group"><button type="button" class="nav-head" data-tab="negfc"><span class="ico">04</span>Fluxo de caixa<span class="caret" data-navtog="negfc" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negfc"></div></div>
+          <div class="nav-group"><button type="button" class="nav-head" data-tab="negabr"><span class="ico">05</span>Abrir empresa<span class="caret" data-navtog="negabr" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negabr"></div></div>
+          <div class="nav-group"><button type="button" class="nav-head" data-tab="negeco"><span class="ico">06</span>Oportunidades de custo<span class="caret" data-navtog="negeco" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negeco"></div></div>
+          <div class="nav-group"><button type="button" class="nav-head" data-tab="negpesq"><span class="ico">07</span>Pesquisa de mercado<span class="caret" data-navtog="negpesq" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negpesq"></div></div>
+          <div class="nav-group"><button type="button" class="nav-head" data-tab="negviab"><span class="ico">08</span>Viabilidade<span class="caret" data-navtog="negviab" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negviab"></div></div>
+          <div class="nav-group"><button type="button" class="nav-head" data-tab="negcont"><span class="ico">09</span>Contabilidade fácil<span class="caret" data-navtog="negcont" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negcont"></div></div>
+          <div class="nav-group"><button type="button" class="nav-head" data-tab="negval"><span class="ico">10</span>Valuation<span class="caret" data-navtog="negval" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negval"></div></div>
+          <div class="nav-group"><button type="button" class="nav-head" data-tab="negprec"><span class="ico">11</span>Precificação<span class="caret" data-navtog="negprec" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negprec"></div></div>
+          <div class="nav-group"><button type="button" class="nav-head" data-tab="negsoc"><span class="ico">12</span>Sócios<span class="caret" data-navtog="negsoc" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negsoc"></div></div>
+          <div class="nav-group"><button type="button" class="nav-head" data-tab="negcmp"><span class="ico">13</span>Comparar negócios<span class="caret" data-navtog="negcmp" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="negcmp"></div></div>
         </div></div>
         <div class="nav-sec" data-sec="fam" data-mod="fam"><button type="button" class="nav-sec-h" data-sectog="fam" aria-expanded="true"><span>Família</span><span class="caret" aria-hidden="true">▾</span></button><div class="nav-sec-b">
           <div class="nav-group"><button type="button" class="nav-head" data-tab="famvg"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>Visão geral</button><div class="nav-sub" data-sub="famvg"></div></div>
           <div class="nav-group"><button type="button" class="nav-head" data-tab="fampes"><span class="ico">01</span>Minha família<span class="caret" data-navtog="fampes" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="fampes"></div></div>
           <div class="nav-group"><button type="button" class="nav-head" data-tab="famcasa"><span class="ico">02</span>Orçamento da casa<span class="caret" data-navtog="famcasa" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="famcasa"></div></div>
           <div class="nav-group"><button type="button" class="nav-head" data-tab="famcomp"><span class="ico">03</span>Compartilhar<span class="caret" data-navtog="famcomp" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="famcomp"></div></div>
+          <div class="nav-group"><button type="button" class="nav-head" data-tab="famseg"><span class="ico">04</span>Seguro da família<span class="caret" data-navtog="famseg" role="button" tabindex="0" aria-label="Abrir ou recolher submódulos">▾</span></button><div class="nav-sub" data-sub="famseg"></div></div>
         </div></div>
         <div class="nav-sec" data-sec="indep" data-mod="indep"><button type="button" class="nav-sec-h" data-sectog="indep" aria-expanded="true"><span>Independência financeira</span><span class="caret" aria-hidden="true">▾</span></button><div class="nav-sec-b">
           <div class="nav-group"><button type="button" class="nav-head" data-tab="indvg"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span>Visão geral</button><div class="nav-sub" data-sub="indvg"></div></div>
@@ -2841,7 +2902,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span></div><div class="src">Focus atualizado toda segunda · versão 409</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span></div><div class="src">Focus atualizado toda segunda · versão 411</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -3183,15 +3244,32 @@ body.ct-modal { overflow: hidden; }
       <h2>DRE mês a mês</h2>
       <div id="ngd-mm"></div>
     </section>
-    <section data-nav="Realizado" class="panel" id="ngd-realsec">
-      <h2>Realizado do mês</h2>
-      <p class="sub">Lance o que aconteceu de verdade em cada mês e compare com o projetado.</p>
+  </section>
+  <!-- ============ NEGÓCIOS: REAL X DRE (neg3) ============ -->
+  <section role="tabpanel" id="p-negreal" hidden>
+    <div class="block-title"><span class="num">03</span><div><h1>Real x DRE</h1><p class="desc">O que aconteceu de verdade ao lado do planejado. Importe o extrato da conta da empresa, confira para qual linha do DRE vai cada lançamento e compare mês a mês.</p></div></div>
+    <div id="ngr-sel"></div>
+    <section data-nav="Importar extrato" class="panel">
+      <h2>Importar extrato</h2>
+      <div id="ngr-imp"></div>
+    </section>
+    <section data-nav="Real x planejado" class="panel">
+      <h2>Real x planejado</h2>
+      <div id="ngr-mm"></div>
+    </section>
+    <section data-nav="Lançamentos" class="panel">
+      <h2>Lançamentos importados</h2>
+      <div id="ngr-lanc"></div>
+    </section>
+    <section data-nav="Realizado por linha" class="panel" id="ngd-realsec">
+      <h2>Realizado por linha</h2>
+      <p class="sub">O mês escolhido linha a linha. Digite um valor para corrigir o que veio do extrato ou para lançar um mês sem extrato.</p>
       <div id="ngd-real"></div>
     </section>
   </section>
   <!-- ============ NEGÓCIOS: ABRIR EMPRESA ============ -->
   <section role="tabpanel" id="p-negabr" hidden>
-    <div class="block-title"><span class="num">04</span><div><h1>Abrir empresa</h1><p class="desc">O passo a passo para formalizar o negócio, a natureza jurídica e a comparação dos regimes de tributação com os números do seu DRE.</p></div></div>
+    <div class="block-title"><span class="num">05</span><div><h1>Abrir empresa</h1><p class="desc">O passo a passo para formalizar o negócio, a natureza jurídica e a comparação dos regimes de tributação com os números do seu DRE.</p></div></div>
     <div id="nga-sel"></div>
     <section data-nav="Natureza jurídica" class="panel">
       <h2>Natureza jurídica</h2>
@@ -3210,7 +3288,7 @@ body.ct-modal { overflow: hidden; }
   </section>
   <!-- ============ NEGÓCIOS: OPORTUNIDADES DE CUSTO ============ -->
   <section role="tabpanel" id="p-negeco" hidden>
-    <div class="block-title"><span class="num">05</span><div><h1>Oportunidades de custo</h1><p class="desc">Onde a empresa pode gastar menos: quanto economiza por mês, quanto precisa investir e em quanto tempo se paga.</p></div></div>
+    <div class="block-title"><span class="num">06</span><div><h1>Oportunidades de custo</h1><p class="desc">Onde a empresa pode gastar menos: quanto economiza por mês, quanto precisa investir e em quanto tempo se paga.</p></div></div>
     <div id="nge-sel"></div>
     <div class="kpis" id="kpi-nge"></div>
     <section data-nav="Minhas oportunidades" class="panel">
@@ -3231,7 +3309,7 @@ body.ct-modal { overflow: hidden; }
   </section>
   <!-- ============ NEGÓCIOS: PESQUISA DE MERCADO ============ -->
   <section role="tabpanel" id="p-negpesq" hidden>
-    <div class="block-title"><span class="num">06</span><div><h1>Pesquisa de mercado</h1><p class="desc">Tamanho do mercado, concorrentes, preços, riscos e um veredito sobre a ideia, pesquisados com IA em fontes públicas.</p></div></div>
+    <div class="block-title"><span class="num">07</span><div><h1>Pesquisa de mercado</h1><p class="desc">Tamanho do mercado, concorrentes, preços, riscos e um veredito sobre a ideia, pesquisados com IA em fontes públicas.</p></div></div>
     <div id="ngp-sel"></div>
     <section data-nav="Pedido" class="panel">
       <h2>Pedido</h2>
@@ -3245,7 +3323,7 @@ body.ct-modal { overflow: hidden; }
   </section>
   <!-- ============ NEGÓCIOS: VIABILIDADE ============ -->
   <section role="tabpanel" id="p-negviab" hidden>
-    <div class="block-title"><span class="num">07</span><div><h1>Viabilidade</h1><p class="desc">Se o negócio se paga, quanto precisa vender para não ter prejuízo e o que acontece se as vendas ou os custos mudarem.</p></div></div>
+    <div class="block-title"><span class="num">08</span><div><h1>Viabilidade</h1><p class="desc">Se o negócio se paga, quanto precisa vender para não ter prejuízo e o que acontece se as vendas ou os custos mudarem.</p></div></div>
     <div id="ngvi-sel"></div>
     <div class="kpis" id="kpi-ngvi"></div>
     <section data-nav="Resultado" class="panel">
@@ -3265,7 +3343,7 @@ body.ct-modal { overflow: hidden; }
 
   <!-- ============ NEGÓCIOS: CONTABILIDADE FÁCIL ============ -->
   <section role="tabpanel" id="p-negcont" hidden>
-    <div class="block-title"><span class="num">08</span><div><h1>Contabilidade fácil</h1><p class="desc">As obrigações da empresa em cada regime, o que vence nos próximos dias e um glossário em português simples.</p></div></div>
+    <div class="block-title"><span class="num">09</span><div><h1>Contabilidade fácil</h1><p class="desc">As obrigações da empresa em cada regime, o que vence nos próximos dias e um glossário em português simples.</p></div></div>
     <div id="ngct-sel"></div>
     <section data-nav="Obrigações" class="panel">
       <h2>Obrigações</h2>
@@ -3284,7 +3362,7 @@ body.ct-modal { overflow: hidden; }
 
   <!-- ============ NEGÓCIOS: PRECIFICAÇÃO ============ -->
   <section role="tabpanel" id="p-negprec" hidden>
-    <div class="block-title"><span class="num">10</span><div><h1>Precificação</h1><p class="desc">Quanto cobrar para pagar os custos, os impostos e as taxas e ainda sobrar a margem que você quer.</p></div></div>
+    <div class="block-title"><span class="num">11</span><div><h1>Precificação</h1><p class="desc">Quanto cobrar para pagar os custos, os impostos e as taxas e ainda sobrar a margem que você quer.</p></div></div>
     <div id="ngpr-sel"></div>
     <div class="kpis" id="kpi-ngpr"></div>
     <section data-nav="Composição do preço" class="panel">
@@ -3299,7 +3377,7 @@ body.ct-modal { overflow: hidden; }
 
   <!-- ============ NEGÓCIOS: VALUATION ============ -->
   <section role="tabpanel" id="p-negval" hidden>
-    <div class="block-title"><span class="num">09</span><div><h1>Valuation</h1><p class="desc">Quanto o negócio vale, por três métodos, e quanto vale a sua parte.</p></div></div>
+    <div class="block-title"><span class="num">10</span><div><h1>Valuation</h1><p class="desc">Quanto o negócio vale, por três métodos, e quanto vale a sua parte.</p></div></div>
     <div id="ngva-sel"></div>
     <div class="kpis" id="kpi-ngva"></div>
     <section data-nav="Valor do negócio" class="panel">
@@ -3314,7 +3392,7 @@ body.ct-modal { overflow: hidden; }
 
   <!-- ============ NEGÓCIOS: SÓCIOS ============ -->
   <section role="tabpanel" id="p-negsoc" hidden>
-    <div class="block-title"><span class="num">11</span><div><h1>Sócios</h1><p class="desc">De quanto cada sócio é dono, quanto põe, quanto recebe e o que vale combinar no acordo.</p></div></div>
+    <div class="block-title"><span class="num">12</span><div><h1>Sócios</h1><p class="desc">De quanto cada sócio é dono, quanto põe, quanto recebe e o que vale combinar no acordo.</p></div></div>
     <div id="ngso-sel"></div>
     <section data-nav="Quotas e aportes" class="panel">
       <h2>Quotas e aportes</h2>
@@ -3332,7 +3410,7 @@ body.ct-modal { overflow: hidden; }
 
   <!-- ============ NEGÓCIOS: COMPARAR ============ -->
   <section role="tabpanel" id="p-negcmp" hidden>
-    <div class="block-title"><span class="num">12</span><div><h1>Comparar negócios</h1><p class="desc">Dois a quatro negócios lado a lado, com o melhor de cada linha em destaque.</p></div></div>
+    <div class="block-title"><span class="num">13</span><div><h1>Comparar negócios</h1><p class="desc">Dois a quatro negócios lado a lado, com o melhor de cada linha em destaque.</p></div></div>
     <section data-nav="Lado a lado" class="panel">
       <h2>Lado a lado</h2>
       <div id="ngcm-sel"></div>
@@ -3342,7 +3420,7 @@ body.ct-modal { overflow: hidden; }
 
   <!-- ============ NEGÓCIOS: FLUXO DE CAIXA ============ -->
   <section role="tabpanel" id="p-negfc" hidden>
-    <div class="block-title"><span class="num">03</span><div><h1>Fluxo de caixa</h1><p class="desc">O dinheiro entrando e saindo de verdade: investimentos, capital de giro e empréstimo. Mostra quanto você precisa pôr, quando o caixa vira e o que vai para o seu Meu plano.</p></div></div>
+    <div class="block-title"><span class="num">04</span><div><h1>Fluxo de caixa</h1><p class="desc">O dinheiro entrando e saindo de verdade: investimentos, capital de giro e empréstimo. Mostra quanto você precisa pôr, quando o caixa vira e o que vai para o seu Meu plano.</p></div></div>
     <div id="ngf-sel"></div>
     <div class="kpis" id="kpi-ngf"></div>
     <section data-nav="Investimentos" class="panel">
@@ -3410,7 +3488,7 @@ body.ct-modal { overflow: hidden; }
     </section>
     <section data-nav="Datas especiais" class="panel">
       <h2>Datas especiais</h2>
-      <p class="sub">Casamento, formatura, o dia em que o pet chegou. Cada data fica com uma pessoa da casa e aparece na Agenda no dia certo.</p>
+      <p class="sub">Casamento, formatura, o dia em que o pet chegou. Cada data fica com uma pessoa da casa, aparece na Agenda no dia certo e avisa no sino antes.</p>
       <div id="famp-dts"></div>
     </section>
     <section data-nav="Padrão de gastos" class="panel">
@@ -3474,6 +3552,41 @@ body.ct-modal { overflow: hidden; }
       <div id="famk-metas"></div>
     </section>
   </section>
+  <!-- ============ FAMÍLIA: SEGURO DA FAMÍLIA ============ -->
+  <section role="tabpanel" id="p-famseg" hidden>
+    <div class="block-title"><span class="num">04</span><div><h1>Seguro da família</h1><p class="desc">Quanto de seguro de vida faz sentido pela sua renda e pelos filhos, os seguros que você tem, o regime de bens do casal e quem herda o quê.</p></div></div>
+    <div class="kpis" id="kpi-fams"></div>
+    <section data-nav="Quanto de seguro" class="panel">
+      <h2>Quanto de seguro</h2>
+      <p class="sub">O seguro precisa repor a sua renda pelos anos em que a família depende dela, quitar as dívidas e pagar o inventário.</p>
+      <div id="fams-calc"></div>
+    </section>
+    <section data-nav="Seu seguro" class="panel">
+      <h2>Seu seguro</h2>
+      <p class="sub">Os seguros de vida da casa: quanto cobrem, quanto custam por mês e quando vencem.</p>
+      <div id="fams-apol"></div>
+    </section>
+    <section data-nav="Regime de bens" class="panel">
+      <h2>Regime de bens</h2>
+      <p class="sub">O regime decide o que é do casal e se o cônjuge herda junto com os filhos.</p>
+      <div id="fams-reg"></div>
+    </section>
+    <section data-nav="Herança" class="panel">
+      <h2>Herança</h2>
+      <p class="sub">Uma estimativa de quem fica com o quê pelo patrimônio de hoje, e quanto custa o inventário.</p>
+      <div id="fams-her"></div>
+    </section>
+    <section data-nav="Onde está escrito" class="panel">
+      <h2>Onde está escrito</h2>
+      <ul class="fseg-fontes">
+        <li>Código Civil (Lei 10.406/2002): seguro de vida fora da herança, art. 794; regimes de bens, arts. 1.641 e 1.658 a 1.688; união estável, art. 1.725; testamento e legítima, arts. 1.789, 1.845, 1.846 e 1.850; quem herda e em que ordem, arts. 1.829 a 1.839.</li>
+        <li>STF, RE 878.694 (2017): companheiro herda como cônjuge. Súmula 377 do STF: bens comprados juntos na separação obrigatória.</li>
+        <li>STJ, REsp 1.368.123 (2015): na comunhão parcial, o cônjuge herda só nos bens particulares. REsp 1.382.170 (2015): na separação total, o cônjuge herda junto com os filhos.</li>
+        <li>Lei 6.858/1980: FGTS pago aos dependentes. Lei paulista 10.705/2000: ITCMD de 4% em São Paulo (cada estado tem a sua alíquota).</li>
+      </ul>
+      <p class="subdet">É uma estimativa para planejar. Testamento, doações em vida, bens no exterior e filhos de outra relação mudam a conta. Para decidir, fale com um advogado.</p>
+    </section>
+  </section>
   <!-- ============ INDEPENDÊNCIA: VISÃO GERAL ============ -->
   <section role="tabpanel" id="p-indvg" hidden>
     <div class="block-title"><span class="num"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span><div><h1>Independência financeira</h1><p class="desc">Quando o seu patrimônio passa a pagar o seu custo de vida sozinho, pelo Meu plano que você já montou. Tudo em reais de hoje.</p></div></div>
@@ -3482,6 +3595,12 @@ body.ct-modal { overflow: hidden; }
     <section data-nav="Termômetro" class="panel">
       <h2>Termômetro</h2>
       <div id="ind-termo"></div>
+    </section>
+    <section data-nav="Teste de estresse" class="panel">
+      <h2>Teste de estresse</h2>
+      <p class="sub">O Meu plano usa o mesmo rendimento todo ano. Aqui o painel simula 1.000 caminhos com os altos e baixos do mercado, com a mesma média, e mostra a faixa de datas mais provável.</p>
+      <div class="row"><label style="max-width:320px">Oscilação da carteira<select data-indvol><option value="auto">Pela sua carteira</option><option value="4">Baixa: 4% ao ano</option><option value="10">Média: 10% ao ano</option><option value="16">Alta: 16% ao ano</option></select></label><span class="subdet" id="ind-vol-nota"></span></div>
+      <div id="ind-est"></div>
     </section>
     <section data-nav="Marcos" class="panel">
       <h2>Marcos</h2>
@@ -3535,6 +3654,25 @@ body.ct-modal { overflow: hidden; }
       <h3 style="margin-top:16px">Níveis</h3>
       <p class="sub">Enxuto e confortável são o custo acima multiplicado pelo percentual. O nível escolhido é o da data no topo.</p>
       <div class="ind-niv" id="ind-niv"></div>
+    </section>
+    <section data-nav="Renda depois de parar" class="panel">
+      <h2>Renda depois de parar</h2>
+      <p class="sub">O que entra todo mês depois que você parar, fora os investimentos. Essa renda paga parte do custo, e o patrimônio só precisa cobrir o resto. Tudo em reais de hoje.</p>
+      <div class="params"><fieldset>
+        <legend>INSS</legend>
+        <label>Sexo<select data-indinss="sexo"><option value="m">Homem</option><option value="f">Mulher</option></select></label>
+        <label>Já contribuiu (anos)<input type="number" step="1" min="0" max="50" data-indinss="contrib"></label>
+        <label>Vai contribuir até os (anos)<input type="number" step="1" min="18" max="80" data-indinss="ate" id="ind-inss-ate"></label>
+        <label>Média do salário de contribuição (R$/mês)<input type="number" step="100" min="0" data-indinss="media" id="ind-inss-media"></label>
+        <label>Começa a receber aos (anos)<input type="number" step="1" min="50" max="80" data-indinss="ini" id="ind-inss-ini"></label>
+        <label>Valor por mês, se já souber (R$)<input type="number" step="50" min="0" data-indinss="valor" id="ind-inss-valor"></label>
+        <p class="hint" style="grid-column:1/-1" id="ind-inss-res"></p>
+      </fieldset></div>
+      <h3 style="margin-top:16px">Previdência, aluguéis e outras rendas</h3>
+      <div class="tscroll"><table class="ind-tbl ind-renda" id="tbl-ind-renda"></table></div>
+      <div class="ind-renda-add"><button type="button" class="btn tiny" data-indradd="prev">+ Previdência</button><button type="button" class="btn tiny" data-indradd="aluguel">+ Aluguel</button><button type="button" class="btn tiny" data-indradd="outra">+ Outra renda</button></div>
+      <p class="hint">Previdência: se o saldo já está na Carteira, ele já conta no patrimônio. Ponha aqui só uma renda que não está lá, como um plano com renda vitalícia. Os imóveis de Bens e compromissos entram sozinhos.</p>
+      <div class="ind-res" id="ind-renda-res"></div>
     </section>
     <section data-nav="Quanto precisa durar" class="panel">
       <h2>Quanto precisa durar</h2>
@@ -5456,7 +5594,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 309;
+  const SITE_V = 311;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -6128,6 +6266,10 @@ function ngNorm(x) {
   if (!x.giro || typeof x.giro !== 'object') x.giro = {}; const G = x.giro; G.receb = ngN(G.receb, 30, 0, 365); G.estoque = ngN(G.estoque, 0, 0, 365); G.pagar = ngN(G.pagar, 30, 0, 365); G.caixaMin = ngN(G.caixaMin, 0, 0);
   if (!x.emp || typeof x.emp !== 'object') x.emp = {}; const E = x.emp; E.on = !!E.on; E.valor = ngN(E.valor, 0, 0); E.mes = ngMes(E.mes, x.ini); E.taxa = ngN(E.taxa, 18, 0, 500); E.prazo = Math.round(ngN(E.prazo, 36, 1, 360));
   if (!x.real || typeof x.real !== 'object' || Array.isArray(x.real)) x.real = {};
+  // neg3: extr = lançamentos do extrato { id, k, data, desc, v (+ entrada, − saída), lin (id da linha do DRE | 'fora' | ''), fonte }; extrReg = { chave da descrição: lin }
+  if (!Array.isArray(x.extr)) x.extr = []; x.extr = x.extr.filter(e => e && /^\d{4}-\d{2}-\d{2}$/.test(e.data || '') && isFinite(+e.v) && +e.v !== 0).slice(-5000);
+  x.extr.forEach(e => { e.id = String(e.id || uid()); e.desc = String(e.desc || '').slice(0, 120); e.v = Math.round(+e.v * 100) / 100; if (typeof e.lin !== 'string') e.lin = ''; e.fonte = String(e.fonte || '').slice(0, 60); if (typeof e.k !== 'string' || !e.k) e.k = ngExK(e.data, e.v, e.desc); });
+  if (!x.extrReg || typeof x.extrReg !== 'object' || Array.isArray(x.extrReg)) x.extrReg = {};
   if (!x.trib || typeof x.trib !== 'object') x.trib = {}; const Tb = x.trib;
   if (!NG_NAT[Tb.nat]) Tb.nat = x.part < 100 ? 'ltda' : 'slu'; if (!NG_ATIV[Tb.ativ]) Tb.ativ = 'servico'; if (!['III', 'IV', 'V', 'fatorR'].includes(Tb.anexo)) Tb.anexo = 'fatorR';
   Tb.iss = ngN(Tb.iss, 5, 0, 5); Tb.icms = ngN(Tb.icms, 5, 0, 30); if (!NG_REG[Tb.regime]) Tb.regime = 'manual'; Tb.ano = Math.round(ngN(Tb.ano, 2, 1, 30));
@@ -6217,6 +6359,20 @@ const ngHorizonte = () => { const P = state.plan || {}, i0 = mIndex(P.inicio); r
 function ngJuros(E) { const i = Math.pow(1 + E.taxa / 100, 1 / 12) - 1, n = E.prazo, PV = E.valor, pmt = i > 0 ? PV * i / (1 - Math.pow(1 + i, -n)) : PV / n, out = []; let s = PV;
   for (let k = 0; k < n; k++) { const j = s * i, am = Math.min(s, pmt - j); s = Math.max(0, s - am); out.push({ j, am, p: j + am }); } return out; }
 const ngPlLiq = v => { if (!(v > 0)) return 0; const inss = 0.11 * Math.min(v, PJ26.teto); return v - inss - irrf26(v, inss, 0); };
+/* ---------- neg3: real que vem do extrato ---------- */
+function ngExK(data, v, desc) { return data + '|' + Math.round(+v * 100) + '|' + normDesc(desc || '').replace(/[^a-z0-9]/g, '').slice(0, 18); }
+// chave da regra: o nome de quem recebeu ou pagou, sem o começo que o banco põe ("Compra no débito -", "Pix enviado -"...)
+const ngExRegK = d => { let t = normDesc(d || ''); const p = t.split(/\s+-\s+/); if (p.length > 1) t = p.slice(1).join(' ');
+  t = t.replace(/^(compra (no )?(debito|credito)|pagamento( de)?( boleto| titulo| conta)?|pix (enviado|recebido)|transferencia (enviada|recebida)( pelo pix)?|ted (enviada|recebida)|debito automatico|pagto)\b/, '');
+  return t.replace(/\d+/g, ' ').replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim().split(' ').slice(0, 3).join(' '); };
+const ngFolhas = x => x.linhas.filter(l => !x.linhas.some(c => c.pai === l.id));
+const ngExMes = (x, mk) => (x.extr || []).some(e => e.data.slice(0, 7) === mk);
+function ngExSoma(x, mk) {
+  const L = {}, o = {}; ngFolhas(x).forEach(l => { L[l.id] = l; });
+  (x.extr || []).forEach(e => { const l = L[e.lin]; if (!l || e.data.slice(0, 7) !== mk) return; o[l.id] = (o[l.id] || 0) + (l.g === 'rb' ? e.v : -e.v); });
+  Object.keys(o).forEach(k => { o[k] = Math.round(o[k] * 100) / 100; }); return o;
+}
+const ngRv = (x, mk) => Object.assign(ngExSoma(x, mk), x.real[mk] || {});
 function ngCalc(x, ateI) {
   const i0 = mIndex(x.ini), T = x.anos * 12, fimI = Math.max(i0 + T - 1, ateI || 0);
   const offs = [0, ...x.inv.filter(v => v.valor > 0).map(v => mIndex(v.mes) - i0), ...x.econ.filter(c => c.st === 'feito' && c.inv > 0).map(c => mIndex(c.mes) - i0)]; if (x.emp.on && x.emp.valor > 0) offs.push(mIndex(x.emp.mes) - i0);
@@ -6227,16 +6383,16 @@ function ngCalc(x, ateI) {
   const inv = x.inv.filter(v => v.valor > 0).map(v => ({ v, t: mIndex(v.mes) - i0 })).concat(x.econ.filter(c => c.st === 'feito' && c.inv > 0).map(c => ({ v: { valor: c.inv, vida: 0, econ: true }, t: mIndex(c.mes) - i0 })));
   const meses = [], hRB = [], hFo = [], reg = x.trib.regime, auto = reg !== 'manual'; let giroAnt = 0, caixa = 0, acProj = 0, pay = null, negAntes = false;
   for (let t = tmin; t <= tmax; t++) {
-    const i = i0 + t, mk = mKey(i), op = t >= 0, rj = l => Math.pow(1 + l.reaj / 100, Math.floor(Math.max(0, t - l.ini + 1) / 12)), on = l => op && t + 1 >= l.ini, rv = (x.real[mk] || {});
+    const i = i0 + t, mk = mKey(i), op = t >= 0, rj = l => Math.pow(1 + l.reaj / 100, Math.floor(Math.max(0, t - l.ini + 1) / 12)), on = l => op && t + 1 >= l.ini, rv = ngRv(x, mk), ext = ngExMes(x, mk);
     const val = {}, f = ramp(t); let U = 0;
-    const leaf = (l, fn) => { const r = rv[l.id]; val[l.id] = auto && l.imp ? 0 : r != null && isFinite(+r) ? +r : on(l) ? fn() : 0; return val[l.id]; };
+    const leaf = (l, fn) => { const r = rv[l.id]; val[l.id] = r != null && isFinite(+r) ? +r : (auto && l.imp) || (ext && l.g !== 'dep') ? 0 : on(l) ? fn() : 0; return val[l.id]; };
     porG.rb.forEach(l => { if (l.modo === 'un' && on(l)) U += l.qtd * f; });
     let RB = 0; porG.rb.forEach(l => { RB += leaf(l, () => (l.modo === 'un' ? l.v * l.qtd : l.v) * f * rj(l)); });
     const calc = (l, B) => l.modo === 'pct' ? l.v / 100 * (l.base === 'rl' ? B.rl : l.base === 'lair' ? Math.max(0, B.lair) : B.rb) : l.modo === 'un' ? l.v * U * rj(l) : l.v * rj(l);
     const B = { rb: RB, rl: RB, lair: 0 }, soma = g => porG[g].reduce((s, l) => s + leaf(l, () => calc(l, B)), 0);
     // oportunidades de custo feitas: % da linha ligada (acompanha as vendas) ou % do custo informado; meses com realizado já mostram o custo de verdade
     const ecG = { ded: 0, cmv: 0, desp: 0, fin: 0 }, ecId = {};
-    const ec = g => { if (!op) return 0; let q = 0; ecs.forEach(c => { if (c.g !== g || t < c.t) return; if (c.folhas.some(id => rv[id] != null)) return;
+    const ec = g => { if (!op) return 0; let q = 0; ecs.forEach(c => { if (c.g !== g || t < c.t) return; if (ext || c.folhas.some(id => rv[id] != null)) return;
       const v = c.lig ? (c.macro ? ngMacroVal(x, val, c.lig) : val[c.lig] || 0) * c.pct / 100 : c.atual * c.pct / 100; ecId[c.id] = v; q += v; }); ecG[g] = q; return q; };
     const DEDm = soma('ded') - ec('ded'); B.rl = RB - DEDm;
     const CMV = soma('cmv') - ec('cmv');
@@ -6244,7 +6400,7 @@ function ngCalc(x, ateI) {
     const fo = porG.desp.filter(l => l.folha || l.pl).map(l => [l, leaf(l, () => calc(l, B))]), sal = fo.filter(([l]) => l.folha).reduce((q, [, v]) => q + v, 0), plM = fo.filter(([l]) => l.pl).reduce((q, [, v]) => q + v, 0);
     const prev = hRB.slice(-12), rbt = !op ? 0 : prev.length >= 12 ? prev.reduce((q, v) => q + v, 0) : prev.length ? prev.reduce((q, v) => q + v, 0) / prev.length * 12 : RB * 12;
     const pf = hFo.slice(-12), folha12 = pf.length >= 12 ? pf.reduce((q, v) => q + v, 0) : (pf.length ? pf.reduce((q, v) => q + v, 0) / pf.length : sal * 1.08 + plM) * 12;
-    const impV = auto && op ? ngImpVenda(x, reg, RB, CMV, rbt, folha12) : 0, cppA = auto && op ? ngCpp(x, reg, rbt, folha12, plM, sal) : 0;
+    const impV = auto && op && !ext && !porG.ded.some(l => l.imp && rv[l.id] != null) ? ngImpVenda(x, reg, RB, CMV, rbt, folha12) : 0, cppA = auto && op && !ext ? ngCpp(x, reg, rbt, folha12, plM, sal) : 0;
     if (op) { hRB.push(RB); hFo.push(sal * 1.08 + plM); }
     const DED = DEDm + impV; B.rl = RB - DED;
     const DESP = soma('desp') + cppA - ec('desp');
@@ -6253,7 +6409,7 @@ function ngCalc(x, ateI) {
     const ek = emp ? t - emp.t0 - 1 : -1, ps = emp && ek >= 0 && ek < emp.s.length ? emp.s[ek] : null, jur = ps ? ps.j : 0;
     const FIN = soma('fin') + jur - ec('fin');
     B.lair = B.rl - CMV - DESP - DEP - FIN;
-    const irA = auto && op ? ngIrpj(x, reg, RB, rbt, B.lair) : 0, IR = soma('ir') + irA, LL = B.lair - IR;
+    const irA = auto && op && !ext && !porG.ir.some(l => l.imp && rv[l.id] != null) ? ngIrpj(x, reg, RB, rbt, B.lair) : 0, IR = soma('ir') + irA, LL = B.lair - IR;
     const pl = porG.desp.filter(l => l.pl).reduce((s, l) => s + (val[l.id] || 0), 0);
     // capital de giro: o que fica a receber e em estoque menos o que ainda vai pagar aos fornecedores
     const giro = (x.giro.receb * RB + x.giro.estoque * CMV - x.giro.pagar * CMV) / 30, dGiro = giro - giroAnt; giroAnt = giro;
@@ -6264,7 +6420,7 @@ function ngCalc(x, ateI) {
     if (caixa < x.giro.caixaMin) { aporte = x.giro.caixaMin - caixa; caixa = x.giro.caixaMin; }
     else if (fc > 0) { distrib = x.dist / 100 * Math.min(fc, caixa - x.giro.caixaMin); caixa -= distrib; }
     meses.push({ t, i, mk, val, ecG, ecId, ecT: ecG.ded + ecG.cmv + ecG.desp + ecG.fin, U, RB, rbt, impV, cppA, irA, anexo: reg === 'simples' && op ? ngAnexo(x.trib, rbt, folha12) : '', DED, RL: B.rl, CMV, LB: B.rl - CMV, DESP, EBITDA: B.rl - CMV - DESP, depA, DEP, EBIT: B.rl - CMV - DESP - DEP, jur, FIN, LAIR: B.lair, IR, LL, pl, plLiq: ngPlLiq(pl),
-      giro, dGiro, oper, invT, empIn, amort, fc, proj, caixa, aporte, distrib, real: !!x.real[mk] && Object.keys(x.real[mk]).length > 0 });
+      giro, dGiro, oper, invT, empIn, amort, fc, proj, caixa, aporte, distrib, real: ext || (!!x.real[mk] && Object.keys(x.real[mk]).length > 0), ext });
   }
   const noH = meses.filter(m => m.t < T), op = noH.filter(m => m.t >= 0);
   const fl = noH.map(m => m.proj), npv = r => fl.reduce((s, v, k) => s + v / Math.pow(1 + r, k), 0);
@@ -6275,7 +6431,7 @@ function ngCalc(x, ateI) {
     invTot: x.inv.reduce((s, v) => s + v.valor, 0), aportes: noH.reduce((s, m) => s + m.aporte, 0), piorCaixa: Math.min(0, ...noH.reduce((a, m) => { a.push((a.length ? a[a.length - 1] : 0) + m.fc); return a; }, [])),
     pos1: (op.find(m => m.fc > 0) || {}).t, llAno1: op.slice(0, 12).reduce((s, m) => s + m.LL, 0), llMad: ult12.length ? ult12.reduce((s, m) => s + m.LL, 0) / ult12.length : 0,
     rbMad: ult12.length ? ult12.reduce((s, m) => s + m.RB, 0) / ult12.length : 0, voceMad: ult12.length ? ult12.reduce((s, m) => s + voce(m), 0) / ult12.length : 0, voce };
-  r.margem = r.rbMad ? r.llMad / r.rbMad : 0; r.temRec = x.linhas.some(l => l.g === 'rb' && (l.v > 0 || Object.keys(x.real).length));
+  r.margem = r.rbMad ? r.llMad / r.rbMad : 0; r.temRec = x.linhas.some(l => l.g === 'rb' && (l.v > 0 || Object.keys(x.real).length || x.extr.length));
   return r;
 }
 let ngCache = { k: '', v: {} };
@@ -6333,7 +6489,7 @@ function renderNegVg() {
       <td data-l="Tipo">${NG_TIPO[x.tipo]}</td><td data-l="Início">${mLabel(R.i0)}</td><td data-l="Investimento">${fm(R.invTot)}</td><td data-l="Lucro/mês">${ngSg(R.llMad)}</td><td data-l="Para você">${ngSg(R.voceMad)}</td>
       <td data-l="Payback">${R.pay != null ? R.pay + 1 + ' meses' : '—'}</td><td data-l="Uso">${x.uso === 'real' ? '<span class="chip info">Meu plano</span>' : '<span class="subdet">Só simulação</span>'}</td></tr>`).join('')}</tbody>`;
   $('ngv-tl').innerHTML = tlHtml(itensModulos().filter(y => y.mod === 'neg'));
-  const m = MODS.find(y => y.id === 'neg'), lk = [['negcad', 'Meus negócios', 'Cadastro de cada ideia ou empresa: tipo, setor, cidade, sua parte e o que vai para o plano.'], ['negdre', 'Meu DRE', 'Receitas, custos e despesas mês a mês, com linhas suas e desdobramentos.'], ['negfc', 'Fluxo de caixa', 'Investimentos, capital de giro, empréstimo, quanto pôr e quando o caixa vira.'], ['negabr', 'Abrir empresa', 'MEI, SLU ou LTDA, Simples x Presumido x Real lado a lado e o passo a passo com custos.'], ['negeco', 'Oportunidades de custo', 'Energia, maquininha, aluguel, fornecedores e mais: quanto dá para economizar e o efeito no lucro.'], ['negpesq', 'Pesquisa de mercado', 'Tamanho do mercado, concorrentes, preços, riscos e um veredito, pesquisados com IA.'], ['negviab', 'Viabilidade', 'Ponto de equilíbrio, payback, TIR, VPL e o que acontece se as vendas ou os custos mudarem.'], ['negcont', 'Contabilidade fácil', 'As obrigações de cada regime, os próximos vencimentos e um glossário dos termos.'], ['negval', 'Valuation', 'Quanto o negócio vale: múltiplos do lucro e do EBITDA e fluxo de caixa descontado.'], ['negprec', 'Precificação', 'O preço de venda pelo custo, impostos, taxas e a margem que você quer.'], ['negsoc', 'Sócios', 'Quotas, quem põe quanto, o que cada um recebe e o que combinar no acordo.'], ['negcmp', 'Comparar negócios', 'Dois a quatro negócios lado a lado: investimento, lucro, payback, TIR e valor.']];
+  const m = MODS.find(y => y.id === 'neg'), lk = [['negcad', 'Meus negócios', 'Cadastro de cada ideia ou empresa: tipo, setor, cidade, sua parte e o que vai para o plano.'], ['negdre', 'Meu DRE', 'Receitas, custos e despesas mês a mês, com linhas suas e desdobramentos.'], ['negreal', 'Real x DRE', 'Importe o extrato da conta PJ e veja o real ao lado do planejado, mês a mês.'], ['negfc', 'Fluxo de caixa', 'Investimentos, capital de giro, empréstimo, quanto pôr e quando o caixa vira.'], ['negabr', 'Abrir empresa', 'MEI, SLU ou LTDA, Simples x Presumido x Real lado a lado e o passo a passo com custos.'], ['negeco', 'Oportunidades de custo', 'Energia, maquininha, aluguel, fornecedores e mais: quanto dá para economizar e o efeito no lucro.'], ['negpesq', 'Pesquisa de mercado', 'Tamanho do mercado, concorrentes, preços, riscos e um veredito, pesquisados com IA.'], ['negviab', 'Viabilidade', 'Ponto de equilíbrio, payback, TIR, VPL e o que acontece se as vendas ou os custos mudarem.'], ['negcont', 'Contabilidade fácil', 'As obrigações de cada regime, os próximos vencimentos e um glossário dos termos.'], ['negval', 'Valuation', 'Quanto o negócio vale: múltiplos do lucro e do EBITDA e fluxo de caixa descontado.'], ['negprec', 'Precificação', 'O preço de venda pelo custo, impostos, taxas e a margem que você quer.'], ['negsoc', 'Sócios', 'Quotas, quem põe quanto, o que cada um recebe e o que combinar no acordo.'], ['negcmp', 'Comparar negócios', 'Dois a quatro negócios lado a lado: investimento, lucro, payback, TIR e valor.']];
   $('ngv-links').innerHTML = lk.map(([t, n, d]) => `<button type="button" class="md-card" style="--mc:${m.corNav}" data-tab="${t}"><div class="md-img">${MOD_SVG.neg}</div><h3>${esc(n)}</h3><p>${esc(d)}</p></button>`).join('');
 }
 function renderNegCad() {
@@ -6356,7 +6512,7 @@ function ngArvore(x, g) { const out = [], vai = (pai, n) => x.linhas.filter(l =>
 const ngMacroVal = (x, val, id) => { const f = ngFilhas(x, id); return f.length ? f.reduce((s, c) => s + ngMacroVal(x, val, c.id), 0) : val[id] || 0; };
 const NG_SUBK = { ded: 'RL', cmv: 'LB', desp: 'EBITDA', dep: 'EBIT', fin: 'LAIR', ir: 'LL' }, NG_GK = { rb: 'RB', ded: 'DED', cmv: 'CMV', desp: 'DESP', dep: 'DEP', fin: 'FIN', ir: 'IR' };
 function renderNegDre() {
-  const x = ngSel(), ids = ['ngd-prem', 'ngd-linhas', 'ngd-mm', 'ngd-real'];
+  const x = ngSel(), ids = ['ngd-prem', 'ngd-linhas', 'ngd-mm'];
   if (!x) { $('ngd-sel').innerHTML = ngVazio(); ids.forEach(id => { $(id).innerHTML = ''; }); kpis($('kpi-ngd'), []); return; }
   const R = ngCalcC(x); $('ngd-sel').innerHTML = ngSelHtml(x, `<button type="button" class="btn ghost tiny" data-tab="negfc">Ver fluxo de caixa</button>`); ngKpis($('kpi-ngd'), x, R);
   const b = k => `${x.id}:${k}`;
@@ -6392,19 +6548,148 @@ function renderNegDre() {
       (g.sub ? `<tr class="ng-sub"><td colspan="5">= ${esc(g.sub)}</td><td class="ng-num">${ngSg(mad[NG_SUBK[g.id]] || 0)}${rb ? `<small>${pct((mad[NG_SUBK[g.id]] || 0) / rb)}</small>` : ''}</td><td></td></tr>` : '');
   }).join('')}</tbody></table></div>`;
   renderNegDreMM(x, R);
-  // realizado (empresa que já existe)
-  if (x.tipo !== 'existe') $('ngd-real').innerHTML = `<p class="hint">Para empresas que já existem. Mude o tipo para Já existe em <a href="#" data-lmtab="negcad" data-lmsec="Cadastro">Meus negócios</a> para lançar o que aconteceu em cada mês.</p>`;
-  else {
-    const ms = R.meses.filter(m => m.t >= 0 && m.i <= HOJE_IDX).map(m => m.mk).reverse(), mk = ms.includes(ngRealMes) ? ngRealMes : ms[0];
-    if (!mk) { $('ngd-real').innerHTML = '<p class="hint">O início da operação está no futuro. Mude o tipo ou a data para lançar meses já fechados.</p>'; }
-    else { ngRealMes = mk; const m = R.meses.find(y => y.mk === mk), rv = x.real[mk] || {}, xp = clone(x); xp.real = {}; const P = ngCalc(xp, 0).meses.find(y => y.mk === mk) || m;
-      $('ngd-real').innerHTML = `<div class="ng-top"><label>Mês<select data-ngrmes aria-label="Mês do realizado">${ms.map(k2 => `<option value="${k2}"${k2 === mk ? ' selected' : ''}>${mLabel(mIndex(k2))}${x.real[k2] && Object.keys(x.real[k2]).length ? ' · lançado' : ''}</option>`).join('')}</select></label>${Object.keys(rv).length ? `<button type="button" class="btn ghost tiny" data-ngrlimpa="${x.id}:${mk}">Limpar este mês</button>` : ''}</div>
-        <div class="tscroll"><table class="ng-dre"><thead><tr><th>Linha</th><th>Projetado</th><th>Real</th><th>Diferença</th></tr></thead><tbody>${NG_G.map(g => `<tr class="ng-g"><td colspan="4">${esc(g.n)}</td></tr>` +
-          R.porG[g.id].map(l => { const r = rv[l.id], d = r != null ? r - (P.val[l.id] || 0) : null; return `<tr class="ng-l n0"><td class="name">${esc(l.nome)}</td><td class="ng-num">${fm(P.val[l.id] || 0)}</td><td><input type="number" step="100" data-ngr="${x.id}:${mk}:${l.id}" value="${r != null ? r : ''}" placeholder="${Math.round(P.val[l.id] || 0)}" aria-label="Real de ${esc(l.nome)}"></td><td class="ng-num">${d == null ? '<span class="subdet">–</span>' : ngSg(d * (g.s > 0 ? 1 : -1))}</td></tr>`; }).join('') +
-          (g.sub ? `<tr class="ng-sub"><td>= ${esc(g.sub)}</td><td class="ng-num">${fm(P[NG_SUBK[g.id]])}</td><td class="ng-num">${fm(m[NG_SUBK[g.id]])}</td><td class="ng-num">${ngSg(m[NG_SUBK[g.id]] - P[NG_SUBK[g.id]])}</td></tr>` : '')).join('')}</tbody></table></div>
-        <p class="subdet">Deixe em branco o que não mudou: vale o projetado. Diferença positiva é melhor que o projetado.</p>`; }
-  }
 }
+// Realizado por linha (neg3: mora em Real x DRE; extrato + digitado)
+function ngRealDet(x, R) {
+  if (x.tipo !== 'existe') { $('ngd-real').innerHTML = ''; return; }
+  const ms = R.meses.filter(m => m.t >= 0 && m.i <= HOJE_IDX).map(m => m.mk).reverse(), mk = ms.includes(ngRealMes) ? ngRealMes : ms[0];
+  if (!mk) { $('ngd-real').innerHTML = '<p class="hint">O início da operação está no futuro. Mude o tipo ou a data para lançar meses já fechados.</p>'; return; }
+  ngRealMes = mk; const m = R.meses.find(y => y.mk === mk), man = x.real[mk] || {}, ex = ngExSoma(x, mk), P = ngPlanMes(x, mk) || m;
+  const temR = k2 => (x.real[k2] && Object.keys(x.real[k2]).length) || ngExMes(x, k2);
+  $('ngd-real').innerHTML = `<div class="ng-top"><label>Mês<select data-ngrmes aria-label="Mês do realizado">${ms.map(k2 => `<option value="${k2}"${k2 === mk ? ' selected' : ''}>${mLabel(mIndex(k2))}${ngExMes(x, k2) ? ' · extrato' : temR(k2) ? ' · lançado' : ''}</option>`).join('')}</select></label>${Object.keys(man).length ? `<button type="button" class="btn ghost tiny" data-ngrlimpa="${x.id}:${mk}">Apagar o que digitei</button>` : ''}</div>
+    ${m.ext ? '<p class="subdet">Mês com extrato: linha sem lançamento conta zero, e os impostos são os do extrato.</p>' : ''}
+    <div class="tscroll"><table class="ng-dre"><thead><tr><th>Linha</th><th>Projetado</th><th>Real</th><th>Diferença</th></tr></thead><tbody>${NG_G.map(g => `<tr class="ng-g"><td colspan="4">${esc(g.n)}</td></tr>` +
+      R.porG[g.id].map(l => { const r = man[l.id], ef = m.val[l.id] || 0, i1 = ngAuto(x) && l.imp && R.porG[g.id].find(y => y.imp) === l, pv = (P.val[l.id] || 0) + (i1 ? (g.id === 'ded' ? P.impV : g.id === 'ir' ? P.irA : 0) : 0), tem = r != null || ex[l.id] != null || m.ext, d = tem ? ef - pv : null;
+        const ph = ex[l.id] != null ? ex[l.id] : m.ext ? 0 : Math.round(pv);
+        return `<tr class="ng-l n0"><td class="name">${esc(l.nome)}${ex[l.id] != null && r == null ? '<small class="subdet"> · do extrato</small>' : ''}</td><td class="ng-num">${fm(pv)}</td><td><input type="number" step="100" data-ngr="${x.id}:${mk}:${l.id}" value="${r != null ? r : ''}" placeholder="${ph}" aria-label="Real de ${esc(l.nome)}"></td><td class="ng-num">${d == null ? '<span class="subdet">–</span>' : ngSg(d * (g.s > 0 ? 1 : -1))}</td></tr>`; }).join('') +
+      (g.sub ? `<tr class="ng-sub"><td>= ${esc(g.sub)}</td><td class="ng-num">${fm(P[NG_SUBK[g.id]])}</td><td class="ng-num">${fm(m[NG_SUBK[g.id]])}</td><td class="ng-num">${ngSg(m[NG_SUBK[g.id]] - P[NG_SUBK[g.id]])}</td></tr>` : '')).join('')}</tbody></table></div>
+    <p class="subdet">${m.ext ? 'Em cinza está o que veio do extrato. Digite só para corrigir.' : 'Deixe em branco o que não mudou: vale o projetado.'} Diferença positiva é melhor que o projetado.</p>`;
+}
+// o mês como planejado (sem extrato e sem nada digitado)
+function ngPlanMes(x, mk) { const xp = clone(x); xp.real = {}; xp.extr = []; const k = JSON.stringify(xp); if (ngPlanC.k !== k) ngPlanC = { k, r: ngCalc(xp, 0) }; return ngPlanC.r.meses.find(y => y.mk === mk); }
+let ngPlanC = { k: '', r: null };
+
+/* ---------- neg3: Real x DRE ---------- */
+let ngX = null, ngXMes = ''; // ngX = prévia da importação { id, linhas [{data, desc, v, lin, sug, k, rep, on}], fora, msgs, fonte }
+const NG_X_FORA = /aplica[cç]|resgate|\brdb\b|\bcdb\b|\blci\b|\blca\b|tesouro|invest|poupan|mesma titularidade|entre contas|conta propria|aporte|capital social|integraliza|distribui|lucros?\b|dividend|empr[eé]stimo|financiamento|amortiza|consorcio/;
+function ngExSug(x, desc, v) {
+  const d = normDesc(desc), F = ngFolhas(x), ok = id => id === 'fora' || F.some(l => l.id === id);
+  const rg = x.extrReg[ngExRegK(desc)]; if (rg && ok(rg)) return rg;
+  if (NG_X_FORA.test(d)) return 'fora';
+  const nm = (g, re) => (F.find(l => l.g === g && re.test(normDesc(l.nome))) || {}).id;
+  if (v > 0) return nm('rb', /./) || '';
+  const R2 = [
+    [/\bdas\b|simples nac|pgdas|\biss\b|\bpis\b|cofins|\bicms\b/, () => (F.find(l => l.g === 'ded' && l.imp) || {}).id || nm('ded', /impost/)],
+    [/irpj|csll/, () => (F.find(l => l.g === 'ir') || {}).id],
+    [/pro.?labore/, () => (F.find(l => l.pl) || {}).id],
+    [/folha|salario|\bferias\b|rescis|13o/, () => (F.find(l => l.folha) || {}).id || nm('desp', /salar|pessoal/)],
+    [/\binss\b|\bgps\b|fgts|esocial|dctfweb|plano de saude|unimed|amil|sulamerica|alelo|sodexo|\bvr\b|\bva\b|vale (refei|alim|transp)|beneficio/, () => nm('desp', /encargo|benef/)],
+    [/aluguel|condominio|locacao|\biptu\b|coworking/, () => nm('desp', /aluguel|ocupa|imovel|escrit/)],
+    [/contab|contador|escritorio contabil/, () => nm('desp', /contab/)],
+    [/google ads|facebook|instagram|meta ads|\bads\b|marketing|publicidade|anuncio/, () => nm('desp', /marketing|publicid|anunc/)],
+    [/google|workspace|microsoft|\baws\b|amazon web|adobe|notion|slack|zoom|software|internet|\bvivo\b|\bclaro\b|\btim\b|github|openai|anthropic|canva|dropbox|hostinger|godaddy|registro\.br/, () => nm('desp', /software|internet|sistema|tecnolog|telefon/)],
+    [/tarifa|pacote de servi|manutencao de conta|cesta|\biof\b|juros|\bted\b|\bdoc\b|taxa bancaria/, () => nm('fin', /tarifa|banc|juros|financ/)],
+    [/fornecedor|mercadoria|insumo|materia.?prima|estoque/, () => (F.find(l => l.g === 'cmv') || {}).id]];
+  for (const [re, f] of R2) if (re.test(d)) { const id = f(); if (id) return id; }
+  const by = F.filter(l => l.g !== 'rb').find(l => { const n = normDesc(l.nome); return n.length > 3 && d.includes(n); });
+  return by ? by.id : '';
+}
+function ngExOpts(x, sel) {
+  const F = ngFolhas(x);
+  return `<option value=""${!sel ? ' selected' : ''}>A classificar</option>` + NG_G.map(g => { const L = F.filter(l => l.g === g.id); return L.length ? `<optgroup label="${esc(g.n)}">${L.map(l => `<option value="${l.id}"${sel === l.id ? ' selected' : ''}>${esc(l.nome)}</option>`).join('')}</optgroup>` : ''; }).join('') +
+    `<option value="fora"${sel === 'fora' ? ' selected' : ''}>Não entra no DRE</option>`;
+}
+async function ngExLerArq(nome, bytes) {
+  const r = await lerArquivoGastos(nome, bytes);
+  if (r.erro) return { erro: r.erro };
+  if (r.generico) return { erro: `${nome}: não reconheci as colunas. Deixe a planilha com Data, Descrição e Valor na primeira linha, com as saídas negativas.` };
+  if (r.tipo === 'fatura') return { erro: `${nome}: parece fatura de cartão. Aqui entra o extrato da conta da empresa; os gastos do cartão aparecem nele como pagamento da fatura.` };
+  return { regs: (r.linhas || []).map(l => ({ data: l.data, desc: l.desc, v: l.v })), fonte: r.banco ? 'extrato ' + r.banco : 'extrato' };
+}
+async function ngExAbrir(files) {
+  const x = ngSel(); if (!x || !files.length) return; const msgs = [], regs = [], fontes = new Set();
+  for (const f of files) {
+    try { const buf = await f.arrayBuffer(), b2 = new Uint8Array(buf.slice(0, 2)), zip = /\.zip$/i.test(f.name) || (b2[0] === 0x50 && b2[1] === 0x4b);
+      const partes = zip ? (await lerZipSenha(buf)).filter(a => /\.(csv|txt|ofx|pdf)$/i.test(a.nome)) : [{ nome: f.name, bytes: new Uint8Array(buf) }];
+      if (zip && !partes.length) msgs.push(`${f.name}: não achei CSV, OFX ou PDF dentro do ZIP.`);
+      for (const a of partes) { try { const r = await ngExLerArq(a.nome, a.bytes); if (r.erro) msgs.push(r.erro); else { regs.push(...r.regs); fontes.add(r.fonte); } } catch (er) { msgs.push(`${a.nome}: ${er.message}`); } }
+    } catch (er) { msgs.push(`${f.name}: ${er.message}`); }
+  }
+  const de = x.ini + '-01', ate = agHoje(), ja = new Set(x.extr.map(e => e.k)), vistos = new Set();
+  const dentro = regs.filter(r => r.data >= de && r.data <= ate && r.v);
+  const linhas = dentro.map(r => { const v = Math.round(r.v * 100) / 100, k = ngExK(r.data, v, r.desc), rep = ja.has(k) || vistos.has(k); vistos.add(k); const sug = ngExSug(x, r.desc, v);
+    return { data: r.data, desc: r.desc.slice(0, 120), v, lin: sug, sug, k, rep, on: !rep }; }).sort((a, b) => a.data < b.data ? -1 : 1);
+  ngX = { id: x.id, linhas, fora: regs.length - dentro.length, msgs, fonte: [...fontes].join(', ') };
+  renderTab(); setTimeout(() => { const el = $('ngx-prev'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+}
+let ngExInp = null;
+function ngExPedir() {
+  if (!ngExInp) { ngExInp = document.createElement('input'); ngExInp.type = 'file'; ngExInp.multiple = true; ngExInp.accept = '.csv,.txt,.ofx,.pdf,.zip'; ngExInp.hidden = true; document.body.appendChild(ngExInp);
+    ngExInp.addEventListener('change', () => { const fs = [...ngExInp.files]; ngExInp.value = ''; ngExAbrir(fs).catch(er => { ngX = { id: (ngSel() || {}).id, linhas: [], fora: 0, msgs: ['Não consegui ler: ' + er.message], fonte: '' }; renderTab(); }); }); }
+  ngExInp.click();
+}
+const ngExV = v => `<span class="${v < 0 ? 'ngx-s' : 'ngx-e'}">${v < 0 ? '− ' : '+ '}${fm(Math.abs(v))}</span>`;
+function ngExPrevHtml(x) {
+  const I = ngX; if (!I || I.id !== x.id) return '';
+  const n = I.linhas.filter(l => l.on).length, nrep = I.linhas.filter(l => l.rep).length, nsem = I.linhas.filter(l => l.on && !l.lin).length;
+  const mm = I.linhas.length ? [I.linhas[0].data, I.linhas[I.linhas.length - 1].data].map(d => agBr(d)) : [];
+  return `<div class="vgi-prev" id="ngx-prev" role="region" aria-label="Lançamentos para importar"><div class="vgi-h"><b>${I.linhas.length ? `${I.linhas.length} ${I.linhas.length === 1 ? 'lançamento' : 'lançamentos'} de ${mm[0]} a ${mm[1]}` : 'Nenhum lançamento no período do negócio'}</b>${I.fonte ? `<span class="subdet">${esc(I.fonte)}</span>` : ''}</div>
+    ${I.fora ? `<p class="subdet">${I.fora} ${I.fora === 1 ? 'lançamento ficou' : 'lançamentos ficaram'} de fora por ser de antes de ${mLabel(mIndex(x.ini))} (início do negócio) ou de depois de hoje.</p>` : ''}
+    ${nrep ? `<p class="subdet">${nrep} ${nrep === 1 ? 'já tinha sido importado e veio desmarcado' : 'já tinham sido importados e vieram desmarcados'}.</p>` : ''}
+    ${I.msgs.map(m => `<p class="subdet vgi-erro">${esc(m)}</p>`).join('')}
+    ${I.linhas.length ? `<div class="tscroll"><table class="vgr-tbl vgi-tbl ngx-tbl"><thead><tr><th><span class="sr-only">Importar</span></th><th>Data</th><th>Descrição</th><th class="vg-num">Valor</th><th>Vai para</th></tr></thead><tbody>${I.linhas.map((l, i) => `<tr class="${l.on ? '' : 'off'}"><td><input type="checkbox" data-ngxon="${i}"${l.on ? ' checked' : ''} aria-label="Importar ${esc(l.desc)}"></td><td data-l="Data">${agBr(l.data)}</td><td data-l="Descrição">${esc(l.desc)}${l.rep ? ' <small class="subdet">já importado</small>' : ''}</td><td data-l="Valor" class="vg-num">${ngExV(l.v)}</td><td data-l="Vai para"><select data-ngxlinp="${i}" aria-label="Linha do DRE de ${esc(l.desc)}"${l.lin ? '' : ' class="ngx-sem"'}>${ngExOpts(x, l.lin)}</select></td></tr>`).join('')}</tbody></table></div>` : ''}
+    ${nsem ? `<p class="subdet vgi-erro">${nsem} ${nsem === 1 ? 'ficou' : 'ficaram'} em "A classificar": entram na lista, mas só contam no DRE depois de escolher a linha.</p>` : ''}
+    <div class="vg-pa">${n ? `<button type="button" class="btn" data-ngxok>Importar ${n} ${n === 1 ? 'lançamento' : 'lançamentos'}</button>` : ''}<button type="button" class="btn ghost" data-ngxfecha>${n ? 'Cancelar' : 'Fechar'}</button></div></div>`;
+}
+function renderNegReal() {
+  const ids = ['ngr-imp', 'ngr-mm', 'ngr-lanc', 'ngd-real'];
+  const x = ngSel(); if (!x) { $('ngr-sel').innerHTML = ngVazio(); ids.forEach(id => { $(id).innerHTML = ''; }); return; }
+  $('ngr-sel').innerHTML = ngSelHtml(x, `<button type="button" class="btn ghost tiny" data-tab="negdre">Ver DRE</button>`);
+  if (x.tipo !== 'existe') { $('ngr-imp').innerHTML = `<p class="hint">Para empresas que já existem. Mude o tipo para Já existe em <a href="#" data-lmtab="negcad" data-lmsec="Cadastro">Meus negócios</a> para trazer o extrato e comparar com o planejado.</p>`; ['ngr-mm', 'ngr-lanc', 'ngd-real'].forEach(id => { $(id).innerHTML = ''; }); return; }
+  const R = ngCalcC(x), sem = x.extr.filter(e => !e.lin).length;
+  $('ngr-imp').innerHTML = `<div class="vg-pa vgi-top"><button type="button" class="btn" data-ngxabre>Importar extrato da conta PJ</button></div>
+    <p class="subdet">CSV, OFX ou PDF do banco (o mesmo leitor de Gastos). Entram os lançamentos de ${mLabel(mIndex(x.ini))} até hoje. O que já foi importado não entra duas vezes, e a linha que você escolher vira regra para os próximos extratos.</p>
+    ${x.extr.length ? (() => { const ms2 = x.extr.map(e => e.data.slice(0, 7)).sort(); return `<p class="subdet">Já importados: ${x.extr.length} ${x.extr.length === 1 ? 'lançamento' : 'lançamentos'}, de ${mLabel(mIndex(ms2[0]))} a ${mLabel(mIndex(ms2[ms2.length - 1]))}. <a href="#" data-lmtab="negreal" data-lmsec="Real x planejado">Ver o real x planejado</a></p>`; })() : ''}
+    ${sem ? `<p class="subdet vgi-erro">${sem} ${sem === 1 ? 'lançamento está' : 'lançamentos estão'} em "A classificar" e ainda não contam no DRE. Veja em Lançamentos importados.</p>` : ''}${ngExPrevHtml(x)}`;
+  // mês a mês: até 12 meses fechados, do mais novo para o mais velho
+  const ms = R.meses.filter(m => m.t >= 0 && m.i <= HOJE_IDX).slice(-12).reverse();
+  const cd = m => m.RB - m.LL, lin = ms.map(m => { const P = ngPlanMes(x, m.mk) || m; return { m, P }; }), comR = lin.filter(o => o.m.real);
+  const tot = k => comR.reduce((q, o) => q + k(o), 0);
+  $('ngr-mm').innerHTML = !ms.length ? '<p class="hint">O início da operação está no futuro.</p>' : `<div class="tscroll"><table class="ng-dre ngx-mm"><thead><tr><th>Mês</th><th class="ng-num">Receita<small>planejada</small></th><th class="ng-num">Receita<small>real</small></th><th class="ng-num">Custos e despesas<small>planejados</small></th><th class="ng-num">Custos e despesas<small>reais</small></th><th class="ng-num">Lucro<small>planejado</small></th><th class="ng-num">Lucro<small>real</small></th><th class="ng-num">Diferença<small>no lucro</small></th></tr></thead><tbody>
+    ${lin.map(({ m, P }) => `<tr><td data-l="Mês"><a href="#" data-ngxmes="${m.mk}">${mLabel(m.i)}</a>${m.ext ? '<small class="subdet"> · extrato</small>' : m.real ? '<small class="subdet"> · digitado</small>' : ''}</td><td class="ng-num" data-l="Receita planejada">${fm(P.RB)}</td><td class="ng-num" data-l="Receita real"><b>${m.real ? fm(m.RB) : '—'}</b></td><td class="ng-num" data-l="Custos planejados">${fm(cd(P))}</td><td class="ng-num" data-l="Custos reais"><b>${m.real ? fm(cd(m)) : '—'}</b></td><td class="ng-num" data-l="Lucro planejado">${fm(P.LL)}</td><td class="ng-num" data-l="Lucro real"><b>${m.real ? fm(m.LL) : '—'}</b></td><td class="ng-num" data-l="Diferença">${m.real ? ngSg(m.LL - P.LL) : '<span class="subdet">–</span>'}</td></tr>`).join('')}
+    ${comR.length ? `<tr class="ng-sub"><td>Meses com real (${comR.length})</td><td class="ng-num">${fm(tot(o => o.P.RB))}</td><td class="ng-num">${fm(tot(o => o.m.RB))}</td><td class="ng-num">${fm(tot(o => cd(o.P)))}</td><td class="ng-num">${fm(tot(o => cd(o.m)))}</td><td class="ng-num">${fm(tot(o => o.P.LL))}</td><td class="ng-num">${fm(tot(o => o.m.LL))}</td><td class="ng-num">${ngSg(tot(o => o.m.LL - o.P.LL))}</td></tr>` : ''}</tbody></table></div>
+    <p class="subdet">${comR.length ? 'Toque no mês para ver linha por linha. ' : 'Nenhum mês com real ainda: importe um extrato ou digite em Realizado por linha. '}Diferença positiva quer dizer lucro acima do planejado.</p>`;
+  // lançamentos por mês
+  const mx = [...new Set(x.extr.map(e => e.data.slice(0, 7)))].sort().reverse(), mk = mx.includes(ngXMes) ? ngXMes : mx[0];
+  if (!mk) $('ngr-lanc').innerHTML = '<p class="hint">Nenhum extrato importado ainda.</p>';
+  else { ngXMes = mk; const L = x.extr.filter(e => e.data.slice(0, 7) === mk).sort((a, b) => a.data < b.data ? -1 : 1), ent = L.filter(e => e.v > 0).reduce((q, e) => q + e.v, 0), sai = L.filter(e => e.v < 0).reduce((q, e) => q - e.v, 0);
+    $('ngr-lanc').innerHTML = `<div class="ng-top"><label>Mês<select data-ngxmsel aria-label="Mês dos lançamentos">${mx.map(k2 => { const ns = x.extr.filter(e => e.data.slice(0, 7) === k2 && !e.lin).length; return `<option value="${k2}"${k2 === mk ? ' selected' : ''}>${mLabel(mIndex(k2))}${ns ? ` · ${ns} a classificar` : ''}</option>`; }).join('')}</select></label><button type="button" class="btn ghost tiny" data-ngxlimpa="${x.id}:${mk}">Tirar o extrato deste mês</button></div>
+      <p class="subdet">${L.length} ${L.length === 1 ? 'lançamento' : 'lançamentos'}: entrou ${fm(ent)}, saiu ${fm(sai)}.</p>
+      <div class="tscroll"><table class="vgr-tbl vgi-tbl ngx-tbl"><thead><tr><th>Data</th><th>Descrição</th><th class="vg-num">Valor</th><th>Vai para</th><th><span class="sr-only">Tirar</span></th></tr></thead><tbody>${L.map(e => `<tr><td data-l="Data">${agBr(e.data)}</td><td data-l="Descrição">${esc(e.desc)}</td><td data-l="Valor" class="vg-num">${ngExV(e.v)}</td><td data-l="Vai para"><select data-ngxlin="${x.id}:${e.id}" aria-label="Linha do DRE de ${esc(e.desc)}"${e.lin ? '' : ' class="ngx-sem"'}>${ngExOpts(x, e.lin)}</select></td><td><button type="button" class="btn ghost tiny" data-ngxdel="${x.id}:${e.id}" aria-label="Tirar ${esc(e.desc)}">×</button></td></tr>`).join('')}</tbody></table></div>`; }
+  ngRealDet(x, R);
+}
+function ngExAprende(x, desc, lin) { const k = ngExRegK(desc); if (!k) return; x.extrReg[k] = lin; const ks = Object.keys(x.extrReg); if (ks.length > 400) delete x.extrReg[ks[0]]; }
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-ngxabre],[data-ngxok],[data-ngxfecha],[data-ngxdel],[data-ngxlimpa],[data-ngxmes]'); if (!t || !state.neg) return; const d = t.dataset; e.preventDefault();
+  if (d.ngxabre != null) { ngExPedir(); return; }
+  if (d.ngxfecha != null) { ngX = null; renderTab(); return; }
+  if (d.ngxok != null) { const x = ngX && ngAcha(ngX.id); if (!x) return; const novos = ngX.linhas.filter(l => l.on), fonte = ngX.fonte.slice(0, 60);
+    novos.forEach(l => { x.extr.push({ id: uid(), k: l.k, data: l.data, desc: l.desc, v: l.v, lin: l.lin, fonte }); if (l.lin && l.lin !== l.sug) ngExAprende(x, l.desc, l.lin); });
+    ngX = null; if (novos.length) ngXMes = novos[novos.length - 1].data.slice(0, 7); ngRe(); try { ngToast(`${novos.length} ${novos.length === 1 ? 'lançamento importado' : 'lançamentos importados'}.`); } catch (er) {} return; }
+  if (d.ngxdel) { const [id, eid] = d.ngxdel.split(':'), x = ngAcha(id); if (!x) return; x.extr = x.extr.filter(y => y.id !== eid); ngRe(); return; }
+  if (d.ngxlimpa) { const [id, mk] = d.ngxlimpa.split(':'), x = ngAcha(id); if (!x || !confirmar(`Tirar os lançamentos de ${mLabel(mIndex(mk))} importados do extrato? O mês volta a usar o projetado (ou o que você digitou).`)) return; x.extr = x.extr.filter(y => y.data.slice(0, 7) !== mk); ngRe(); return; }
+  if (d.ngxmes) { ngRealMes = d.ngxmes; ngXMes = d.ngxmes; renderTab(); setTimeout(() => { const el = $('ngd-realsec'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); return; }
+});
+document.addEventListener('change', e => {
+  const t = e.target, d = t.dataset || {}; if (!state.neg) return;
+  if (d.ngxon != null && ngX) { const l = ngX.linhas[+d.ngxon]; if (l) { l.on = t.checked; renderTab(); } return; }
+  if (d.ngxlinp != null && ngX) { const l = ngX.linhas[+d.ngxlinp]; if (!l) return; l.lin = t.value; const k = ngExRegK(l.desc), x = ngAcha(ngX.id);
+    // os parecidos que ainda estavam sem linha (ou com a mesma sugestão) acompanham a escolha
+    const iguais = ngX.linhas.filter(o => o !== l && k && ngExRegK(o.desc) === k && (!o.lin || o.lin === o.sug) && Math.sign(o.v) === Math.sign(l.v)); iguais.forEach(o => { o.lin = t.value; });
+    if (iguais.length) renderTab(); else t.classList.toggle('ngx-sem', !t.value); return; }
+  if (d.ngxlin) { const [id, eid] = d.ngxlin.split(':'), x = ngAcha(id), y = x && x.extr.find(z => z.id === eid); if (!y) return; y.lin = t.value; if (t.value) ngExAprende(x, y.desc, t.value); ngRe(); return; }
+  if (d.ngxmsel != null) { ngXMes = t.value; renderTab(); return; }
+});
 let ngRealMes = '', ngPer = { negdre: 'a1', negfc: 'a1' }, ngFech = [];
 try { ngFech = JSON.parse(localStorage.getItem('painel-ng-fechados')) || []; } catch (e) {} if (!Array.isArray(ngFech)) ngFech = [];
 function ngPerHtml(x, R, tb) {
@@ -7120,7 +7405,7 @@ document.addEventListener('click', e => {
   if (d.ngadd != null) { const x = ngNovo('Negócio ' + (v.negocios.length + 1)); ngNorm(x); v.negocios.push(x); v.sel = x.id; ngRe(); if (tab !== 'negcad') showTab('negcad'); return; }
   if (d.ngdel) { const x = ngAcha(d.ngdel); if (!x || !confirmar(`Remover o negócio "${x.nome}" com o DRE e o fluxo de caixa?`)) return; v.negocios = v.negocios.filter(y => y.id !== x.id); if (db) try { pdoc('painel/pesq-' + x.id).delete().catch(() => {}); } catch (er) {} ngRe(); return; }
   if (d.ngdup) { const x = ngAcha(d.ngdup); if (!x) return; const c = clone(x), map = {}; c.id = uid(); c.nome = x.nome + ' (cópia)'; c.uso = 'sim'; c.linhas.forEach(l => { map[l.id] = uid(); }); c.linhas.forEach(l => { l.id = map[l.id]; if (l.pai) l.pai = map[l.pai] || ''; });
-    Object.keys(c.real).forEach(mk => { const o = {}; Object.entries(c.real[mk]).forEach(([id, val]) => { if (map[id]) o[map[id]] = val; }); c.real[mk] = o; }); c.inv.forEach(i => { if (i.id !== 'abertura') i.id = uid(); }); c.econ.forEach(q => { q.id = uid(); if (q.lig) q.lig = map[q.lig] || ''; }); v.negocios.push(c); v.sel = c.id; ngRe(); return; }
+    Object.keys(c.real).forEach(mk => { const o = {}; Object.entries(c.real[mk]).forEach(([id, val]) => { if (map[id]) o[map[id]] = val; }); c.real[mk] = o; }); c.extr.forEach(e => { e.id = uid(); if (e.lin && e.lin !== 'fora') e.lin = map[e.lin] || ''; }); Object.keys(c.extrReg).forEach(k => { const v2 = c.extrReg[k]; if (v2 !== 'fora') { if (map[v2]) c.extrReg[k] = map[v2]; else delete c.extrReg[k]; } }); c.inv.forEach(i => { if (i.id !== 'abertura') i.id = uid(); }); c.econ.forEach(q => { q.id = uid(); if (q.lig) q.lig = map[q.lig] || ''; }); v.negocios.push(c); v.sel = c.id; ngRe(); return; }
   if (d.ngabre) { const [id, tb] = d.ngabre.split(':'); v.sel = id; save(); showTab(tb); return; }
   if (d.ngladd) { const [id, g] = d.ngladd.split(':'), x = ngAcha(id); if (!x) return; x.linhas.push({ id: uid(), g, pai: '', nome: 'Nova linha', modo: g === 'ded' || g === 'ir' ? 'pct' : 'fixo', v: 0, qtd: 0, base: g === 'ir' ? 'lair' : 'rb', reaj: 0, ini: 1, pl: false }); ngRe(); return; }
   if (d.ngsub) { const [id, lid] = d.ngsub.split(':'), x = ngAcha(id), l = x && x.linhas.find(y => y.id === lid); if (!l) return;
@@ -7140,7 +7425,7 @@ document.addEventListener('click', e => {
 document.addEventListener('change', e => {
   const t = e.target, d = t.dataset || {}; if (!state.neg) return;
   if (d.ngsel != null) { state.neg.sel = t.value; save(); renderTab(); return; }
-  if (d.ngrmes != null) { ngRealMes = t.value; renderTab(); return; }
+  if (d.ngrmes != null) { ngRealMes = t.value; ngXMes = t.value; renderTab(); return; }
   const val = () => t.type === 'checkbox' ? t.checked : t.type === 'number' ? (t.value === '' ? '' : +t.value) : t.value;
   if (d.ngf) { const [id, path] = d.ngf.split(':'), x = ngAcha(id); if (!x) return; const ks = path.split('.'); let o = x; ks.slice(0, -1).forEach(q => { o = o[q]; }); o[ks[ks.length - 1]] = val();
     if (path === 'saida.on' && x.saida.on && !x.saida.mes) x.saida.mes = x.ini; ngNorm(x); ngRe(); return; }
@@ -7188,7 +7473,7 @@ function famNorm(p, s) {
   if (!FAM_TIPO[p.tipo]) p.tipo = 'dependente';
   p.nome = TXT(p.nome, 60) || FAM_TIPO[p.tipo]; p.nasc = /^\d{4}-\d{2}(-\d{2})?$/.test(p.nasc || '') ? p.nasc : '';
   p.dep = !!p.dep; p.renda = Math.max(0, +p.renda || 0);
-  p.datas = (Array.isArray(p.datas) ? p.datas : []).filter(x => x && typeof x === 'object').map(x => ({ id: typeof x.id === 'string' && x.id ? x.id : uid(), nome: TXT(x.nome, 60), data: /^\d{4}-\d{2}-\d{2}$/.test(x.data || '') ? x.data : '', anual: x.anual !== false }));
+  p.datas = (Array.isArray(p.datas) ? p.datas : []).filter(x => x && typeof x === 'object').map(x => ({ id: typeof x.id === 'string' && x.id ? x.id : uid(), nome: TXT(x.nome, 60), data: /^\d{4}-\d{2}-\d{2}$/.test(x.data || '') ? x.data : '', anual: x.anual !== false, aviso: AG_AVISO.some(a => a[0] === +x.aviso) && x.aviso !== '' && x.aviso != null ? +x.aviso : 3 }));
   if (p.tipo === 'filho') {
     p.uso = p.uso === 'real' ? 'real' : 'sim'; p.jaOrc = p.jaOrc !== false; p.fim = Math.min(30, Math.max(1, Math.round(+p.fim || 18)));
     if (!p.idades || typeof p.idades !== 'object' || Array.isArray(p.idades)) p.idades = {};
@@ -7241,6 +7526,8 @@ function famPlanEvs(extra) {
     if (famLicPausa(p)) for (let k = 0; k < p.lic.meses; k++) out.push({ id: 'famlic-' + p.id, nome: 'Licença sem renda (' + p.nome + ')', tipo: 'gasto', valor: 0, pausa: true, mes: mKey(n0 + k), anual: false, fam: true });
     famMeses(p).forEach(i => { const v = famDelta(p, i); if (Math.abs(v) >= 1) out.push({ id: 'fam-' + p.id, nome: 'Filho: ' + p.nome, tipo: 'gasto', valor: Math.round(v * fat(i)), mes: mKey(i), anual: false, fam: true }); });
   });
+  (((state.fam || {}).seg || {}).apol || []).forEach(a => { const on = (a.uso === 'real' && !(extra && extra.has('-famseg:' + a.id))) || (extra && extra.has('famseg:' + a.id)); if (!on || !(a.premio > 0)) return;
+    famSegMeses(a).forEach(i => out.push({ id: 'famseg-' + a.id, nome: 'Seguro: ' + a.nome, tipo: 'gasto', valor: Math.round(a.premio * fat(i)), mes: mKey(i), anual: false, fam: true })); });
   return out;
 }
 let famPeC = { k: null, t: 0, v: [] };
@@ -7588,6 +7875,176 @@ document.addEventListener('keydown', e => {
   if (e.key !== 'Enter') return; const b = e.target.id === 'famk-email' ? '[data-famsconv]' : e.target.id === 'famk-nome' ? '[data-famscria]' : null; if (!b) return; e.preventDefault(); const el = document.querySelector(b); if (el) el.click();
 });
 
+/* ---------- Família fam1 (Lote 3): Seguro da família. Seguro de vida, regime de bens e herança ----------
+   state.fam.seg = { pct, anos ('' = automático), outros, empresa, prest, usaInv,
+     apol: [{ id, nome, quem (pessoaId), cob, premio, ini 'AAAA-MM', fim 'AAAA-MM'|'', dia 0-31, uso 'sim'|'real' }],
+     regime, comum (% do patrimônio que é do casal), pais '2'|'1'|'0', itcmd (%), custos (%) }
+   Fontes: Código Civil (Lei 10.406/2002), STF RE 878.694, STJ REsp 1.368.123 e 1.382.170, Súmula 377 do STF, Lei 6.858/1980, Lei SP 10.705/2000. */
+const FSEG_REG = {
+  parcial: { n: 'Comunhão parcial de bens', art: 'Código Civil, arts. 1.658 a 1.666', comum: null, conc: 'part',
+    bens: 'O que vocês compraram depois do casamento é dos dois, metade de cada um. O que cada um já tinha antes, ou recebeu de herança ou doação, continua só de quem recebeu.',
+    her: 'Nos bens comuns o cônjuge já tem a metade dele. Na herança, divide com os filhos só os bens que eram só seus (STJ, REsp 1.368.123).' },
+  universal: { n: 'Comunhão universal de bens', art: 'Código Civil, arts. 1.667 a 1.671', comum: 100, conc: 'nao',
+    bens: 'Quase tudo é dos dois, inclusive o que cada um tinha antes de casar e o que recebeu de herança, com as exceções do art. 1.668.',
+    her: 'O cônjuge fica com a metade de tudo e não divide a herança com os filhos (art. 1.829, I).' },
+  separacao: { n: 'Separação total, escolhida em pacto', art: 'Código Civil, arts. 1.687 e 1.688', comum: 0, conc: 'tudo',
+    bens: 'Cada um é dono só do que está no próprio nome. Não existe a metade do outro.',
+    her: 'Mesmo sem metade, o cônjuge herda junto com os filhos uma parte igual à de cada filho (STJ, REsp 1.382.170).' },
+  obrigatoria: { n: 'Separação obrigatória', art: 'Código Civil, art. 1.641', comum: 0, conc: 'nao',
+    bens: 'A lei impõe esse regime em alguns casos, como o casamento depois dos 70 anos. O que foi comprado com esforço dos dois durante o casamento pode ser dividido (Súmula 377 do STF).',
+    her: 'O cônjuge não herda junto com os filhos (art. 1.829, I).' },
+  participacao: { n: 'Participação final nos aquestos', art: 'Código Civil, arts. 1.672 a 1.686', comum: null, conc: 'part',
+    bens: 'Durante o casamento cada um cuida do que é seu. Quando o casamento acaba, divide-se o que cada um ganhou nesse tempo.',
+    her: 'Aqui o painel usa a mesma conta da comunhão parcial. Os juristas não concordam sobre esse ponto.' },
+  uniao: { n: 'União estável sem contrato', art: 'Código Civil, art. 1.725, e STF, RE 878.694 (2017)', comum: null, conc: 'part',
+    bens: 'Sem contrato escrito, valem as regras da comunhão parcial.',
+    her: 'Desde 2017 quem vive em união estável herda como quem é casado em comunhão parcial.' }
+};
+function famSegNorm(s) {
+  const v = s.fam; if (!v.seg || typeof v.seg !== 'object' || Array.isArray(v.seg)) v.seg = {};
+  const g = v.seg, n = (k, d, a, b) => { const x = +g[k]; g[k] = g[k] === '' || g[k] == null || !isFinite(x) ? d : Math.min(b, Math.max(a, x)); };
+  n('pct', 70, 0, 100); n('outros', 0, 0, 1e9); n('empresa', 0, 0, 1e9); n('comum', 100, 0, 100); n('itcmd', 4, 0, 20); n('custos', 6, 0, 30);
+  g.anos = g.anos === '' || g.anos == null || !isFinite(+g.anos) ? '' : Math.min(60, Math.max(0, Math.round(+g.anos)));
+  g.prest = !!g.prest; g.usaInv = g.usaInv !== false; if (!FSEG_REG[g.regime]) g.regime = 'parcial'; if (!['2', '1', '0'].includes(g.pais)) g.pais = '0';
+  if (!Array.isArray(g.apol)) g.apol = []; g.apol = g.apol.filter(a => a && typeof a === 'object' && a.id);
+  g.apol.forEach(a => { a.nome = TXT(a.nome, 60) || 'Seguro de vida'; if (typeof a.quem !== 'string') a.quem = ''; a.cob = Math.max(0, +a.cob || 0); a.premio = Math.max(0, +a.premio || 0);
+    if (!/^\d{4}-\d{2}$/.test(a.ini || '')) a.ini = mKey(HOJE_IDX); if (!/^\d{4}-\d{2}$/.test(a.fim || '') || a.fim < a.ini) a.fim = ''; a.dia = Math.min(31, Math.max(0, Math.round(+a.dia || 0))); a.uso = a.uso === 'real' ? 'real' : 'sim'; });
+}
+const famSeg = () => state.fam.seg;
+const famSegA = id => famSeg().apol.find(a => a.id === id);
+const famConj = () => famL().find(p => p.tipo === 'conjuge');
+// patrimônio de hoje, como em Patrimônio: o que vai para o inventário e o que fica fora (previdência e FGTS)
+function famSegPatr() {
+  let inv = 0, prev = 0, bens = 0, rec = 0, div = 0;
+  try { ativos().forEach(a => { const v = avaliar(a).atual; if (ehPrevFgts(a)) prev += v; else inv += v; }); } catch (e) {}
+  try { bensHoje().filter(x => x.tenho).forEach(x => { if (x.b.tipo === 'receber') rec += x.valor; else if (ehBem(x.b)) bens += x.valor; div += x.divida; }); } catch (e) {}
+  return { inv, prev, bens, rec, div, monte: Math.max(0, inv + bens + rec - div) };
+}
+// quem herda o quê (estimativa pelas regras do Código Civil; filhos já nascidos)
+function famSegHer() {
+  const g = famSeg(), P = famSegPatr(), sp = famConj(), R = sp ? FSEG_REG[g.regime] : null, F = famFilhos().filter(p => !famPrevisto(p));
+  const pct = !R ? 0 : R.comum != null ? R.comum : g.comum, comum = P.monte * pct / 100, part = P.monte - comum, mea = sp ? comum / 2 : 0, her = P.monte - mea;
+  const L = []; if (sp) L.push({ nome: sp.nome, q: 'cônjuge', mea, her: 0 });
+  let ln = '';
+  if (F.length) {
+    let cs = 0; if (sp && R.conc !== 'nao') { const base = R.conc === 'part' ? part : her; cs = F.length >= 3 ? base / 4 : base / (F.length + 1); L[0].her = cs; }
+    F.forEach(p => L.push({ nome: p.nome, q: 'descendente', mea: 0, her: (her - cs) / F.length }));
+    ln = sp ? (R.conc === 'nao' ? 'Filhos herdam tudo; o cônjuge fica com a metade dele (art. 1.829, I).' : `Filhos e cônjuge dividem${R.conc === 'part' ? ' os bens que eram só seus' : ' a herança'} (arts. 1.829, I, e 1.832${F.length >= 3 ? '; o cônjuge fica com pelo menos 1/4' : ''}).`) : 'Os filhos dividem em partes iguais (arts. 1.829, I, e 1.834).';
+  } else if (sp) {
+    const pa = +g.pais, cs = pa === 2 ? her / 3 : pa === 1 ? her / 2 : her; L[0].her = cs;
+    if (pa) L.push({ nome: pa === 2 ? 'Seus pais' : 'Seu pai ou sua mãe', q: 'ascendentes', mea: 0, her: her - cs });
+    ln = pa ? `Sem filhos, o cônjuge divide com ${pa === 2 ? 'os seus pais e fica com 1/3' : 'o seu pai ou a sua mãe e fica com a metade'} (arts. 1.829, II, e 1.837).` : 'Sem filhos e sem pais vivos, tudo fica com o cônjuge, qualquer que seja o regime (arts. 1.829, III, e 1.838).';
+  } else if (+g.pais) { L.push({ nome: +g.pais === 2 ? 'Seus pais' : 'Seu pai ou sua mãe', q: 'ascendentes', mea: 0, her }); ln = 'Sem filhos e sem cônjuge, a herança vai para os seus pais (art. 1.829, II).'; }
+  else { L.push({ nome: 'Irmãos, sobrinhos ou tios', q: 'colaterais', mea: 0, her }); ln = 'Sem filhos, cônjuge ou pais, a herança vai para os parentes até o quarto grau, começando pelos irmãos (arts. 1.829, IV, e 1.839).'; }
+  const nec = F.length > 0 || !!sp || +g.pais > 0, itcmd = her * g.itcmd / 100, custos = P.monte * g.custos / 100;
+  return { P, sp, R, F, pct, comum, part, mea, her, L, ln, nec, livre: nec ? her / 2 : her, itcmd, custos };
+}
+// quanto de seguro faz sentido: repor a sua renda pelos anos em que a família depende dela, mais dívidas e custos do inventário, menos o que já existe
+function famSegCalc() {
+  const g = famSeg(), H = famSegHer(), eu = famL().find(p => p.tipo === 'eu'), F = famFilhos(), dep = famL().filter(p => p.tipo !== 'eu' && p.tipo !== 'pet');
+  const anosF = F.map(p => Math.ceil(((famN0(p) ?? HOJE_IDX) + p.fim * 12 - HOJE_IDX) / 12)).filter(a => a > 0);
+  const auto = anosF.length ? Math.max(...anosF) : dep.length ? 5 : 0, anos = g.anos === '' ? auto : g.anos, rendaMes = famRendaEu();
+  const renda = rendaMes * g.pct / 100 * 12 * anos, div = g.prest ? 0 : H.P.div, inv = H.P.monte > 0 ? H.itcmd + H.custos : 0, need = renda + div + inv + g.outros;
+  const minhas = g.apol.filter(a => !a.quem || (eu && a.quem === eu.id)), cob = minhas.reduce((t, a) => t + a.cob, 0), guard = g.usaInv ? H.P.inv + H.P.prev : 0, tem = cob + g.empresa + guard;
+  return { H, auto, anos, rendaMes, renda, div, inv, need, cob, guard, tem, falta: Math.max(0, need - tem), dep: dep.length, premio: g.apol.reduce((t, a) => t + a.premio, 0) };
+}
+// no Meu plano: o prêmio de cada apólice, por mês, do início até o fim (ou o fim do plano), com o IPCA
+function famSegMeses(a) { const i0 = Math.max(HOJE_IDX + 1, mIndex(a.ini)), i1 = a.fim ? Math.min(mIndex(a.fim), ngHorizonte()) : ngHorizonte(), o = []; for (let i = i0; i <= i1; i++) o.push(i); return o; }
+function famSegItens() {
+  return (((state.fam || {}).seg || {}).apol || []).map(a => { const M = famSegMeses(a), q = famAcha(a.quem);
+    return { id: 'famseg:' + a.id, mod: 'fam', sub: 'Família', tab: 'famseg', sec: 'Seu seguro', nome: 'Seguro: ' + a.nome + (q ? ' (' + q.nome + ')' : ''), tipo: 'gasto', ini: M.length ? mKey(M[0]) : a.ini, unico: 0,
+      mensal: -a.premio, meses: M.length, resumo: a.premio > 0 ? `${fm(a.premio)}/mês${a.cob ? ' · cobre ' + fm(a.cob) : ''}${a.fim ? ' · até ' + mLabel(mIndex(a.fim)) : ''}` : 'informe o valor por mês', uso: a.uso, bloq: !(a.premio > 0) }; });
+}
+// Agenda (porta AG_EXTRA): dia de pagar o seguro, só para o que está no Meu plano
+function famSegAgenda() {
+  const out = [], h = agHoje(), lim = agMk(h.slice(0, 7), 36), base = { aviso: 3, tab: 'famseg', sec: 'Seu seguro', mod: 'fam' };
+  (((state.fam || {}).seg || {}).apol || []).forEach(a => { if (a.uso !== 'real' || !a.dia) return; const tit = `${a.nome}${a.premio ? ' · ' + fm(a.premio) : ''}`;
+    if (!a.fim) { out.push(Object.assign({ uid: 'famseg-' + a.id, data: agDt(a.ini, Math.min(a.dia, agDiasMes(a.ini))), rep: 'mes', titulo: tit }, base)); return; }
+    for (let mk = a.ini, g = 0; g < 400 && mk <= a.fim && mk <= lim; g++, mk = agMk(mk, 1)) out.push(Object.assign({ uid: 'famseg-' + a.id + '-' + mk, data: agDt(mk, Math.min(a.dia, agDiasMes(mk))), titulo: tit }, base)); });
+  return out;
+}
+function renderFamSeg() {
+  const g = famSeg(), C = famSegCalc(), H = C.H, eu = famL().find(p => p.tipo === 'eu'), adultos = famL().filter(p => p.tipo !== 'pet' && p.tipo !== 'filho');
+  kpis($('kpi-fams'), [
+    ['Seguro que faz sentido', fm(C.need), C.anos ? `${C.anos} ${C.anos > 1 ? 'anos' : 'ano'} de renda, dívidas e inventário` : 'sem dependentes: só dívidas e inventário'],
+    ['Você já tem', fm(C.tem), [C.cob ? 'apólices ' + fm(C.cob) : '', g.empresa ? 'empresa ' + fm(g.empresa) : '', C.guard ? 'investimentos ' + fm(C.guard) : ''].filter(Boolean).join(' · ') || 'nada cadastrado'],
+    ['Falta', C.falta ? fm(C.falta) : 'Nada', C.falta ? 'de cobertura de seguro de vida' : 'o que você tem já cobre', C.falta > 0],
+    ['Seguro por mês', fm(C.premio), g.apol.length ? `${g.apol.length} ${g.apol.length > 1 ? 'apólices' : 'apólice'}` : 'nenhuma apólice cadastrada']
+  ]);
+  const num = (k, l, st, x) => `<label>${l}<input type="number" min="0" step="${st}" data-fsg="${k}" value="${g[k] === '' ? '' : g[k]}"${x || ''}></label>`;
+  const linha = (t, v, neg) => `<tr><td class="name">${t}</td><td class="ng-num${neg ? ' neg' : ''}">${v}</td></tr>`;
+  $('fams-calc').innerHTML = `${famL().length ? '' : '<p class="hint">Cadastre as pessoas da casa em <a href="#" data-tab="fampes">Minha família</a> para o cálculo saber quem depende de você.</p>'}
+    <div class="ng-form">
+      ${num('pct', 'Quanto da sua renda repor (%)', 5)}
+      ${num('anos', `Por quantos anos`, 1, ` placeholder="${C.auto} (automático)"`)}
+      ${num('outros', 'Outros gastos a cobrir (R$)', 1000, ' placeholder="faculdade, funeral"')}
+      ${num('empresa', 'Seguro da empresa (R$)', 10000, ' placeholder="0"')}
+    </div>
+    <label class="inline"><input type="checkbox" data-fsg="prest"${g.prest ? ' checked' : ''}> <span>Meus financiamentos já têm seguro que quita a dívida</span></label>
+    <label class="inline"><input type="checkbox" data-fsg="usaInv"${g.usaInv ? ' checked' : ''}> <span>Contar os meus investimentos como parte da proteção</span></label>
+    <div class="tscroll"><table class="fam-tbl fseg-t"><tbody>
+      ${linha(`Sua renda líquida: ${fm(C.rendaMes)}/mês × ${g.pct}% × ${C.anos} ${C.anos === 1 ? 'ano' : 'anos'}`, fm(C.renda))}
+      ${linha(g.prest ? 'Dívidas (quitadas pelo seguro do financiamento)' : 'Dívidas dos seus bens', fm(C.div))}
+      ${linha('ITCMD e custos do inventário', fm(C.inv))}
+      ${g.outros ? linha('Outros gastos', fm(g.outros)) : ''}
+      <tr class="fam-tot"><td class="name">Seguro que faz sentido</td><td class="ng-num">${fm(C.need)}</td></tr>
+      ${linha('Menos o que você já tem', '−' + fm(C.tem))}
+      <tr class="fam-tot"><td class="name">Falta</td><td class="ng-num${C.falta ? ' neg' : ''}">${fm(C.falta)}</td></tr>
+    </tbody></table></div>
+    <p class="subdet">Por quantos anos, no automático: até o filho mais novo chegar à idade final do custo em Minha família${C.dep && !famFilhos().length ? ', ou 5 anos para quem não tem filhos e tem alguém que depende de você' : ''}. Valores em R$ de hoje, sem juros. A conta segue uma regra comum de planejamento financeiro.</p>`;
+  // apólices
+  $('fams-apol').innerHTML = (g.apol.length ? `<div class="tscroll"><table class="fam-tbl fseg-ap"><thead><tr><th>Seguro</th><th>De quem</th><th>Cobertura</th><th>Por mês</th><th>Começa</th><th>Até</th><th>Dia de pagar</th></tr></thead><tbody>${g.apol.map(a => { const b = k => `${a.id}:${k}`;
+    return `<tr><td class="name"><input type="text" data-fsa="${b('nome')}" value="${esc(a.nome)}" maxlength="60" aria-label="Nome do seguro"><div>${simUsoHtml('famseg:' + a.id, 'No Meu plano')}</div><div class="ng-ac" style="margin-top:6px"><button type="button" class="btn danger tiny" data-fsdel="${a.id}">Remover</button></div></td>
+      <td data-l="De quem"><select data-fsa="${b('quem')}" aria-label="De quem é o seguro">${adultos.map(p => `<option value="${p.id}"${(a.quem || (eu && eu.id)) === p.id ? ' selected' : ''}>${esc(p.nome)}</option>`).join('')}</select></td>
+      <td data-l="Cobertura"><input type="number" min="0" step="10000" data-fsa="${b('cob')}" value="${a.cob || ''}" placeholder="0" aria-label="Cobertura"></td>
+      <td data-l="Por mês"><input type="number" min="0" step="10" data-fsa="${b('premio')}" value="${a.premio || ''}" placeholder="0" aria-label="Valor por mês"></td>
+      <td data-l="Começa"><input type="month" data-fsa="${b('ini')}" value="${a.ini}" aria-label="Começa em"></td>
+      <td data-l="Até"><input type="month" data-fsa="${b('fim')}" value="${a.fim}" aria-label="Até quando"></td>
+      <td data-l="Dia de pagar"><input type="number" min="0" max="31" step="1" data-fsa="${b('dia')}" value="${a.dia || ''}" placeholder="—" aria-label="Dia de pagar"></td>
+</tr>`; }).join('')}</tbody></table></div>` : '<p class="hint">Nenhum seguro cadastrado.</p>')
+    + `<div class="row" style="margin-top:10px"><button type="button" class="btn tiny" data-fsadd>+ Seguro</button></div>
+    <p class="subdet">Só o seguro na sua vida conta como proteção no cálculo acima. O valor por mês entra no Meu plano quando você escolhe isso na Simulação. Se ele já está nos seus gastos de hoje, deixe em Só simulação para não contar duas vezes. Com o dia de pagar preenchido, a Agenda lembra 3 dias antes.</p>`;
+  // regime de bens
+  const R = H.R;
+  $('fams-reg').innerHTML = !H.sp ? '<p class="hint">Sem cônjuge ou companheiro em <a href="#" data-tab="fampes">Minha família</a>. O regime de bens só vale para casais.</p>'
+    : `<div class="ng-form"><label>Regime de ${esc(H.sp.nome)} e você<select data-fsg="regime" aria-label="Regime de bens">${Object.entries(FSEG_REG).map(([k, x]) => `<option value="${k}"${g.regime === k ? ' selected' : ''}>${x.n}</option>`).join('')}</select></label>
+      ${R.comum == null ? num('comum', 'Quanto do patrimônio é do casal (%)', 5, ' max="100"') : ''}</div>
+    <div class="fseg-reg"><p><b>De quem são os bens.</b> ${R.bens}</p><p><b>Na herança.</b> ${R.her}</p><p class="subdet">Onde está escrito: ${R.art}.</p></div>
+    ${R.comum == null ? '<p class="subdet">Do casal: o que vocês juntaram depois de casar ou de começar a união. O painel não sabe de quem é cada bem, por isso você informa a parte.</p>' : ''}`;
+  // herança
+  const P = H.P;
+  $('fams-her').innerHTML = `<div class="ng-form">
+      ${!H.F.length ? `<label>Seus pais vivos<select data-fsg="pais" aria-label="Seus pais vivos"><option value="2"${g.pais === '2' ? ' selected' : ''}>Os dois</option><option value="1"${g.pais === '1' ? ' selected' : ''}>Um deles</option><option value="0"${g.pais === '0' ? ' selected' : ''}>Nenhum</option></select></label>` : ''}
+      ${num('itcmd', 'ITCMD (%)', 0.5, ' title="Em São Paulo, 4%"')}
+      ${num('custos', 'Advogado e cartório (%)', 0.5)}</div>
+    <div class="tscroll"><table class="fam-tbl fseg-her"><thead><tr><th>Quem</th><th class="ng-num">Metade do casal</th><th class="ng-num">Herança</th><th class="ng-num">Total</th></tr></thead><tbody>
+      ${H.L.map(x => `<tr><td class="name">${esc(x.nome)} <small class="subdet">${x.q}</small></td><td class="ng-num" data-l="Metade do casal">${x.mea ? fm(x.mea) : '—'}</td><td class="ng-num" data-l="Herança">${fm(x.her)}</td><td class="ng-num" data-l="Total"><b>${fm(x.mea + x.her)}</b></td></tr>`).join('')}
+    </tbody></table></div>
+    <p class="subdet">${H.ln}</p>
+    <div class="tscroll"><table class="fam-tbl fseg-t"><tbody>
+      ${linha('Vai para o inventário: investimentos, bens e valores a receber, menos dívidas', fm(P.monte))}
+      ${H.mea ? linha('Metade do casal (não é herança e não paga ITCMD)', fm(H.mea)) : ''}
+      ${linha('Herança', fm(H.her))}
+      ${linha(`ITCMD (${g.itcmd}% da herança)`, fm(H.itcmd))}
+      ${linha(`Advogado e cartório (${g.custos}% do inventário)`, fm(H.custos))}
+      ${linha('Fica fora do inventário: seguro de vida', fm(g.apol.filter(a => !a.quem || (eu && a.quem === eu.id)).reduce((t, a) => t + a.cob, 0) + g.empresa))}
+      ${linha('Fica fora do inventário: previdência privada e FGTS', fm(P.prev))}
+    </tbody></table></div>
+    <p class="subdet">${H.nec ? `Metade da herança é dos herdeiros necessários. Em testamento você decide sobre até ${fm(H.livre)} (arts. 1.789, 1.845 e 1.846).` : 'Sem herdeiros necessários, você pode deixar tudo em testamento para quem quiser (art. 1.850).'} O seguro de vida vai direto para quem você indicou, sem inventário (art. 794). O FGTS vai para os dependentes da Previdência (Lei 6.858/1980). Filhos ainda não nascidos não entram na tabela.</p>`;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('[data-fsadd],[data-fsdel]'); if (!t || !state.fam || !state.fam.seg) return; e.preventDefault(); const g = famSeg();
+  if (t.dataset.fsadd != null) { const eu = famL().find(p => p.tipo === 'eu'), a = { id: uid(), nome: 'Seguro de vida', quem: eu ? eu.id : '', cob: 0, premio: 0, ini: mKey(HOJE_IDX), fim: '', dia: 0, uso: 'sim' }; g.apol.push(a); famRe();
+    setTimeout(() => { const el = document.querySelector(`[data-fsa="${a.id}:cob"]`); if (el) el.focus(); }, 40); return; }
+  const a = famSegA(t.dataset.fsdel); if (!a || !confirmar(`Remover ${a.nome}?`)) return; g.apol = g.apol.filter(y => y !== a); famRe();
+});
+document.addEventListener('change', e => {
+  const t = e.target, d = (t && t.dataset) || {}; if ((d.fsg == null && d.fsa == null) || !state.fam || !state.fam.seg) return; const g = famSeg();
+  if (d.fsg != null) { const k = d.fsg; if (t.type === 'checkbox') g[k] = t.checked; else if (k === 'regime' || k === 'pais' || (k === 'anos' && t.value === '')) g[k] = t.value; else g[k] = +t.value || 0; }
+  else { const [id, k] = d.fsa.split(':'), a = famSegA(id); if (!a) return; a[k] = ['cob', 'premio', 'dia'].includes(k) ? +t.value || 0 : t.value; }
+  famSegNorm(state); famRe();
+});
+
 /* ---------- telas ---------- */
 const famSel = () => { const F = famFilhos(); return F.find(p => p.id === state.fam.sel) || F[0] || null; };
 const famIdadeTxt = p => { const n = famN0(p); if (n == null) return 'sem data'; if (n > HOJE_IDX) return 'previsto para ' + mLabel(n); const a = famIdade(p, HOJE_IDX); if (a < 1) { const m = HOJE_IDX - n; return m + (m === 1 ? ' mês' : ' meses'); } return a + (a === 1 ? ' ano' : ' anos'); };
@@ -7616,7 +8073,7 @@ function renderFamVg() {
     catch (e) { console.error(e); ef.innerHTML = '<p class="hint">Monte o Meu plano para ver o efeito no patrimônio.</p>'; } }
   try { famVgCasa(); } catch (er) { console.error(er); }
   $('famv-tl').innerHTML = tlHtml(itensModulos().filter(y => y.mod === 'fam'));
-  const m = MODS.find(y => y.id === 'fam'), lk = [['fampes', 'Minha família', 'Quem mora com você, os filhos (inclusive os previstos, gêmeos ou trigêmeos), o custo de cada fase e a licença.'], ['famcasa', 'Orçamento da casa', 'Meu, seu e nosso, como dividir cada conta, quem deve a quem no mês e a reserva da família.'], ['famcomp', 'Compartilhar', 'A família no site: orçamento e metas em comum, o que cada um mostra e o patrimônio de vocês somado.']];
+  const m = MODS.find(y => y.id === 'fam'), lk = [['fampes', 'Minha família', 'Quem mora com você, os filhos (inclusive os previstos, gêmeos ou trigêmeos), o custo de cada fase e a licença.'], ['famcasa', 'Orçamento da casa', 'Meu, seu e nosso, como dividir cada conta, quem deve a quem no mês e a reserva da família.'], ['famcomp', 'Compartilhar', 'A família no site: orçamento e metas em comum, o que cada um mostra e o patrimônio de vocês somado.'], ['famseg', 'Seguro da família', 'Quanto de seguro de vida faz sentido, os seus seguros, o regime de bens e quem herda o quê.']];
   $('famv-links').innerHTML = lk.map(([t, n, d]) => `<button type="button" class="md-card" style="--mc:${m.corNav}" data-tab="${t}"><div class="md-img">${MOD_SVG.fam}</div><h3>${esc(n)}</h3><p>${esc(d)}</p></button>`).join('');
 }
 function renderFamPes() {
@@ -7670,11 +8127,12 @@ function famDatasRender() {
   const box = $('famp-dts'); if (!box) return; const P = famL(), L = famDatasL();
   if (!P.length) { box.innerHTML = '<p class="hint">Cadastre as pessoas da casa acima e depois volte aqui.</p>'; return; }
   const b = (p, x, k) => `${p.id}:${x.id}:${k}`;
-  box.innerHTML = (L.length ? `<div class="tscroll"><table class="fam-tbl fam-dts"><thead><tr><th>O quê</th><th>Data</th><th>De quem</th><th>Repete</th><th></th></tr></thead><tbody>${L.map(({ p, x }) => `<tr>
+  box.innerHTML = (L.length ? `<div class="tscroll"><table class="fam-tbl fam-dts"><thead><tr><th>O quê</th><th>Data</th><th>De quem</th><th>Repete</th><th>Avisar</th><th></th></tr></thead><tbody>${L.map(({ p, x }) => `<tr>
       <td class="name"><input type="text" data-famdt="${b(p, x, 'nome')}" value="${esc(x.nome)}" maxlength="60" placeholder="Ex.: Casamento" aria-label="O quê"></td>
       <td data-l="Data"><input type="date" data-famdt="${b(p, x, 'data')}" value="${x.data}" aria-label="Data">${x.data ? '' : '<small class="subdet">sem data, não vai para a Agenda</small>'}</td>
       <td data-l="De quem"><select data-famdt="${b(p, x, 'quem')}" aria-label="De quem">${P.map(y => `<option value="${y.id}"${y.id === p.id ? ' selected' : ''}>${esc(y.nome)}</option>`).join('')}</select></td>
       <td data-l="Repete"><label class="inline"><input type="checkbox" data-famdt="${b(p, x, 'anual')}"${x.anual ? ' checked' : ''}> <span>todo ano</span></label></td>
+      <td data-l="Avisar"><select data-famdt="${b(p, x, 'aviso')}" aria-label="Avisar no sino">${AG_AVISO.map(([v, t]) => `<option value="${v}"${x.aviso === v ? ' selected' : ''}>${t}</option>`).join('')}</select></td>
       <td><div class="ng-ac"><button type="button" class="btn danger tiny" data-famdtdel="${p.id}:${x.id}">Remover</button></div></td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">Nenhuma data ainda.</p>')
     + '<div class="row" style="margin-top:10px"><button type="button" class="btn tiny" data-famdtadd>+ Data especial</button></div>';
 }
@@ -7690,7 +8148,7 @@ document.addEventListener('change', e => {
   const t = e.target, d = (t && t.dataset) || {}; if (d.famdt == null || !state.fam) return;
   const [pid, did, k] = d.famdt.split(':'), p = famAcha(pid); if (!p) return; const x = p.datas.find(y => y.id === did); if (!x) return;
   if (k === 'quem') { const q = famAcha(t.value); if (q && q !== p) { p.datas = p.datas.filter(y => y !== x); q.datas.push(x); } }
-  else if (k === 'anual') x.anual = t.checked; else x[k] = t.value;
+  else if (k === 'anual') x.anual = t.checked; else if (k === 'aviso') x.aviso = +t.value; else x[k] = t.value;
   famNorm(p); save(); setTimeout(renderTab, 0);
 });
 
@@ -7735,6 +8193,9 @@ document.addEventListener('change', e => {
 // tudo em reais de hoje: o patrimônio do Meu plano é descontado pelo IPCA do plano
 const IND_NIV = [['enxuto', 'Enxuto', 'Lean FI'], ['atual', 'Atual', 'FI'], ['conf', 'Confortável', 'Fat FI']];
 const IND_PAD = { nasc: '', meta: 50, ate: 105, reserva: 6, base: 'gastos', nivel: 'atual', mult: { enxuto: 80, atual: 100, conf: 130 }, ajuste: {}, extras: [], taxaModo: 'idade', taxa: 4, rReal: '' };
+// etapa 3: renda depois de parar. INSS pela regra geral da reforma de 2019 (EC 103), valores de 2026 = reais de hoje
+const IND_INSS = { teto: 8475.55, min: 1621, idade: { m: 65, f: 62 }, base: { m: 20, f: 15 } };
+const IND_RTIPO = [['prev', 'Previdência privada'], ['aluguel', 'Aluguel (fora de Bens)'], ['empresa', 'Lucro de empresa'], ['outra', 'Outra renda']];
 function indNormalizar(s) {
   if (!s.indep || typeof s.indep !== 'object') s.indep = {};
   const x = s.indep, n = (v, lo, hi, d) => isFinite(+v) && v !== '' && v != null && +v >= lo && +v <= hi ? +v : d;
@@ -7749,6 +8210,13 @@ function indNormalizar(s) {
   x.rReal = x.rReal === '' || x.rReal == null || !isFinite(+x.rReal) ? '' : +x.rReal;
   const a = x.alv && typeof x.alv === 'object' ? x.alv : {};
   x.alv = { aporte: n(a.aporte, 0, 50000, 0), custo: n(a.custo, 30, 200, 100), rD: n(a.rD, 0, 15, null), taxa: n(a.taxa, 1, 10, null), ate: n(a.ate, 60, 120, null) };
+  const nb = (v, lo, hi) => v === '' || v == null || !isFinite(+v) ? '' : Math.min(hi, Math.max(lo, +v)), sI = x.inss && typeof x.inss === 'object' ? x.inss : {};
+  x.inss = { sexo: sI.sexo === 'f' ? 'f' : 'm', contrib: nb(sI.contrib, 0, 50), ate: nb(sI.ate, 18, 80), media: nb(sI.media, 0, 1e6), ini: nb(sI.ini, 50, 80), valor: nb(sI.valor, 0, 1e6) };
+  x.rendas = Array.isArray(x.rendas) ? x.rendas.filter(e => e && typeof e === 'object').map(e => ({ id: String(e.id || uid()), tipo: IND_RTIPO.some(t => t[0] === e.tipo) ? e.tipo : 'outra', nome: String(e.nome || 'Renda'), valor: Math.max(0, +e.valor || 0), ini: nb(e.ini, 18, 120), fim: nb(e.fim, 18, 120) })) : [];
+  // a renda que o primeiro acesso guardava como linha negativa do custo vira renda depois de parar
+  x.extras.filter(e => e.valor < 0).forEach(e => { if (!x.rendas.some(r => r.id === e.id)) x.rendas.push({ id: e.id, tipo: 'outra', nome: e.nome.replace(/^Renda: /, '').replace(/ \(abate do custo\)$/, '') || 'Renda', valor: -e.valor, ini: '', fim: '' }); });
+  x.extras = x.extras.filter(e => e.valor >= 0);
+  x.vol = [4, 10, 16].includes(+x.vol) ? +x.vol : 'auto';
 }
 // custo de hoje por categoria: média dos meses com lançamentos (até 12, sem o mês corrente) ou o orçamento
 function indBase() {
@@ -7772,11 +8240,53 @@ const IND_R_PAD = 4;
 const indRDepois = () => { const v = state.indep.rReal; return v === '' ? IND_R_PAD / 100 : v / 100; };
 const indMeses = n => { n = Math.max(0, Math.round(n)); const a = Math.floor(n / 12), m = n % 12; return [a ? `${a} ${a > 1 ? 'anos' : 'ano'}` : '', m ? `${m} ${m > 1 ? 'meses' : 'mês'}` : ''].filter(Boolean).join(' e ') || 'agora'; };
 // número para um custo mensal C, se a independência começar no mês i
+// com renda depois de parar (ctx.rendas): o patrimônio cobre só o custo menos a renda de cada mês
 function indNumero(C, i, ctx) {
   if (C <= 0) return 0;
-  if (ctx.modo === 'fixa' || ctx.nascI == null) return C * 12 / (ctx.taxa / 100);
+  const RS = ctx.rendas || [];
+  if (ctx.modo === 'fixa' || ctx.nascI == null) {
+    let N = C * 12 / (ctx.taxa / 100);
+    if (RS.length) { const v = 1 / (1 + ctx.rmD), f = 12 / (ctx.taxa / 100);
+      RS.forEach(x => { const a = x.a == null ? 0 : Math.max(0, x.a - i), b = x.b == null ? null : x.b - i; if (b != null && b <= a) return; N -= x.v * f * (Math.pow(v, a) - (b == null ? 0 : Math.pow(v, b))); }); }
+    return Math.max(0, N);
+  }
   const n = ctx.fimI - i; if (n <= 0) return 0;
-  const r = ctx.rmD; return r > 1e-9 ? C * (1 - Math.pow(1 + r, -n)) / r : C * n;
+  const r = ctx.rmD; if (!RS.length) return r > 1e-9 ? C * (1 - Math.pow(1 + r, -n)) / r : C * n;
+  // valor presente, mês a mês até a idade final, de (custo − renda); guardado por custo para não refazer a conta
+  if (!ctx.cache) ctx.cache = new Map();
+  const key = C.toFixed(2); let c = ctx.cache.get(key);
+  if (!c || i < c.lo) { const lo = Math.min(i, ctx.st ?? i), A = new Float64Array(ctx.fimI - lo + 1);
+    for (let t = ctx.fimI - 1; t >= lo; t--) A[t - lo] = (Math.max(0, C - indRendaMes(ctx, t)) + A[t - lo + 1]) / (1 + r);
+    c = { lo, A }; ctx.cache.set(key, c); }
+  return c.A[i - c.lo];
+}
+const indRendaMes = (ctx, t) => (ctx.rendas || []).reduce((s, x) => s + ((x.a == null || t >= x.a) && (x.b == null || t < x.b) ? x.v : 0), 0);
+// salário de contribuição sugerido pelo emprego de hoje em Carreira (CLT: bruto; sócio: pró-labore), até o teto
+function indInssSug() {
+  try { const a = typeof ctEmpAtual === 'function' && state.carr ? ctEmpAtual() : null; if (!a) return null;
+    let x = null; if (a.tipo === 'dono') { const d = ctDonoVal(a, HOJE_IDX); x = d ? +d.pl : null; } else if (a.tipo === 'clt' || a.tipo === 'socio') { const v = ctValEm(a, HOJE_IDX); x = v ? +v.valor : null; }
+    return x > 0 ? Math.round(Math.min(x, IND_INSS.teto)) : null; } catch (er) { return null; }
+}
+// estimativa do INSS: 60% da média + 2% por ano acima de 20 (homem) ou 15 (mulher), entre o mínimo e o teto
+function indInss(nascI) {
+  const I = state.indep, S = I.inss, sx = S.sexo, idHoje = nascI != null ? (HOJE_IDX - nascI) / 12 : null;
+  const ate = S.ate !== '' ? S.ate : I.meta, mais = idHoje != null ? Math.max(0, ate - idHoje) : 0;
+  const anos = S.contrib === '' ? null : Math.floor(S.contrib + mais + 1e-9);
+  const minAnos = sx === 'f' ? 15 : S.contrib !== '' && S.contrib >= 7 ? 15 : 20;   // homem que já contribuía antes de nov/2019: 15 anos
+  const sug = indInssSug(), media = S.media !== '' ? S.media : sug;
+  let est = null, coef = null, motivo = '';
+  if (anos == null) motivo = 'Preencha quantos anos você já contribuiu para ver a estimativa.';
+  else if (!(media > 0)) motivo = 'Preencha a média do salário de contribuição para ver a estimativa.';
+  else if (anos < minAnos) motivo = `Com ${anos} anos de contribuição você não chega ao mínimo de ${minAnos}. Contribua por mais tempo ou ponha o valor, se já souber.`;
+  else { coef = 0.6 + 0.02 * Math.max(0, anos - IND_INSS.base[sx]); est = Math.max(IND_INSS.min, Math.min(IND_INSS.teto, Math.min(media, IND_INSS.teto) * coef)); }
+  return { sx, ate, anos, minAnos, sug, media, est, coef, valor: S.valor !== '' ? S.valor : est, idadeMin: IND_INSS.idade[sx], motivo };
+}
+// rendas que entram na conta, com o mês de começo (a) e de fim (b); sem nascimento, só as que valem desde que parar
+function indRendas(nascI) {
+  const I = state.indep, L = [], ag = v => v === '' || v == null || nascI == null ? null : nascI + Math.round(v * 12);
+  const s = indInss(nascI); if (I.inss.ini !== '' && nascI != null && s.valor > 0) L.push({ id: 'inss', nome: 'INSS', v: s.valor, a: ag(I.inss.ini), b: null });
+  I.rendas.forEach(x => { if (!(x.valor > 0) || (nascI == null && (x.ini !== '' || x.fim !== ''))) return; L.push({ id: x.id, nome: x.nome, v: x.valor, a: ag(x.ini), b: ag(x.fim) }); });
+  return L;
 }
 // patrimônio que rende, em reais de hoje, de hoje até fim (depois do horizonte do plano: rendimento real do plano + sobra média real)
 function indSerie(st, fim, pl, aporte) {
@@ -7797,7 +8307,7 @@ function indCalc(o) {
   const ate = o.ate ?? I.ate, fimI = nascI != null ? nascI + ate * 12 : null, metaI = nascI != null ? nascI + I.meta * 12 : null;
   const busca = Math.min(st + 70 * 12, fimI != null ? fimI - 12 : st + 50 * 12);
   const rD = o.rD != null ? o.rD / 100 : indRDepois();
-  const ctx = { modo: I.taxaModo, nascI, fimI, rmD: Math.pow(1 + rD, 1 / 12) - 1, taxa: o.taxa ?? I.taxa };
+  const ctx = { modo: I.taxaModo, nascI, fimI, rmD: Math.pow(1 + rD, 1 / 12) - 1, taxa: o.taxa ?? I.taxa, st, rendas: indRendas(nascI), cache: new Map() };
   const cu0 = o.cu || indCusto(), f = (o.custo ?? 100) / 100, cu = f === 1 ? cu0 : Object.assign({}, cu0, { nivel: id => cu0.nivel(id) * f });
   const S = indSerie(st, Math.max(busca, st + 12), pl0, o.aporte), P = S.P;
   const cruza = C => { for (let i = st; i <= busca; i++) if (P[i] >= indNumero(C, i, ctx)) return i; return null; };
@@ -7823,11 +8333,12 @@ function indFrase(r) {
   if (r.cruz == null) return { t: `Com o Meu plano, você ainda não chega lá${r.nascI != null ? ` até os ${Math.floor((r.busca - r.nascI) / 12)} anos` : ' nos próximos 50 anos'}.`, d: `O custo de ${fm(r.C)} por mês pede mais patrimônio do que o plano junta. Veja abaixo quanto falta e mexa no custo ou no Meu plano.` };
   const quando = r.cruz <= r.st ? 'já' : `em <b>${mLabel(r.cruz)}</b>`;
   return { t: r.cruz <= r.st ? `Você <b>já</b> tem o suficiente para parar de trabalhar por obrigação.` : `Você chega à independência ${quando}${r.nascI != null ? `, aos <b>${indIdade(r, r.cruz)}</b>` : ''}: daqui a <b>${indMeses(r.cruz - HOJE_IDX)}</b>.`,
-    d: `Custo de ${fm(r.C)} por mês (nível ${IND_NIV.find(v => v[0] === r.I.nivel)[1].toLowerCase()}), número de <b>${fm(r.Nref)}</b> em reais de hoje${r.ctx.modo === 'idade' && r.nascI != null ? `, para durar até os ${r.I.ate} anos` : `, com saque de ${num(r.I.taxa, 1)}% ao ano`}. Pelo seu <a href="#" data-lmtab="orcamento" data-lmsec="Premissas">Meu plano</a>. Veja o que adianta essa data em <a href="#" data-lmtab="indalv" data-lmsec="Alavancas">Alavancas</a>.` };
+    d: `Custo de ${fm(r.C)} por mês (nível ${IND_NIV.find(v => v[0] === r.I.nivel)[1].toLowerCase()}), número de <b>${fm(r.Nref)}</b> em reais de hoje${r.ctx.rendas.length ? ', já descontada a renda depois de parar' : ''}${r.ctx.modo === 'idade' && r.nascI != null ? `, para durar até os ${r.I.ate} anos` : `, com saque de ${num(r.I.taxa, 1)}% ao ano`}. Pelo seu <a href="#" data-lmtab="orcamento" data-lmsec="Premissas">Meu plano</a>. Veja o que adianta essa data em <a href="#" data-lmtab="indalv" data-lmsec="Alavancas">Alavancas</a>.` };
 }
 function renderIndVg() {
   const r = indCalc(), f = indFrase(r);
-  $('ind-hero').innerHTML = `<div class="ind-hero"><div class="t">${f.t}</div><div class="d">${f.d}</div>${r.nascI == null ? '<div class="d">Preencha o mês e ano de nascimento em <a href="#" data-lmtab="indnum" data-lmsec="Sobre você">Meu número</a> para ver a idade e a meta.</div>' : ''}</div>`;
+  const mc = renderIndEst(r), fx = r.cruz != null && r.cruz > r.st ? indFaixaTxt(r, mc) : null;
+  $('ind-hero').innerHTML = `<div class="ind-hero"><div class="t">${f.t}</div><div class="d">${f.d}</div>${fx ? `<div class="d">Com os altos e baixos do mercado: <b>${fx}</b>. Veja o <a href="#" data-lmtab="indvg" data-lmsec="Teste de estresse">Teste de estresse</a>.</div>` : ''}${r.nascI == null ? '<div class="d">Preencha o mês e ano de nascimento em <a href="#" data-lmtab="indnum" data-lmsec="Sobre você">Meu número</a> para ver a idade e a meta.</div>' : ''}</div>`;
   const P0 = r.P[r.st] || 0, m = r.meta;
   kpis($('kpi-ind'), [
     ['Meu número', r.C > 0 ? k(r.Nref) : '—', r.ctx.modo === 'idade' && r.nascI != null ? `dura até os ${r.I.ate} anos` : `saque de ${num(r.I.taxa, 1)}% a.a.`],
@@ -7847,7 +8358,9 @@ function renderIndVg() {
   if (m) L.push([m.coast ?? 1e9, mk('Coast FI', m.coast == null ? `ainda não: nem guardando até os ${r.I.meta} o plano chega ao número nessa idade` : `daqui em diante, só os rendimentos levam você ao número aos ${r.I.meta}, sem guardar mais nada`, m.coast, null)]);
   r.niveis.forEach(n => L.push([n.i ?? 1e9, mk(`${n.id === r.I.nivel ? 'Parar de trabalhar por obrigação' : n.nome} <span class="subdet">${n.en}</span>`, `custo ${n.nome.toLowerCase()}${n.id === r.I.nivel ? ' (o escolhido)' : ''}: ${fm(n.C)} por mês`, n.i, n.C > 0 && n.i != null ? indNumero(n.C, n.i, r.ctx) : null, n.id === r.I.nivel ? 'meta' : '')]));
   if (m) L.push([m.i, mk(`Sua meta: ${r.I.meta} anos`, m.falta == null ? '' : m.falta <= 0 ? 'o plano chega lá antes' : `faltam ${k(m.falta)} nessa data`, m.i, m.N)]);
-  $('ind-marcos').innerHTML = L.sort((a, b) => a[0] - b[0]).map(x => x[1]).join('') + '<p class="subdet">Aposentar de vez, com INSS e previdência, entra na etapa de renda depois de parar.</p>';
+  const inss = r.ctx.rendas.find(x => x.id === 'inss');
+  if (inss) L.push([inss.a, mk('Aposentadoria pelo INSS', `começa a renda de ${fm(inss.v)} por mês`, inss.a, null)]);
+  $('ind-marcos').innerHTML = L.sort((a, b) => a[0] - b[0]).map(x => x[1]).join('') + (inss ? '' : '<p class="subdet">Para ver quando começa o INSS, preencha <a href="#" data-lmtab="indnum" data-lmsec="Renda depois de parar">Renda depois de parar</a>.</p>');
   // gráfico
   const fimG = Math.min(r.busca, Math.max(r.cruz ?? r.st, r.metaI ?? r.st, r.st + 60) + 36), n = fimG - r.st + 1;
   const sP = [], sN = [], sM = []; for (let i = r.st; i <= fimG; i++) { sP.push(r.P[i]); sN.push(r.C > 0 ? indNumero(r.C, i, r.ctx) : null); }
@@ -7871,11 +8384,39 @@ function renderIndNum() {
   $('ind-taxa-hint').innerHTML = I.taxaModo === 'idade'
     ? (r.nascI == null ? 'Preencha o nascimento acima: sem a idade, o painel usa a taxa fixa.' : `O número é o que paga ${fm(r.C)} por mês, corrigido pela inflação, de quando você parar até os ${I.ate} anos, acabando em zero. Equivale a sacar ${sw ? num(sw * 100, 1) + '%' : '—'} ao ano.`)
     : 'Taxa fixa: número = custo do ano ÷ taxa. No Brasil, 4% é a referência mais usada; para mais de 40 anos parado, 3% a 3,5% é mais seguro.';
+  renderIndRenda(r);
   $('ind-res').innerHTML = r.C <= 0 ? 'Sem custo de vida: lance seus gastos ou preencha o orçamento.' :
     `Seu número é <b>${fm(r.Nref)}</b> em reais de hoje${r.cruz != null ? ` (se parar em ${mLabel(r.cruz)})` : ''}. Rendimento real depois de parar: ${pct(r.rD, 1)} a.a., já líquido de IR${I.rReal === '' ? ' (padrão; o seu Meu plano usa ' + pct(r.rP, 1) + ' antes de parar)' : ''}. ${r.cruz != null ? `Pelo Meu plano você chega lá ${r.cruz <= r.st ? 'já' : `em ${mLabel(r.cruz)}, daqui a ${indMeses(r.cruz - HOJE_IDX)}`}.` : 'Pelo Meu plano, ainda fora do horizonte.'}`;
 }
+function renderIndRenda(r) {
+  const I = state.indep, S = I.inss, s = indInss(r.nascI), cu = r.cu;
+  document.querySelectorAll('#p-indnum [data-indinss]').forEach(el => { el.value = S[el.dataset.indinss] ?? ''; });
+  $('ind-inss-ate').placeholder = I.meta + ' (sua meta)';
+  $('ind-inss-media').placeholder = s.sug ? Math.round(s.sug).toLocaleString('pt-BR') + ' (de Carreira)' : '';
+  $('ind-inss-ini').placeholder = s.idadeMin + ' (idade mínima)';
+  $('ind-inss-valor').placeholder = s.est ? Math.round(s.est).toLocaleString('pt-BR') + ' (estimativa)' : '';
+  const entra = S.ini !== '' && r.nascI != null && s.valor > 0;
+  $('ind-inss-res').innerHTML = (s.est ? `Estimativa pela regra geral: <b>${fm(s.est)}</b> por mês, com ${s.anos} anos de contribuição (${num(s.coef * 100, 0)}% da média${s.media > IND_INSS.teto ? ', limitada ao teto' : ''}). Idade mínima: ${s.idadeMin} anos.` : s.motivo)
+    + (S.valor !== '' ? ` Usando o valor que você informou: ${fm(S.valor)}.` : '')
+    + (r.nascI == null ? ' Preencha o nascimento em Sobre você para o INSS contar.' : S.ini === '' ? ' Para contar no número, preencha com quantos anos começa a receber.' : entra ? ` Entra na conta em ${mLabel(r.nascI + Math.round(S.ini * 12))}.` : '');
+  const op = t => IND_RTIPO.map(([v, n]) => `<option value="${v}"${v === t ? ' selected' : ''}>${n}</option>`).join('');
+  $('tbl-ind-renda').innerHTML = `<thead><tr><th>Tipo</th><th>Nome</th><th>R$/mês</th><th>Começa aos</th><th>Termina aos</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody>
+    ${cu.aluguel > 0 ? `<tr class="auto"><td class="name" data-l="Tipo">Aluguel</td><td class="name" data-l="Nome">Imóveis de Bens e compromissos</td><td data-l="R$/mês">${fm(cu.aluguel)}</td><td data-l="Começa aos">já</td><td data-l="Termina aos">—</td><td class="full"><span class="subdet">já descontado do custo</span></td></tr>` : ''}
+    ${I.rendas.map(x => `<tr><td data-l="Tipo"><select data-indr="${esc(x.id)}:tipo" aria-label="Tipo de renda">${op(x.tipo)}</select></td><td data-l="Nome"><input type="text" data-indr="${esc(x.id)}:nome" value="${esc(x.nome)}" aria-label="Nome da renda"></td><td data-l="R$/mês"><input type="number" step="50" min="0" data-indr="${esc(x.id)}:valor" value="${x.valor || ''}" placeholder="0" aria-label="Valor por mês"></td><td data-l="Começa aos"><input type="number" step="1" min="18" max="120" data-indr="${esc(x.id)}:ini" value="${x.ini}" placeholder="quando parar" aria-label="Começa aos (anos)"></td><td data-l="Termina aos"><input type="number" step="1" min="18" max="120" data-indr="${esc(x.id)}:fim" value="${x.fim}" placeholder="para sempre" aria-label="Termina aos (anos)"></td><td class="full"><button type="button" class="btn danger tiny" data-indrdel="${esc(x.id)}">remover</button></td></tr>`).join('')}
+    ${!I.rendas.length && !(cu.aluguel > 0) ? '<tr><td class="name" colspan="6"><span class="subdet">Nenhuma renda ainda. Use os botões abaixo.</span></td></tr>' : ''}</tbody>`;
+  // efeito no número, na data em que você para
+  const ref = r.cruz ?? r.metaI ?? r.st, RS = r.ctx.rendas;
+  if (r.C <= 0) { $('ind-renda-res').innerHTML = 'Sem custo de vida ainda: a renda entra na conta quando houver custo.'; return; }
+  if (!RS.length) { $('ind-renda-res').innerHTML = 'Nenhuma renda conta no número ainda. Preencha o INSS ou adicione uma renda.' + (cu.aluguel > 0 ? ` O aluguel de ${fm(cu.aluguel)} dos seus imóveis já sai do custo.` : ''); return; }
+  const N0 = indNumero(r.C, ref, Object.assign({}, r.ctx, { rendas: [], cache: null })), N1 = indNumero(r.C, ref, r.ctx), r0 = indRendaMes(r.ctx, ref);
+  const mud = [...new Set(RS.flatMap(x => [x.a, x.b]).filter(t => t != null && t > ref))].sort((a, b) => a - b).slice(0, 3)
+    .map(t => `${r.nascI != null ? 'aos ' + Math.floor((t - r.nascI) / 12) + ' anos' : 'em ' + mLabel(t)}, ${fm(indRendaMes(r.ctx, t))}`);
+  $('ind-renda-res').innerHTML = `Quando você parar (${mLabel(ref)}), a renda é de <b>${fm(r0)}</b> por mês${mud.length ? '; ' + mud.join('; ') : ''}. Ela tira <b>${fm(Math.max(0, N0 - N1))}</b> do seu número: sem ela, seriam ${fm(N0)}.`;
+}
 document.addEventListener('change', e => {
   const el = e.target, d = el.dataset || {}, I = state.indep; if (!I) return;
+  if (d.indinss) { const kk = d.indinss; I.inss[kk] = kk === 'sexo' ? el.value : el.value === '' ? '' : parseFloat(el.value); indNormalizar(state); save(); renderTab(); return; }
+  if (d.indr) { const [id, kk] = d.indr.split(':'), x = I.rendas.find(y => y.id === id); if (!x) return; x[kk] = kk === 'nome' || kk === 'tipo' ? el.value : el.value === '' ? '' : parseFloat(el.value); indNormalizar(state); save(); renderTab(); return; }
   if (d.ind) { const kk = d.ind; let v = el.value;
     if (['meta', 'ate', 'reserva', 'taxa'].includes(kk)) { v = parseFloat(v); if (!isFinite(v)) return; }
     if (kk === 'rReal') v = v === '' ? '' : parseFloat(v);
@@ -7889,7 +8430,96 @@ document.addEventListener('click', e => {
   if (b.dataset.indniv) { I.nivel = b.dataset.indniv; save(); renderTab(); return; }
   if (b.dataset.indextra != null) { I.extras.push({ id: uid(), nome: 'Saúde (plano particular)', valor: 0 }); save(); renderTab(); return; }
   if (b.dataset.indexdel) { const x = I.extras.find(y => y.id === b.dataset.indexdel); if (x && confirmar(`Remover a linha "${x.nome}"?`)) { I.extras = I.extras.filter(y => y.id !== x.id); save(); renderTab(); } return; }
+  if (b.dataset.indradd) { const t = b.dataset.indradd; I.rendas.push({ id: uid(), tipo: t, nome: { prev: 'Previdência', aluguel: 'Aluguel', outra: 'Renda' }[t] || 'Renda', valor: 0, ini: '', fim: '' }); save(); renderTab(); return; }
+  if (b.dataset.indrdel) { const x = I.rendas.find(y => y.id === b.dataset.indrdel); if (x && confirmar(`Remover a renda "${x.nome}"?`)) { I.rendas = I.rendas.filter(y => y.id !== x.id); save(); renderTab(); } return; }
 });
+
+/* ---------- Independência: etapa 4: teste de estresse ---------- */
+// oscilação de um ano (desvio padrão, acima da inflação) de cada classe de ativo, em %
+const IND_VOL = { selic: 1, lci: 1, pre: 5, ipca: 7, deb: 6, fii: 14, acoes: 24, intl: 16, ouro: 15, outro: 4 };
+// oscilação da carteira do Meu plano: classes com correlação de 0,3 entre si (não caem todas juntas)
+function indVolCarteira() {
+  try { const P = state.plan, w = {};
+    if (P.rendModo === 'carteira') pesosCarteira().forEach(({ a, w: x }) => { const c = classeDe(a); w[c] = (w[c] || 0) + x; });
+    else if (P.rendModo !== 'fixo') { const cen = state.cenarios.find(c => c.id === state.destaque) || state.cenarios[0], al = alvoDe(cen) || {}; Object.keys(al).forEach(k => { w[k] = +al[k] || 0; }); }
+    const ks = Object.keys(w).filter(k => w[k] > 0), tot = ks.reduce((t, k) => t + w[k], 0); if (!tot) return null;
+    let v = 0; ks.forEach(a => ks.forEach(b => { v += w[a] / tot * w[b] / tot * (IND_VOL[a] ?? 8) * (IND_VOL[b] ?? 8) * (a === b ? 1 : 0.3); }));
+    return Math.sqrt(v);
+  } catch (er) { return null; }
+}
+const indVol = () => { const v = state.indep.vol; if (v !== 'auto') return { v, auto: false }; const c = indVolCarteira(); return { v: c ?? 10, auto: true, sem: c == null }; };
+// sorteio com semente fixa: a faixa só muda quando os dados mudam
+function indRng(seed) { let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+// custo menos renda de cada mês depois de parar
+const indFimD = (r, j) => r.nascI != null ? r.fimI : j + 600;
+function indMC(r, n) {
+  n = n || 1000; if (r.C <= 0) return null;
+  const sig = indVol().v / 100, sm = sig / Math.sqrt(12), rnd = indRng(20261201);
+  const gauss = () => { let u = 0; while (!u) u = rnd(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * rnd()); };
+  const st = r.st, fim = r.busca, rm = Math.pow(1 + r.rP, 1 / 12) - 1, mu = Math.log(1 + rm) - sm * sm / 2, muD = Math.log(1 + r.ctx.rmD) - sm * sm / 2;
+  // o que entra e sai do patrimônio a cada mês no Meu plano (aportes, compras, eventos), sem o rendimento
+  const F = new Float64Array(fim - st + 1), N = new Float64Array(fim - st + 1);
+  for (let i = st + 1; i <= fim; i++) F[i - st] = r.P[i] - r.P[i - 1] * (1 + rm);
+  for (let i = st; i <= fim; i++) N[i - st] = indNumero(r.C, i, r.ctx);
+  const gMax = Math.max(indFimD(r, fim), fim + 1), G = new Float64Array(gMax - st + 1);
+  for (let t = st; t < gMax; t++) G[t - st] = Math.max(0, r.C - indRendaMes(r.ctx, t));
+  const cruz = [], dura = [];
+  for (let k = 0; k < n; k++) {
+    let W = r.P[st], c = W >= N[0] ? st : null;
+    for (let i = st + 1; c == null && i <= fim; i++) { W = W * Math.exp(mu + sm * gauss()) + F[i - st]; if (W >= N[i - st]) c = i; }
+    cruz.push(c);
+    if (c != null) { const fD = indFimD(r, c); let t = c, X = W;
+      for (; t < fD && X > 0; t++) X = X * Math.exp(muD + sm * gauss()) - G[t - st];
+      dura.push(X > 0 ? null : t); }
+  }
+  const ord = cruz.map(c => c ?? Infinity).sort((a, b) => a - b), q = p => ord[Math.min(n - 1, Math.floor(p * n))];
+  const nunca = cruz.filter(c => c == null).length, ok = dura.filter(d => d == null).length;
+  const dOrd = dura.map(d => d ?? Infinity).sort((a, b) => a - b);
+  // "mais provável": a idade (ou o ano, sem nascimento) com mais caminhos
+  const bk = i => r.nascI != null ? Math.floor((i - r.nascI) / 12) : +mKey(i).slice(0, 4), H = new Map();
+  cruz.forEach(c => { if (c != null) { const b = bk(c); H.set(b, (H.get(b) || 0) + 1); } });
+  let moda = null, mx = 0; H.forEach((v, b) => { if (v > mx || (v === mx && b < moda)) { mx = v; moda = b; } });
+  return { n, sig, p10: q(0.1), p50: q(0.5), p90: q(0.9), nunca, H, moda, bk, cruzados: dura.length, ok, d10: dOrd.length ? dOrd[Math.floor(0.1 * dOrd.length)] : null };
+}
+// a bolsa cai 30% nos 12 meses depois de parar: até quando o dinheiro dura e quando seria preciso parar para aguentar
+function indQueda(r, q) {
+  q = q ?? 0.3; if (r.cruz == null || r.C <= 0) return null;
+  const mq = Math.pow(1 - q, 1 / 12) - 1, rmD = r.ctx.rmD;
+  const dura = j => { const fD = indFimD(r, j); let X = r.P[j]; for (let t = j; t < fD; t++) { X = X * (1 + (t - j < 12 ? mq : rmD)) - Math.max(0, r.C - indRendaMes(r.ctx, t)); if (X <= 0) return t; } return null; };
+  const d0 = dura(r.cruz); let ok = null;
+  if (d0 != null) for (let j = r.cruz + 1; j <= r.busca; j++) if (dura(j) == null) { ok = j; break; }
+  return { d0, ok };
+}
+const indQuando = (r, i) => r.nascI != null ? `aos ${Math.floor((i - r.nascI) / 12)} anos` : `em ${mLabel(i)}`;
+function indFaixaTxt(r, m) {
+  if (!m || m.p10 === Infinity) return null;
+  const nas = r.nascI != null, ida = i => Math.floor((i - r.nascI) / 12);
+  if (nas) { const a = ida(m.p10), b = m.p90 === Infinity ? null : ida(m.p90); return b == null ? `a partir dos ${a} anos, mais provável ${m.moda}` : a === b ? `aos ${a} anos` : `entre ${a} e ${b} anos, mais provável ${m.moda}`; }
+  return m.p90 === Infinity ? `a partir de ${mLabel(m.p10)}, mais provável ${m.moda}` : `entre ${mLabel(m.p10)} e ${mLabel(m.p90)}, mais provável ${m.moda}`;
+}
+function renderIndEst(r) {
+  const I = state.indep, vo = indVol(), sel = document.querySelector('#p-indvg [data-indvol]'); if (sel) sel.value = String(I.vol);
+  $('ind-vol-nota').textContent = vo.auto ? (vo.sem ? 'rendimento fixo no Meu plano: usando 10% ao ano' : `cerca de ${num(vo.v, 1)}% ao ano`) : '';
+  if (r.C <= 0) { $('ind-est').innerHTML = '<p class="sub">Sem custo de vida ainda.</p>'; return null; }
+  const m = indMC(r), Q = indQueda(r), nas = r.nascI != null, fx = indFaixaTxt(r, m);
+  if (!fx) { $('ind-est').innerHTML = `<div class="ind-faixa"><div class="t">Em quase todos os caminhos, você ainda não chega lá${nas ? ` até os ${Math.floor((r.busca - r.nascI) / 12)} anos` : ' nos próximos 50 anos'}.</div><div class="d">Mexa no custo ou no Meu plano em <a href="#" data-lmtab="indalv" data-lmsec="Alavancas">Alavancas</a>.</div></div>`; return m; }
+  // barras: caminhos por idade (ou ano)
+  const ks = [...m.H.keys()].sort((a, b) => a - b), lo = ks[0], hi = ks[ks.length - 1], tot = m.n, mx = Math.max(...m.H.values());
+  const b10 = m.bk(m.p10), b90 = m.p90 === Infinity ? Infinity : m.bk(m.p90), passo = hi - lo > 16 ? 2 : 1, barras = [];
+  for (let b = lo; b <= hi; b++) { const v = m.H.get(b) || 0;
+    barras.push(`<div class="b${b === m.moda ? ' moda' : ''}${b >= b10 && b <= b90 ? ' faixa' : ''}" title="${b}${nas ? ' anos' : ''}: ${Math.round(v / tot * 100)}% dos caminhos"><i style="height:${(v / mx * 100).toFixed(1)}%"></i>${b === m.moda || ((b - lo) % passo === 0 && !(passo > 1 && Math.abs(b - m.moda) === 1)) ? `<span>${b}</span>` : ''}</div>`); }
+  const L = [];
+  L.push(`Em 8 de cada 10 caminhos, a independência chega ${m.p90 === Infinity ? `a partir de ${mLabel(m.p10)}` : `entre ${mLabel(m.p10)} e ${mLabel(m.p90)}`}. Pelo Meu plano, sem oscilação: ${r.cruz == null ? 'fora do horizonte' : r.cruz <= r.st ? 'já' : mLabel(r.cruz)}.`);
+  if (m.nunca) L.push(`Em ${Math.round(m.nunca / tot * 100)}% dos caminhos, não chega lá${nas ? ` até os ${Math.floor((r.busca - r.nascI) / 12)} anos` : ' nos próximos 50 anos'}.`);
+  if (m.cruzados) { const ate = nas ? `até os ${r.ctx.modo === 'idade' ? I.ate : Math.floor((r.fimI - r.nascI) / 12)} anos` : 'por 50 anos';
+    L.push(`Depois de parar, o dinheiro dura ${ate} em <b>${Math.round(m.ok / m.cruzados * 100)}%</b> dos caminhos.${m.d10 != null && m.d10 !== Infinity ? ` Em 9 de cada 10, dura pelo menos ${nas ? 'até os ' + Math.floor((m.d10 - r.nascI) / 12) + ' anos' : 'até ' + mLabel(m.d10)}.` : ''}`); }
+  if (Q) L.push(`Se a bolsa cair 30% no primeiro ano depois de parar (${mLabel(r.cruz)}), ${Q.d0 == null ? `o dinheiro ainda dura ${nas ? 'até os ' + Math.floor((indFimD(r, r.cruz) - r.nascI) / 12) + ' anos' : 'por 50 anos'}.` : `o dinheiro acaba ${indQuando(r, Q.d0)}. ${Q.ok != null ? `Para aguentar essa queda, pare em <b>${mLabel(Q.ok)}</b>${nas ? ', ' + indQuando(r, Q.ok) : ''}.` : ''}`}`);
+  $('ind-est').innerHTML = `<div class="ind-faixa"><div class="t">Independência <b>${fx}</b></div><div class="d">${tot.toLocaleString('pt-BR')} caminhos com oscilação de ${num(m.sig * 100, 1)}% ao ano. As barras mostram quantos caminhos chegam em cada ${nas ? 'idade' : 'ano'}; as mais fortes são os 8 de cada 10 do meio.</div></div>
+    <div class="ind-hist" role="img" aria-label="Caminhos por ${nas ? 'idade' : 'ano'} em que chegam à independência">${barras.join('')}</div>
+    <div class="ind-est-lin">${L.map(x => `<p>${x}</p>`).join('')}</div>`;
+  return m;
+}
+document.addEventListener('change', e => { const el = e.target; if (!el.dataset || el.dataset.indvol == null || !state.indep) return; state.indep.vol = el.value === 'auto' ? 'auto' : +el.value; indNormalizar(state); save(); renderTab(); });
 
 /* ---------- Independência: Alavancas (etapa 2) ---------- */
 const IND_ALV = [
@@ -8331,7 +8961,7 @@ document.addEventListener('change', e => {
 const AG_CAT = { comp: ['Compromisso', 'var(--s1)'], conta: ['Conta a pagar', 'var(--s2)'], saude: ['Saúde', 'var(--s6)'], escola: ['Escola e filhos', 'var(--s4)'], casa: ['Casa', 'var(--s7)'], trab: ['Trabalho', 'var(--s5)'], outro: ['Outro', 'var(--muted)'] };
 const AG_REP = { nao: 'Não repete', semana: 'Toda semana', mes: 'Todo mês', ano: 'Todo ano' };
 const AG_AVISO = [[-1, 'Sem aviso'], [0, 'No dia'], [1, '1 dia antes'], [3, '3 dias antes'], [7, '1 semana antes']];
-const AG_AUTO = { aniver: 'Aniversários e datas especiais da família', viag: 'Viagens', neg: 'Obrigações das empresas (impostos, declarações e pró-labore)', plano: 'Itens do Meu plano (compras, eventos, chegadas)', bens: 'Vencimentos dos bens (parcelas, IPVA, seguro, IPTU)' };
+const AG_AUTO = { aniver: 'Aniversários e datas especiais da família', viag: 'Viagens', neg: 'Obrigações das empresas (impostos, declarações e pró-labore)', plano: 'Itens do Meu plano (compras, eventos, chegadas)', bens: 'Vencimentos dos bens (parcelas, IPVA, seguro, IPTU)', famseg: 'Pagamento do seguro de vida' };
 const AG_SEM = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 const agHoje = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 let agMes = agHoje().slice(0, 7), agDia = agHoje(), agRasc = null; // agRasc = rascunho do pop-up (só vai para a agenda ao salvar)
@@ -8383,7 +9013,7 @@ function agAutoDia(de, ate) {
     if (x.anual) { for (let y = Math.max(y0, +de.slice(0, 4)); y <= +ate.slice(0, 4); y++) ys.push(y); } else ys.push(y0);
     const quem = p.tipo === 'eu' && /^voc[eê]$/i.test(p.nome) ? '' : ' de ' + p.nome;
     ys.forEach(y => { const s = md === '02-29' && agDiasMes(y + '-02') < 29 ? y + '-02-28' : y + '-' + md; if (s < de || s > ate) return; const n = y - y0;
-      out.push({ id: 'famdt:' + x.id + ':' + y, data: s, hora: '', titulo: (x.nome || 'Data especial') + quem + (x.anual && n > 0 ? ` (${n} ${n > 1 ? 'anos' : 'ano'})` : ''), cat: 'fam', auto: 'aniver', tab: 'fampes' }); }); }); } catch (e) {} }
+      out.push({ id: 'famdt:' + x.id + ':' + y, data: s, hora: '', titulo: (x.nome || 'Data especial') + quem + (x.anual && n > 0 ? ` (${n} ${n > 1 ? 'anos' : 'ano'})` : ''), cat: 'fam', auto: 'extra', aviso: x.aviso, tab: 'fampes', ir: 'fampes|Datas especiais' }); }); }); } catch (e) {} }
   if (!oc.includes('viag')) ((state.viag || {}).viagens || []).forEach(v => { if (v.st === 'concluida') return; [['ida', 'ida'], ['volta', 'volta']].forEach(([k, t]) => { const s = (v[k] || '').slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(s) && s >= de && s <= ate) out.push({ id: 'viag:' + v.id + ':' + k, data: s, hora: '', titulo: 'Viagem: ' + (v.nome || 'viagem') + ' (' + t + ')', cat: 'viag', auto: 'viag', tab: 'viagens' }); }); });
   return out;
 }
@@ -8411,7 +9041,8 @@ function agExtraL() {
       aviso: AG_AVISO.some(a => a[0] === +x.aviso) ? +x.aviso : 1, nota: String(x.nota || '').slice(0, 1000), tab: x.tab || 'agcal', sec: x.sec || '', mod: x.mod || '' }); }); } catch (e) {} });
   return out;
 }
-AG_EXTRA.push(() => ngObrAgenda()); // neg2: obrigações das empresas
+AG_EXTRA.push(() => ngObrAgenda());
+AG_EXTRA.push(() => (state.agenda && (state.agenda.ocultos || []).includes('famseg')) ? [] : famSegAgenda()); // fam1: seguro da família // neg2: obrigações das empresas
 const agSite = () => (typeof window !== 'undefined' && window.__siteAgenda) || null;
 let agConv = { meus: [], rec: [], lido: false, erro: '', lendo: false };
 async function agConvLer() {
@@ -13119,6 +13750,7 @@ function normalizar(s) {
   indNormalizar(s);
   famNormalizar(s);
   famCasaNormalizar(s);
+  famSegNorm(s);
   famCompNormalizar(s);
   agNormalizar(s);
   rdNormalizar(s);
@@ -13131,7 +13763,7 @@ function normalizar(s) {
 try { if (quemLocal === 'dono') { const b = JSON.parse(localStorage.getItem('painel-priv')); if (b) aplicarBase(b); } } catch (e) {}
 try { const l = JSON.parse(localStorage.getItem(LSK('painel-fin-v2'))); if (l) state = normalizar(l); } catch (e) {}
 tab = 'modulos';
-const TABS = ['carrtraj', 'modulos', 'simcen', 'agcal', 'aglis', 'comousar', 'inicio', 'trabvg', 'viagvg', 'viagens', 'viagcmp', 'viagrot', 'viagcus', 'viagdur', 'negvg', 'negcad', 'negdre', 'negfc', 'negabr', 'negeco', 'negpesq', 'negviab', 'negcont', 'negval', 'negprec', 'negsoc', 'negcmp', 'famvg', 'fampes', 'famcasa', 'famcomp', 'indvg', 'indnum', 'indalv', 'rdvg', 'rdprod', 'rdcomp', 'leia', 'global', 'gastos', 'carteira', 'orcamento', 'compras', 'cenarios', 'patrimonio', 'comparador', 'simulador', 'pjpf', 'stock', 'config', 'familia'];
+const TABS = ['carrtraj', 'modulos', 'simcen', 'agcal', 'aglis', 'comousar', 'inicio', 'trabvg', 'viagvg', 'viagens', 'viagcmp', 'viagrot', 'viagcus', 'viagdur', 'negvg', 'negcad', 'negdre', 'negreal', 'negfc', 'negabr', 'negeco', 'negpesq', 'negviab', 'negcont', 'negval', 'negprec', 'negsoc', 'negcmp', 'famvg', 'fampes', 'famcasa', 'famcomp', 'famseg', 'indvg', 'indnum', 'indalv', 'rdvg', 'rdprod', 'rdcomp', 'leia', 'global', 'gastos', 'carteira', 'orcamento', 'compras', 'cenarios', 'patrimonio', 'comparador', 'simulador', 'pjpf', 'stock', 'config', 'familia'];
 // v345: ao abrir (login ou recarregar) sempre começa nos módulos, a roleta; o #tela do endereço não é seguido
 if (!TABS.includes(tab)) tab = 'modulos';
 
@@ -17336,6 +17968,7 @@ function itensModulos() {
   try { out.push(...vgItensMod()); } catch (er) {}
   try { out.push(...ngItensMod()); } catch (er) { console.error(er); }
   try { out.push(...famItensMod()); } catch (er) { console.error(er); }
+  try { out.push(...famSegItens()); } catch (er) { console.error(er); }
   out.forEach(x => { x.chance = chanceItem(x.id); });
   return out;
 }
@@ -17345,6 +17978,7 @@ function setUsoItem(id, uso) {
   else if (k === 'viag') { const v = ((state.viag || {}).viagens || []).find(y => y.id === x); if (!v) return false; vgCusNorm(v); v.cus.plano = on; }
   else if (k === 'neg') { const n = ngLista().find(y => y.id === x); if (!n) return false; n.uso = on ? 'real' : 'sim'; ngCache.v = {}; }
   else if (k === 'fam') { const p = famAcha(x); if (!p) return false; p.uso = on ? 'real' : 'sim'; famPeC.k = null; }
+  else if (k === 'famseg') { const a = famSegA(x); if (!a) return false; a.uso = on ? 'real' : 'sim'; famPeC.k = null; }
   else if (k === 'reg') { const r = ((state.orc || {}).regimes || []).find(y => y.id === x); if (!r) return false; r.uso = on ? 'real' : 'sim'; }
   else if (k === 'carr') { if (!ctSetUso(x, on)) return false; }
   else if (k === 'ev') { const e = (P.ev || []).find(y => y.id === x); if (!e) return false; if (on) delete e.sim; else e.sim = true; }
@@ -17974,7 +18608,7 @@ $('cpform').addEventListener('submit', async e => {
 });
 
 /* ---------- abas ---------- */
-const BUILD = { carrtraj: () => {}, modulos: () => {}, simcen: () => {}, agcal: () => {}, aglis: () => {}, comousar: () => {}, inicio: () => {}, trabvg: () => {}, viagvg: () => {}, viagens: () => {}, viagcmp: () => {}, viagrot: () => {}, viagcus: () => {}, viagdur: () => {}, negvg: () => {}, negcad: () => {}, negdre: () => {}, negfc: () => {}, negabr: () => {}, negeco: () => {}, negpesq: () => {}, negviab: () => {}, negcont: () => {}, negprec: () => {}, negval: () => {}, negsoc: () => {}, negcmp: () => {}, famvg: () => {}, fampes: () => {}, famcasa: () => {}, famcomp: () => {}, indvg: () => {}, indnum: () => {}, indalv: () => {}, rdvg: () => {}, rdprod: () => {}, rdcomp: () => {}, leia: buildLeia, global: () => {}, cenarios: buildCenarios, compras: buildCenarios, carteira: buildCarteira, comparador: buildComparador, simulador: buildSimulador, gastos: buildGastos, orcamento: buildOrcamento, config: buildConfig, pjpf: buildPj, stock: buildStock, familia: () => carregarPerfis(), patrimonio: () => {} };
+const BUILD = { carrtraj: () => {}, modulos: () => {}, simcen: () => {}, agcal: () => {}, aglis: () => {}, comousar: () => {}, inicio: () => {}, trabvg: () => {}, viagvg: () => {}, viagens: () => {}, viagcmp: () => {}, viagrot: () => {}, viagcus: () => {}, viagdur: () => {}, negvg: () => {}, negcad: () => {}, negdre: () => {}, negreal: () => {}, negfc: () => {}, negabr: () => {}, negeco: () => {}, negpesq: () => {}, negviab: () => {}, negcont: () => {}, negprec: () => {}, negval: () => {}, negsoc: () => {}, negcmp: () => {}, famvg: () => {}, fampes: () => {}, famcasa: () => {}, famcomp: () => {}, famseg: () => {}, indvg: () => {}, indnum: () => {}, indalv: () => {}, rdvg: () => {}, rdprod: () => {}, rdcomp: () => {}, leia: buildLeia, global: () => {}, cenarios: buildCenarios, compras: buildCenarios, carteira: buildCarteira, comparador: buildComparador, simulador: buildSimulador, gastos: buildGastos, orcamento: buildOrcamento, config: buildConfig, pjpf: buildPj, stock: buildStock, familia: () => carregarPerfis(), patrimonio: () => {} };
 // (i) de cada seção: o que mostra e de onde vêm os números (chave: aba:data-nav)
 const INFO_SEC = {
   'comousar:Resumo': 'Para cada módulo: se já tem o mínimo para funcionar (os obrigatórios), quantos opcionais você resolveu e um botão para o próximo passo. Um opcional conta como resolvido quando você preenche ou marca que não tem.',
@@ -17991,6 +18625,7 @@ const INFO_SEC = {
   'comousar:Empreendimentos': 'Os passos de Empreendimentos. Todos são opcionais.',
   'comousar:Independência financeira': 'Os passos de Independência financeira. Todos são opcionais.',
   'indvg:Termômetro': 'Quanto do seu número você já tem hoje. Patrimônio que rende = investido no Meu plano (o que ele chama de investido + parado), em reais de hoje.',
+  'indvg:Teste de estresse': 'Cada caminho sorteia o rendimento de cada mês com a mesma média do Meu plano e a oscilação escolhida. Aportes, compras e os outros itens do plano entram nos mesmos meses. A independência de cada caminho é o primeiro mês em que o patrimônio passa do número. A faixa vai do caminho 100 ao 900, em ordem de data (8 de cada 10); mais provável é a idade com mais caminhos. Depois de parar, cada caminho saca o custo menos a renda de cada mês, com o rendimento depois de parar e a mesma oscilação. Pela sua carteira: a oscilação vem das classes do Meu plano (renda fixa de 1% a 7% ao ano, fundos imobiliários 14%, exterior 16%, ações 24%), contando que elas não caem todas juntas. O sorteio é sempre o mesmo, então a faixa só muda quando os seus dados mudam.',
   'indvg:Marcos': 'Reserva de emergência: meses do custo de hoje. Coast FI: a partir desse mês, mesmo sem guardar mais nada, os rendimentos levam você ao número na idade da meta. Lean, FI e Fat FI: os três níveis de custo de Meu número. O destacado é o nível escolhido.',
   'indvg:Patrimônio x número': 'Linha cheia: o patrimônio que rende pelo Meu plano, descontada a inflação. Tracejada: o número que você precisaria ter se parasse naquele mês. A independência é onde a cheia passa a tracejada.',
   'rdvg:Minha lista': 'Melhor preço agora: o último preço de cada loja nos 30 dias antes do preço mais recente, à vista com frete; vale o menor. Falta: quanto esse preço está acima do seu alvo.',
@@ -18006,6 +18641,7 @@ const INFO_SEC = {
   'indalv:Alavancas': 'Cada alavanca muda uma coisa e o painel recalcula a data. Guardar a mais entra todo mês a partir de agora, rendendo o rendimento real do plano. Nada aqui muda o Meu plano: para valer, mude o plano ou Meu número.',
   'indalv:O que adianta ou atrasa': 'O painel calcula o Meu plano de novo sem o item (se ele está no Meu plano) ou com ele (se é Só simulação) e compara a data da independência. Um item que traz dinheiro, como stock options, adianta; uma compra atrasa.',
   'indnum:Sobre você': 'A idade serve para três coisas: dizer com quantos anos você chega lá, calcular a sua meta e saber até quando o dinheiro precisa durar.',
+  'indnum:Renda depois de parar': 'INSS pela regra geral da reforma de 2019: idade mínima de 65 anos para homens e 62 para mulheres. O valor é 60% da média dos salários de contribuição, mais 2% por ano acima de 20 anos de contribuição (homens) ou 15 (mulheres), entre o salário mínimo (R$ 1.621) e o teto (R$ 8.475,55) de 2026. Homem que já contribuía antes de novembro de 2019 precisa de 15 anos; o painel supõe isso a partir de 7 anos de contribuição. As regras de transição podem antecipar a data: confira no Meu INSS e ponha aqui a idade e o valor de lá. O INSS só conta depois que você preenche a idade em que começa a receber. Cada renda vale entre as idades de começo e fim (em branco: desde que você parar, e para sempre). Com renda, o número é o valor que paga o custo menos a renda de cada mês até a idade final.',
   'indnum:Custo de vida': 'Gastos reais: média por categoria dos meses com lançamentos nos últimos 12 (sem o mês atual). Parcelas de compras não entram. O aluguel que você recebe dos imóveis cadastrados em Bens e compromissos é descontado do custo: é o jeito de o imóvel de renda contar no número.',
   'indnum:Quanto precisa durar': 'Pela idade: o número é o valor que, rendendo o rendimento real escolhido, paga o custo todo mês, corrigido pela inflação, até a idade escolhida, e acaba em zero. Taxa fixa: número = custo do ano ÷ taxa; o dinheiro dura para sempre se o rendimento real for maior que a taxa. O rendimento é real (acima da inflação) e líquido de IR; em branco, usa 4% ao ano, mais prudente que o do Meu plano para um período de 40 a 50 anos.',
   'comousar:Família': 'Os passos da Família. Todos são opcionais.',
@@ -18023,7 +18659,7 @@ const INFO_SEC = {
   'famvg:Linha do tempo': 'Cada filho do nascimento (ou de hoje) até a idade final do custo. Tracejado: só simulação.',
   'famvg:Partes do módulo': 'Atalhos para as partes do módulo.',
   'fampes:Pessoas da casa': 'Renda líquida por mês das outras pessoas: soma com a sua para sugerir o padrão de gastos e entra na divisão proporcional em Orçamento da casa. Dependente no IR: cada um abate R$ 2.275,08 por ano da base na declaração completa, valor aproximado da tabela vigente.',
-  'fampes:Datas especiais': 'Com “todo ano” marcado, a data volta na Agenda a cada ano, com quantos anos faz (Casamento, 5 anos). Sem marcar, aparece só uma vez. Para tirar da Agenda, desmarque Aniversários e datas especiais em Agenda › Mostrar também.',
+  'fampes:Datas especiais': 'Com “todo ano” marcado, a data volta na Agenda a cada ano, com quantos anos faz (Casamento, 5 anos). Sem marcar, aparece só uma vez. Avisar: quantos dias antes o aviso aparece em Seus avisos (o sino ao lado do logo) e no celular. Para tirar da Agenda, desmarque Aniversários e datas especiais em Agenda › Mostrar também.',
   'fampes:Padrão de gastos': 'Muda só os valores sugeridos. Econômico: metade do Intermediário e escola pública. Alto: 1,8 vez o Intermediário. Os valores sugeridos são estimativas de 2026, aproximadas.',
   'fampes:Filhos': 'Previsto: nascimento no futuro. Gêmeos e trigêmeos ficam ligados: mesmo nascimento, um parto e uma licença, enxoval e custos de cada bebê. Licença sem renda: a sua renda líquida do plano para nesses meses, como no sabático.',
   'famvg:Orçamento da casa': 'Resumo do Orçamento da casa: contas por mês, quanto cada um põe, o saldo de quem deve a quem até este mês e a reserva da família.',
@@ -18031,6 +18667,11 @@ const INFO_SEC = {
   'famcasa:Quanto cada um põe': 'Por mês: a parte de cada um nas contas nossas mais as contas só dele. A sobra é a renda líquida menos esse total, antes dos gastos pessoais.',
   'famcasa:Quem deve a quem': 'Lançar as contas do mês cria um pagamento para cada conta nossa ainda não lançada, com quem costuma pagar. Troque quem pagou se foi outra pessoa. O saldo soma todos os meses até o escolhido; Acertar registra o Pix ou a transferência que zera a diferença.',
   'famcasa:Reserva da família': 'Gastos da casa: a soma das contas da casa (se não houver, os custos de hoje do seu Meu plano). Reserva de hoje: aplicações com liquidez diária na Carteira (inclusive Tesouro Selic e poupança) mais a outra reserva digitada.',
+  'famseg:Quanto de seguro': 'Renda a repor: a sua renda líquida do Meu plano, na porcentagem escolhida, por mês, pelos anos em branco = até o filho mais novo chegar à idade final do custo. Mais as dívidas dos bens (a menos que o financiamento tenha seguro prestamista) e o ITCMD e o advogado do inventário. Menos as apólices na sua vida, o seguro da empresa e, se marcado, os investimentos, a previdência e o FGTS.',
+  'famseg:Seu seguro': 'Cobertura é quanto a família recebe. O valor por mês entra no Meu plano do mês que vem até a data de fim (ou o fim do plano), corrigido pelo IPCA. Com o dia de pagar, a Agenda mostra o pagamento todo mês e avisa 3 dias antes.',
+  'famseg:Regime de bens': 'Do casal: o que entra na metade do cônjuge (meação). Na comunhão universal é tudo; nas separações, nada. Nos outros regimes, você informa a parte, porque o painel não sabe de quem é cada bem.',
+  'famseg:Herança': 'Inventário = investimentos (sem previdência e FGTS) + bens + valores a receber − dívidas. Metade do casal sai antes da herança. Estimativa simples: não considera testamento, doações, filhos de outra relação nem filhos ainda não nascidos.',
+  'famseg:Onde está escrito': 'As regras usadas na conta e onde cada uma está.',
   'famcomp:Família no site': 'A família existe só no site (Supabase), com o login de cada pessoa. Todos da família editam o Orçamento da casa e as Metas da família; a última gravação vale. Sair da família devolve o seu orçamento de antes, que fica guardado no seu painel.',
   'famcomp:O que eu mostro': 'Tudo: o total e o detalhe (renda bruta e descontos, gastos por grupo, patrimônio por classe). Só totais: um número por área. Nada: a área não aparece para ninguém. O seu painel atualiza esses números sozinho quando você está no site.',
   'famcomp:Nós': 'Soma do que cada pessoa mostra. Gastos: os custos por mês do Meu plano de cada um. Patrimônio: o total da Carteira (ou o último checkpoint, se não houver aplicações cadastradas).',
@@ -18044,7 +18685,10 @@ const INFO_SEC = {
   'negdre:Premissas': 'O DRE é mensal. A receita começa no % do 1º mês e cresce em linha reta até o mês de maturidade. O horizonte é o período das contas de payback e TIR; no Meu plano o negócio continua depois dele.',
   'negdre:Linhas do DRE': 'R$ por mês: valor fixo, com reajuste anual. %: percentual da receita bruta, da receita líquida ou, no IR, do lucro antes do IR. Por unidade: na receita é preço × quantidade; nos custos, R$ por unidade vendida. A partir do mês: 1 é o primeiro mês de operação (use para uma contratação no mês 6, por exemplo). Pró-labore: marque a linha que é a sua retirada; ela entra no seu Meu plano, líquida de INSS (11%) e IR. Não substitui um contador.',
   'negdre:DRE mês a mês': 'DRE é competência: a venda entra no mês em que foi feita, mesmo que o dinheiro caia depois. O dinheiro de verdade está em Fluxo de caixa.',
-  'negdre:Realizado': 'O realizado substitui o projetado só naquele mês e naquela linha. O fluxo de caixa e o Meu plano passam a usar o real.',
+  'negreal:Importar extrato': 'Extrato da conta da empresa em CSV, OFX ou PDF (o mesmo leitor de Gastos). Entram os lançamentos do início do negócio até hoje. Entradas vão para a receita; saídas, para a linha sugerida. O que você trocar vira regra para os próximos extratos.',
+  'negreal:Real x planejado': 'Planejado: o DRE sem nada de real. Real: com o extrato importado, as linhas sem lançamento no mês contam zero e os impostos são os pagos (os automáticos do regime saem). A depreciação continua a planejada. O extrato é caixa: cada lançamento conta no mês em que caiu na conta.',
+  'negreal:Lançamentos': 'Os lançamentos que vieram dos extratos, por mês. Troque a linha do DRE de um lançamento ou tire o que não deveria estar aqui. "Não entra no DRE" é para dinheiro que só passa pela conta: aporte dos sócios, distribuição de lucros, aplicação e resgate, empréstimo, transferência entre contas suas.',
+  'negreal:Realizado por linha': 'O realizado substitui o projetado só naquele mês e naquela linha. O fluxo de caixa e o Meu plano passam a usar o real. Valor digitado vale por cima do que veio do extrato.',
   'negviab:Resultado': 'TMA (taxa mínima de atratividade): quanto o dinheiro renderia em outro lugar com risco parecido; o negócio é viável quando a TIR passa dela. VPL: quanto o negócio vale hoje, descontado pela TMA; acima de zero, ele rende mais que a TMA.',
   'negviab:Ponto de equilíbrio': 'Quanto precisa vender por mês para o lucro ficar em zero. Custos que acompanham as vendas: impostos sobre a venda, custo da mercadoria, taxas e linhas em % ou por unidade. Os demais são fixos.',
   'negviab:Sensibilidade': 'Recalcula o negócio inteiro com vendas e custos fixos diferentes, mantendo o resto do DRE e do fluxo de caixa.',
@@ -18193,7 +18837,7 @@ function infoSecoes() {
       if (h && !h.id) h.append(btn); else if (h) h.after(btn); else if (lg) lg.append(btn); }); });
 }
 infoSecoes();
-const RENDER = { carrtraj: renderCarrTraj, modulos: renderModulos, simcen: renderSimCen, agcal: renderAgCal, aglis: renderAgLis, comousar: renderComoUsar, inicio: renderHome, trabvg: renderTrabVg, viagvg: renderViagVg, viagens: renderViagens, viagcmp: renderViagCmp, viagrot: renderViagRot, viagcus: renderViagCus, viagdur: renderViagDur, negvg: renderNegVg, negcad: renderNegCad, negdre: renderNegDre, negfc: renderNegFc, negabr: renderNegAbr, negeco: renderNegEco, negpesq: renderNegPesq, negviab: renderNegViab, negcont: renderNegCont, negprec: renderNegPrec, negval: renderNegVal, negsoc: renderNegSoc, negcmp: renderNegCmp, famvg: renderFamVg, fampes: renderFamPes, famcasa: renderFamCasa, famcomp: renderFamComp, indvg: renderIndVg, indnum: renderIndNum, indalv: renderIndAlv, rdvg: renderRdVg, rdprod: renderRdProd, rdcomp: renderRdComp, leia: () => {}, global: renderGlobal, cenarios: renderCenarios, compras: renderCenarios, carteira: renderCarteira, comparador: renderComparador, simulador: renderSimulador, gastos: () => { renderGastos(); renderFechamento(); renderHistorico(); }, orcamento: renderOrcamento, config: renderConfig, pjpf: renderPj, stock: renderStock, familia: renderFamilia, patrimonio: renderPatr };
+const RENDER = { carrtraj: renderCarrTraj, modulos: renderModulos, simcen: renderSimCen, agcal: renderAgCal, aglis: renderAgLis, comousar: renderComoUsar, inicio: renderHome, trabvg: renderTrabVg, viagvg: renderViagVg, viagens: renderViagens, viagcmp: renderViagCmp, viagrot: renderViagRot, viagcus: renderViagCus, viagdur: renderViagDur, negvg: renderNegVg, negcad: renderNegCad, negdre: renderNegDre, negreal: renderNegReal, negfc: renderNegFc, negabr: renderNegAbr, negeco: renderNegEco, negpesq: renderNegPesq, negviab: renderNegViab, negcont: renderNegCont, negprec: renderNegPrec, negval: renderNegVal, negsoc: renderNegSoc, negcmp: renderNegCmp, famvg: renderFamVg, fampes: renderFamPes, famcasa: renderFamCasa, famcomp: renderFamComp, famseg: renderFamSeg, indvg: renderIndVg, indnum: renderIndNum, indalv: renderIndAlv, rdvg: renderRdVg, rdprod: renderRdProd, rdcomp: renderRdComp, leia: () => {}, global: renderGlobal, cenarios: renderCenarios, compras: renderCenarios, carteira: renderCarteira, comparador: renderComparador, simulador: renderSimulador, gastos: () => { renderGastos(); renderFechamento(); renderHistorico(); }, orcamento: renderOrcamento, config: renderConfig, pjpf: renderPj, stock: renderStock, familia: renderFamilia, patrimonio: renderPatr };
 function renderTab() { planCache = null; try { RENDER[tab](); } catch (err) { console.error(err); setSave('erro ao recalcular: ' + (err && err.message || err)); } sidePts(); }
 // pontos acumulados embaixo do nome, no topo do menu
 function sidePts() { const el = $('side-pts'); if (!el || !state) return; try { const d = jgPontos();
@@ -18274,10 +18918,10 @@ const MODS = [
   { id: 'trab', corNav: '#3FB8AF', nome: 'Bens e compromissos', cor: 'var(--s2)', vg: 'trabvg', desc: 'Imóveis, carros e outros bens, eventos como casamento e reforma, e dívidas a receber e a pagar. O que entra no plano vai para o Meu plano.', tabs: ['trabvg', 'compras'] },
   { id: 'carr', corNav: '#B39DDB', nome: 'Carreira', cor: 'var(--s5)', vg: 'carrtraj', desc: 'Trajetória: seus empregos por período, com os reajustes, e opções para o futuro lado a lado. PJ e PF: CLT contra PJ e quanto pedir. Stock options: vesting e liquidez.', tabs: ['carrtraj', 'pjpf', 'stock'] },
   { id: 'viag', corNav: '#5fc2f5', nome: 'Viagens', cor: 'var(--s8)', vg: 'viagens', desc: 'Mapa de onde já foi e de onde quer ir, sorteio, comparação de destinos nas suas datas o roteiro com a rota mais barata, os custos ligados ao Meu plano e os gastos durante a viagem.', tabs: ['viagvg', 'viagens', 'viagcmp', 'viagrot', 'viagcus', 'viagdur'] },
-  { id: 'neg', corNav: '#8FC27A', nome: 'Empreendimentos', cor: 'var(--s7)', vg: 'negvg', desc: 'Suas ideias e empresas: DRE com as suas linhas, fluxo de caixa, quanto pôr e quanto chega para você no Meu plano. Abrir empresa com a comparação de regimes, oportunidades de custo, pesquisa de mercado com IA, viabilidade, contabilidade fácil, preço, valuation, sócios e comparação.', tabs: ['negvg', 'negcad', 'negdre', 'negfc', 'negabr', 'negeco', 'negpesq', 'negviab', 'negcont', 'negval', 'negprec', 'negsoc', 'negcmp'] },
-  { id: 'fam', corNav: '#E58A9A', nome: 'Família', cor: 'var(--s6)', vg: 'famvg', desc: 'Quem mora com você e os filhos, já nascidos ou previstos (gêmeos também): quanto cada um custa em cada fase, a chegada, a licença e o efeito no Meu plano. E o orçamento da casa: meu, seu e nosso, divisão das contas, quem deve a quem e a reserva da família. No site, a família compartilha o orçamento e as metas, e cada um escolhe o que mostra.', tabs: ['famvg', 'fampes', 'famcasa', 'famcomp'] },
+  { id: 'neg', corNav: '#8FC27A', nome: 'Empreendimentos', cor: 'var(--s7)', vg: 'negvg', desc: 'Suas ideias e empresas: DRE com as suas linhas, fluxo de caixa, quanto pôr e quanto chega para você no Meu plano. Abrir empresa com a comparação de regimes, oportunidades de custo, pesquisa de mercado com IA, viabilidade, contabilidade fácil, preço, valuation, sócios e comparação.', tabs: ['negvg', 'negcad', 'negdre', 'negreal', 'negfc', 'negabr', 'negeco', 'negpesq', 'negviab', 'negcont', 'negval', 'negprec', 'negsoc', 'negcmp'] },
+  { id: 'fam', corNav: '#E58A9A', nome: 'Família', cor: 'var(--s6)', vg: 'famvg', desc: 'Quem mora com você e os filhos, já nascidos ou previstos (gêmeos também): quanto cada um custa em cada fase, a chegada, a licença e o efeito no Meu plano. E o orçamento da casa: meu, seu e nosso, divisão das contas, quem deve a quem e a reserva da família. No site, a família compartilha o orçamento e as metas, e cada um escolhe o que mostra. E o seguro da família: quanto de seguro de vida faz sentido, o regime de bens e quem herda o quê.', tabs: ['famvg', 'fampes', 'famcasa', 'famcomp', 'famseg'] },
   { id: 'agen', corNav: '#5DBE98', nome: 'Agenda', cor: 'var(--s7)', vg: 'agcal', desc: 'Calendário com seus compromissos e contas, lembretes, as datas que o painel já conhece (viagens, aniversários, compras) e listas de compras.', tabs: ['agcal', 'aglis'] },
-  { id: 'indep', corNav: '#8B7FD6', nome: 'Independência financeira', cor: 'var(--s3)', vg: 'indvg', desc: 'Quando dá para parar de trabalhar: o seu número, a data pelo Meu plano, quanto falta para a sua meta e os marcos no caminho. Alavancas mostram o que adianta a data. Renda passiva, INSS e previdência vêm a seguir.', tabs: ['indvg', 'indnum', 'indalv'] },
+  { id: 'indep', corNav: '#8B7FD6', nome: 'Independência financeira', cor: 'var(--s3)', vg: 'indvg', desc: 'Quando dá para parar de trabalhar: o seu número, a data pelo Meu plano, quanto falta para a sua meta e os marcos no caminho. Alavancas mostram o que adianta a data. INSS, previdência e aluguéis diminuem o número, e o teste de estresse mostra a faixa provável da data.', tabs: ['indvg', 'indnum', 'indalv'] },
   { id: 'preco', corNav: '#EF6F5E', nome: 'Radar de preços', cor: 'var(--s2)', vg: 'rdvg', desc: 'O que você quer comprar e o preço que aceita pagar: histórico, selo de preço baixo ou alto, à vista ou parcelado, quando o dinheiro fica pronto e a compra no Meu plano. A pesquisa automática todo dia e o aviso no sino vêm a seguir.', tabs: ['rdvg', 'rdprod', 'rdcomp'] },
   { id: 'edu', corNav: '#60a5fa', nome: 'Educação', cor: 'var(--s4)', breve: true, desc: 'Cursos, faculdade, pós e a escola dos filhos: quanto custam ao longo dos anos, como pagar e o retorno esperado na carreira.', tabs: [] }
 ];
@@ -18389,7 +19033,8 @@ function cuPassos() {
         { id: 'fampl', t: 'Levar ao Meu plano', d: 'Escolha Meu plano para o filho entrar no plano, com a chegada, a licença e o custo de cada fase.', ok: famFilhos().some(p => p.uso === 'real') || pul.includes('fampl'), tab: 'fampes', sec: 'Filhos', pular: 'Depois' },
         { id: 'famcasa', t: 'Montar o orçamento da casa', d: 'As contas da casa, de quem é cada uma e como dividir: igual, proporcional à renda ou valor fixo.', ok: famCasa().contas.length > 0 || pul.includes('famcasa'), tab: 'famcasa', sec: 'Contas da casa', pular: 'Moro sozinho' },
         { id: 'famres', t: 'Ver a reserva da família', d: 'Quantos meses de gastos da casa a sua reserva cobre e quanto falta.', ok: (famCasa().contas.length > 0 && famReserva().falta <= 0) || pul.includes('famres'), tab: 'famcasa', sec: 'Reserva da família', pular: 'Depois' },
-        { id: 'famcomp', t: 'Compartilhar com a família', d: 'No site, crie a família e convide quem mora com você: o orçamento e as metas passam a ser de todos, e cada um escolhe o que mostra.', ok: !!(famSh.fam) || pul.includes('famcomp'), tab: 'famcomp', sec: 'Família no site', pular: 'Agora não' }
+        { id: 'famcomp', t: 'Compartilhar com a família', d: 'No site, crie a família e convide quem mora com você: o orçamento e as metas passam a ser de todos, e cada um escolhe o que mostra.', ok: !!(famSh.fam) || pul.includes('famcomp'), tab: 'famcomp', sec: 'Família no site', pular: 'Agora não' },
+        { id: 'famseg', t: 'Ver o seguro da família', d: 'Quanto de seguro de vida faz sentido pela sua renda e pelos filhos, e o regime de bens do casal.', ok: famSeg().apol.length > 0 || pul.includes('famseg'), tab: 'famseg', sec: 'Quanto de seguro', pular: 'Depois' }
       ]
     },
     indep: {
@@ -18399,6 +19044,7 @@ function cuPassos() {
         { id: 'indnasc', t: 'Informar o nascimento e a meta', d: 'Mês e ano de nascimento e com quantos anos quer chegar lá.', ok: !!(state.indep && state.indep.nasc) || pul.includes('indnasc'), tab: 'indnum', sec: 'Sobre você', pular: 'Depois' },
         { id: 'indcusto', t: 'Conferir o custo de vida', d: 'O que some e o que aumenta quando você parar de trabalhar.', ok: !!(state.indep && (Object.keys(state.indep.ajuste).length || state.indep.extras.length)) || pul.includes('indcusto'), tab: 'indnum', sec: 'Custo de vida', pular: 'Já conferi' },
         { id: 'indalv', t: 'Ver o que adianta a data', d: 'Guardar mais, gastar menos e quanto cada compra, viagem ou negócio atrasa a independência.', ok: pul.includes('indalv'), tab: 'indalv', sec: 'Alavancas', pular: 'Já vi' },
+        { id: 'indrenda', t: 'Contar a renda depois de parar', d: 'INSS, previdência e aluguéis: cada real de renda diminui o número.', ok: !!(state.indep && state.indep.rendas && (state.indep.rendas.length || state.indep.inss.ini !== '')) || pul.includes('indrenda'), tab: 'indnum', sec: 'Renda depois de parar', pular: 'Não tenho' },
         { id: 'indtaxa', t: 'Escolher quanto o dinheiro precisa durar', d: 'Pela idade (até os 105, por exemplo) ou por uma taxa fixa de saque.', ok: pul.includes('indtaxa'), tab: 'indnum', sec: 'Quanto precisa durar', pular: 'Já escolhi' }
       ]
     },
@@ -19728,7 +20374,8 @@ const LM_MODS = [
   'Empreendimentos',
   ['negvg', 'O resumo do módulo: seus negócios com investimento, lucro por mês, o que chega para você, payback e a linha do tempo.', 'para ver todas as ideias e empresas de uma vez.'],
   ['negcad', 'O cadastro de cada ideia ou empresa: tipo (ideia, em abertura, já existe), setor, cidade, início da operação e a sua participação.', 'quando surgir uma ideia nova.'],
-  ['negdre', 'O DRE do negócio: receita, deduções, custos, despesas, depreciação, resultado financeiro e IR, com as suas linhas e desdobramentos, mês a mês e ano a ano, e o realizado para quem já tem a empresa.', 'para saber se o negócio dá lucro.'],
+  ['negdre', 'O DRE do negócio: receita, deduções, custos, despesas, depreciação, resultado financeiro e IR, com as suas linhas e desdobramentos, mês a mês e ano a ano.', 'para saber se o negócio dá lucro.'],
+  ['negreal', 'O real ao lado do planejado: importa o extrato da conta PJ, sugere a linha do DRE de cada lançamento e compara mês a mês. Também dá para digitar o real de uma linha.', 'todo mês, depois de fechar o extrato da empresa.'],
   ['negfc', 'O fluxo de caixa: investimentos, capital de giro, empréstimo, quanto os sócios precisam pôr, quando o caixa vira e o que entra no seu Meu plano.', 'para saber quanto dinheiro o negócio pede e devolve.'],
   ['negabr', 'Para abrir a empresa: MEI, SLU ou LTDA, a comparação de Simples, Lucro Presumido e Lucro Real com os números do seu DRE e o passo a passo com custos, prazos e links.', 'antes de formalizar o negócio ou para ver se vale trocar de regime.'],
   ['negeco', 'As oportunidades de custo de cada negócio: energia, placas solares, tarifas, maquininha, aluguel, frota, fornecedores e dívidas, com economia por mês, investimento e payback. As feitas entram no DRE.', 'quando a empresa estiver rodando e você quiser gastar menos.'],
@@ -19746,10 +20393,11 @@ const LM_MODS = [
   ['famvg', 'O resumo da família: quantas pessoas, o custo dos filhos hoje, a próxima chegada, o IR com dependentes, o efeito no patrimônio e a linha do tempo.', 'para ver quanto os filhos pesam no plano.'],
   ['fampes', 'Quem mora com você e os filhos, já nascidos ou previstos (gêmeos também), com o custo de cada fase, a chegada, a licença e as datas especiais que vão para a Agenda.', 'quando a família mudar ou para planejar um filho.'],
   ['famcasa', 'As contas da casa: o que é meu, seu e nosso, a divisão de cada conta (igual, proporcional à renda ou fixo), quem deve a quem no mês com o botão Acertar e a reserva de emergência da família.', 'todo mês, para lançar quem pagou e acertar as contas.'],
+  ['famseg', 'Quanto de seguro de vida faz sentido (renda a repor, dívidas e inventário), os seus seguros com o valor no Meu plano e o dia na Agenda, o regime de bens e quem herda o quê, com os artigos do Código Civil.', 'quando a família mudar, ao contratar um seguro ou antes de casar.'],
   ['famcomp', 'A família no site: criar, convidar e sair; o que cada um mostra (renda, gastos, patrimônio); o patrimônio de vocês somado e as metas da família.', 'para dividir o painel com quem mora com você.'],
   'Independência financeira',
-  ['indvg', 'A data em que você chega à independência pelo Meu plano, o termômetro de quanto do número já tem, os marcos (reserva, Coast FI, Lean, FI, Fat FI e a sua meta) e o gráfico do patrimônio contra o número.', 'para saber quando pode parar de trabalhar por obrigação.'],
-  ['indnum', 'O seu número: idade e meta, custo de vida na independência a partir dos Gastos ou do orçamento, os três níveis de custo e por quanto tempo o dinheiro precisa durar.', 'para ajustar a conta.'],
+  ['indvg', 'A data em que você chega à independência pelo Meu plano, o termômetro de quanto do número já tem, o teste de estresse (a faixa provável da data com os altos e baixos do mercado), os marcos (reserva, Coast FI, Lean, FI, Fat FI e a sua meta) e o gráfico do patrimônio contra o número.', 'para saber quando pode parar de trabalhar por obrigação.'],
+  ['indnum', 'O seu número: idade e meta, custo de vida na independência a partir dos Gastos ou do orçamento, os três níveis de custo, a renda depois de parar (INSS, previdência e aluguéis) e por quanto tempo o dinheiro precisa durar.', 'para ajustar a conta.'],
   ['indalv', 'Alavancas para mexer na data (guardar mais, custo, rendimento, taxa ou idade final), o que bastaria para chegar na sua meta e quanto cada item dos outros módulos adianta ou atrasa a independência.', 'antes de decidir uma compra, uma viagem ou um negócio.'],
   'Radar de preços',
   ['rdvg', 'A sua lista de compras com o melhor preço de agora, o alvo, quanto falta e o selo de preço baixo ou alto.', 'para ver de uma vez o que já chegou no preço.'],
@@ -21742,6 +22390,8 @@ function intFaltas(x) {
       out.push({ c: 'custo', t: 'custo da viagem', alvo: { tab: 'viagrot', sec: '', pre: () => { state.viag.rotSel = id; } }, info: 'O custo sai do roteiro: adicione as cidades e as noites para o painel estimar hospedagem, passagens e o dia a dia.' });
     } else if (k === 'neg' && x.bloq) {
       out.push({ c: 'receita', t: 'receita no DRE', alvo: { tab: 'negdre', sec: 'Linhas do DRE', sel: '#ngd-linhas [data-ngl$=":v"]', pre: () => { state.neg.sel = id; } }, info: 'O negócio entra no plano quando o DRE tem a receita (o que você vende por mês).' });
+    } else if (k === 'famseg' && x.bloq) { const a = famSegA(id); if (a) out.push({ c: 'premio', t: 'valor do seguro por mês', alvo: { tab: 'famseg', sec: 'Seu seguro', sel: `[data-fsa="${id}:premio"]` },
+        campos: [{ l: 'Valor por mês (R$)', tipo: 'number', v: '', set: v => { a.premio = Math.max(0, +v || 0); famPeC.k = null; } }] });
     } else if (k === 'fam') { const p = famAcha(id); if (p && famN0(p) == null)
       out.push({ c: 'nasc', t: 'nascimento ou previsão', alvo: { tab: 'fampes', sec: 'Filhos', sel: `[data-famf="${id}:nasc"]` },
         campos: [{ l: 'Nascimento ou previsão', tipo: 'month', v: '', set: v => { p.nasc = v; famNorm(p); if (p.grupo) famGrupo(p).forEach(y => { y.nasc = p.nasc; }); famPeC.k = null; } }] });
@@ -23576,7 +24226,7 @@ function renderCfgObj() {
         () => [['igual', 'Igual ao de hoje', brl(D.custos) + ' por mês'], ['menor', 'Menor', 'Uns 20% a menos: ' + brl(D.custos * .8) + ' por mês'], ['maior', 'Maior', 'Uns 30% a mais: ' + brl(D.custos * 1.3) + ' por mês']]),
       sMulti('indep', 'renda', 'Vai ter alguma renda depois de parar?', 'Fora os investimentos. Marque o que vale para você.',
         [['inss', 'INSS'], ['aluguel', 'Aluguel de imóvel'], ['prev', 'Previdência privada'], ['empresa', 'Lucro de empresa'], ['outros', 'Outros'], ['nenhuma', 'Nenhuma']], { solo: ['nenhuma'],
-        after: () => `${(MV('indep', 'renda') || []).includes('outros') ? `<div class="field"><label class="hint" for="io_n">Qual renda?</label><input class="inp" id="io_n" placeholder="Ex.: pensão, direitos autorais" value="${E(MV('indep', 'outN') || '')}" style="font-size:17px;min-height:52px"><label class="hint" for="io_v">Quanto por mês, em dinheiro de hoje?</label><div class="money"><b>R$</b><input class="inp" id="io_v" inputmode="numeric" placeholder="0" value="${MV('indep', 'outV') ? MV('indep', 'outV').toLocaleString('pt-BR') : ''}"></div></div>` : ''}<div class="por">${ICO_I}<span>INSS, aluguel e previdência você coloca depois, dentro do módulo.${(MV('indep', 'renda') || []).includes('outros') ? ' A renda de "Outros" já abate do custo.' : ''}</span></div>`,
+        after: () => `${(MV('indep', 'renda') || []).includes('outros') ? `<div class="field"><label class="hint" for="io_n">Qual renda?</label><input class="inp" id="io_n" placeholder="Ex.: pensão, direitos autorais" value="${E(MV('indep', 'outN') || '')}" style="font-size:17px;min-height:52px"><label class="hint" for="io_v">Quanto por mês, em dinheiro de hoje?</label><div class="money"><b>R$</b><input class="inp" id="io_v" inputmode="numeric" placeholder="0" value="${MV('indep', 'outV') ? MV('indep', 'outV').toLocaleString('pt-BR') : ''}"></div></div>` : ''}<div class="por">${ICO_I}<span>INSS, aluguel e previdência você coloca depois, em Meu número › Renda depois de parar.${(MV('indep', 'renda') || []).includes('outros') ? ' A renda de "Outros" já abate do custo.' : ''}</span></div>`,
         bind: () => { if (q('#io_n')) { q('#io_n').oninput = e => { MS('indep', 'outN', e.target.value.trim()); upd(); }; q('#io_v').oninput = e => { fmtIn(e.target); MS('indep', 'outV', num(e.target.value)); upd(); }; } },
         ok: () => !(MV('indep', 'renda') || []).includes('outros') || ((MV('indep', 'outN') || '').length > 1 && MV('indep', 'outV') > 0), falta: 'Diga qual é a renda e quanto por mês' }),
       { id: 'indep:fim', fim: true, render: resIndep, cta: 'Salvar e ir para Independência' }] },
@@ -23601,7 +24251,7 @@ function renderCfgObj() {
           qa('[data-pa]').forEach(b => { if (!(MV('bens', 'pd') || {})[b.dataset.pa]) set(b.dataset.pa, 'a', ano0()); b.onclick = () => { set(b.dataset.pa, 'a', +b.dataset.ano); render(); }; }); },
         ok: () => (MV('bens', 'planos') || []).every(k => k === 'nenhum' || ((MV('bens', 'pd') || {})[k] || {}).v > 0), falta: 'Coloque o valor de cada plano' },
       { id: 'bens:fim', fim: true, render: resBens, cta: 'Salvar e ir para Bens' }] },
-   { id: 'fam', nome: 'Família', letra: 'F', cor: '#fb7185', tabs: ['famvg', 'fampes', 'famcasa', 'famcomp'], desc: 'Quem mora com você, os filhos (já nascidos ou planejados) e como a casa divide as contas.',
+   { id: 'fam', nome: 'Família', letra: 'F', cor: '#fb7185', tabs: ['famvg', 'fampes', 'famcasa', 'famcomp', 'famseg'], desc: 'Quem mora com você, os filhos (já nascidos ou planejados) e como a casa divide as contas.',
      steps: () => [
       sOpts('fam', 'mora', 'Com quem você mora?', '', [['so', 'Sozinho(a)'], ['par', 'Com cônjuge ou parceiro(a)'], ['parf', 'Com cônjuge e filhos'], ['filhos', 'Só com os filhos'], ['pais', 'Com pais ou outras pessoas']]),
       sOpts('fam', 'tem', 'Você tem filhos?', '', [['nao', 'Não'], ['sim', 'Sim']], { so: () => !['parf', 'filhos'].includes(MV('fam', 'mora')) }),
@@ -23703,7 +24353,7 @@ function renderCfgObj() {
       if (D.plMudou) { st.plan.valor = Math.round(D.pl || 0); T(() => cpInicial()); } },
     indep() { const I = state.indep; I.meta = Math.max(18, Math.min(100, +MV('indep', 'idade') || I.meta)); I.nivel = { menor: 'enxuto', igual: 'atual', maior: 'conf' }[MV('indep', 'custo') || 'igual'];
       if (D.nasc && !I.nasc) I.nasc = D.nasc.slice(0, 7);
-      I.extras = semOnb(I.extras); if ((MV('indep', 'renda') || []).includes('outros') && MV('indep', 'outV') > 0) I.extras.push({ id: 'onb-renda', nome: 'Renda: ' + (MV('indep', 'outN') || 'outros') + ' (abate do custo)', valor: -Math.round(MV('indep', 'outV')) }); },
+      I.extras = semOnb(I.extras); I.rendas = semOnb(I.rendas || []); if ((MV('indep', 'renda') || []).includes('outros') && MV('indep', 'outV') > 0) I.rendas.push({ id: 'onb-renda', tipo: 'outra', nome: MV('indep', 'outN') || 'Outra renda', valor: Math.round(MV('indep', 'outV')), ini: '', fim: '' }); },
     bens() { const st = state, L = [], cen = st.cenarios.find(x => x.id === 'base') || st.cenarios[0], m0 = mKey(HOJE_IDX);
       const meu = (tipo, nome, v) => { const b = novaCompra(tipo); Object.assign(b, { id: 'onb-' + tipo + '-meu', nome, valor: v, entrada: v, mes: m0, modo: 'avista', custos: 0, mudanca: 0, economia: 0, posse: 0 }); if (tipo === 'imovel') b.valorizModo = 'ipca'; return b; };
       const divida = (id, nome, parc, n) => { const b = novaCompra('pagar'); Object.assign(b, { id: 'onb-' + id, nome, quem: 'banco', parcela: parc, prazo: Math.max(1, Math.round(n)), taxa: 0, mes: mKey(HOJE_IDX + 1) }); return b; };
