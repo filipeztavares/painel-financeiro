@@ -2910,7 +2910,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 410</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 411</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -3496,7 +3496,7 @@ body.ct-modal { overflow: hidden; }
     </section>
     <section data-nav="Datas especiais" class="panel">
       <h2>Datas especiais</h2>
-      <p class="sub">Casamento, formatura, o dia em que o pet chegou. Cada data fica com uma pessoa da casa e aparece na Agenda no dia certo.</p>
+      <p class="sub">Casamento, formatura, o dia em que o pet chegou. Cada data fica com uma pessoa da casa, aparece na Agenda no dia certo e avisa no sino antes.</p>
       <div id="famp-dts"></div>
     </section>
     <section data-nav="Padrão de gastos" class="panel">
@@ -5611,7 +5611,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 310;
+  const SITE_V = 311;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -7490,7 +7490,7 @@ function famNorm(p, s) {
   if (!FAM_TIPO[p.tipo]) p.tipo = 'dependente';
   p.nome = TXT(p.nome, 60) || FAM_TIPO[p.tipo]; p.nasc = /^\d{4}-\d{2}(-\d{2})?$/.test(p.nasc || '') ? p.nasc : '';
   p.dep = !!p.dep; p.renda = Math.max(0, +p.renda || 0);
-  p.datas = (Array.isArray(p.datas) ? p.datas : []).filter(x => x && typeof x === 'object').map(x => ({ id: typeof x.id === 'string' && x.id ? x.id : uid(), nome: TXT(x.nome, 60), data: /^\d{4}-\d{2}-\d{2}$/.test(x.data || '') ? x.data : '', anual: x.anual !== false }));
+  p.datas = (Array.isArray(p.datas) ? p.datas : []).filter(x => x && typeof x === 'object').map(x => ({ id: typeof x.id === 'string' && x.id ? x.id : uid(), nome: TXT(x.nome, 60), data: /^\d{4}-\d{2}-\d{2}$/.test(x.data || '') ? x.data : '', anual: x.anual !== false, aviso: AG_AVISO.some(a => a[0] === +x.aviso) && x.aviso !== '' && x.aviso != null ? +x.aviso : 3 }));
   if (p.tipo === 'filho') {
     p.uso = p.uso === 'real' ? 'real' : 'sim'; p.jaOrc = p.jaOrc !== false; p.fim = Math.min(30, Math.max(1, Math.round(+p.fim || 18)));
     if (!p.idades || typeof p.idades !== 'object' || Array.isArray(p.idades)) p.idades = {};
@@ -8144,11 +8144,12 @@ function famDatasRender() {
   const box = $('famp-dts'); if (!box) return; const P = famL(), L = famDatasL();
   if (!P.length) { box.innerHTML = '<p class="hint">Cadastre as pessoas da casa acima e depois volte aqui.</p>'; return; }
   const b = (p, x, k) => `${p.id}:${x.id}:${k}`;
-  box.innerHTML = (L.length ? `<div class="tscroll"><table class="fam-tbl fam-dts"><thead><tr><th>O quê</th><th>Data</th><th>De quem</th><th>Repete</th><th></th></tr></thead><tbody>${L.map(({ p, x }) => `<tr>
+  box.innerHTML = (L.length ? `<div class="tscroll"><table class="fam-tbl fam-dts"><thead><tr><th>O quê</th><th>Data</th><th>De quem</th><th>Repete</th><th>Avisar</th><th></th></tr></thead><tbody>${L.map(({ p, x }) => `<tr>
       <td class="name"><input type="text" data-famdt="${b(p, x, 'nome')}" value="${esc(x.nome)}" maxlength="60" placeholder="Ex.: Casamento" aria-label="O quê"></td>
       <td data-l="Data"><input type="date" data-famdt="${b(p, x, 'data')}" value="${x.data}" aria-label="Data">${x.data ? '' : '<small class="subdet">sem data, não vai para a Agenda</small>'}</td>
       <td data-l="De quem"><select data-famdt="${b(p, x, 'quem')}" aria-label="De quem">${P.map(y => `<option value="${y.id}"${y.id === p.id ? ' selected' : ''}>${esc(y.nome)}</option>`).join('')}</select></td>
       <td data-l="Repete"><label class="inline"><input type="checkbox" data-famdt="${b(p, x, 'anual')}"${x.anual ? ' checked' : ''}> <span>todo ano</span></label></td>
+      <td data-l="Avisar"><select data-famdt="${b(p, x, 'aviso')}" aria-label="Avisar no sino">${AG_AVISO.map(([v, t]) => `<option value="${v}"${x.aviso === v ? ' selected' : ''}>${t}</option>`).join('')}</select></td>
       <td><div class="ng-ac"><button type="button" class="btn danger tiny" data-famdtdel="${p.id}:${x.id}">Remover</button></div></td></tr>`).join('')}</tbody></table></div>` : '<p class="hint">Nenhuma data ainda.</p>')
     + '<div class="row" style="margin-top:10px"><button type="button" class="btn tiny" data-famdtadd>+ Data especial</button></div>';
 }
@@ -8164,7 +8165,7 @@ document.addEventListener('change', e => {
   const t = e.target, d = (t && t.dataset) || {}; if (d.famdt == null || !state.fam) return;
   const [pid, did, k] = d.famdt.split(':'), p = famAcha(pid); if (!p) return; const x = p.datas.find(y => y.id === did); if (!x) return;
   if (k === 'quem') { const q = famAcha(t.value); if (q && q !== p) { p.datas = p.datas.filter(y => y !== x); q.datas.push(x); } }
-  else if (k === 'anual') x.anual = t.checked; else x[k] = t.value;
+  else if (k === 'anual') x.anual = t.checked; else if (k === 'aviso') x.aviso = +t.value; else x[k] = t.value;
   famNorm(p); save(); setTimeout(renderTab, 0);
 });
 
@@ -9029,7 +9030,7 @@ function agAutoDia(de, ate) {
     if (x.anual) { for (let y = Math.max(y0, +de.slice(0, 4)); y <= +ate.slice(0, 4); y++) ys.push(y); } else ys.push(y0);
     const quem = p.tipo === 'eu' && /^voc[eê]$/i.test(p.nome) ? '' : ' de ' + p.nome;
     ys.forEach(y => { const s = md === '02-29' && agDiasMes(y + '-02') < 29 ? y + '-02-28' : y + '-' + md; if (s < de || s > ate) return; const n = y - y0;
-      out.push({ id: 'famdt:' + x.id + ':' + y, data: s, hora: '', titulo: (x.nome || 'Data especial') + quem + (x.anual && n > 0 ? ` (${n} ${n > 1 ? 'anos' : 'ano'})` : ''), cat: 'fam', auto: 'aniver', tab: 'fampes' }); }); }); } catch (e) {} }
+      out.push({ id: 'famdt:' + x.id + ':' + y, data: s, hora: '', titulo: (x.nome || 'Data especial') + quem + (x.anual && n > 0 ? ` (${n} ${n > 1 ? 'anos' : 'ano'})` : ''), cat: 'fam', auto: 'extra', aviso: x.aviso, tab: 'fampes', ir: 'fampes|Datas especiais' }); }); }); } catch (e) {} }
   if (!oc.includes('viag')) ((state.viag || {}).viagens || []).forEach(v => { if (v.st === 'concluida') return; [['ida', 'ida'], ['volta', 'volta']].forEach(([k, t]) => { const s = (v[k] || '').slice(0, 10); if (/^\d{4}-\d{2}-\d{2}$/.test(s) && s >= de && s <= ate) out.push({ id: 'viag:' + v.id + ':' + k, data: s, hora: '', titulo: 'Viagem: ' + (v.nome || 'viagem') + ' (' + t + ')', cat: 'viag', auto: 'viag', tab: 'viagens' }); }); });
   return out;
 }
@@ -18675,7 +18676,7 @@ const INFO_SEC = {
   'famvg:Linha do tempo': 'Cada filho do nascimento (ou de hoje) até a idade final do custo. Tracejado: só simulação.',
   'famvg:Partes do módulo': 'Atalhos para as partes do módulo.',
   'fampes:Pessoas da casa': 'Renda líquida por mês das outras pessoas: soma com a sua para sugerir o padrão de gastos e entra na divisão proporcional em Orçamento da casa. Dependente no IR: cada um abate R$ 2.275,08 por ano da base na declaração completa, valor aproximado da tabela vigente.',
-  'fampes:Datas especiais': 'Com “todo ano” marcado, a data volta na Agenda a cada ano, com quantos anos faz (Casamento, 5 anos). Sem marcar, aparece só uma vez. Para tirar da Agenda, desmarque Aniversários e datas especiais em Agenda › Mostrar também.',
+  'fampes:Datas especiais': 'Com “todo ano” marcado, a data volta na Agenda a cada ano, com quantos anos faz (Casamento, 5 anos). Sem marcar, aparece só uma vez. Avisar: quantos dias antes o aviso aparece em Seus avisos (o sino ao lado do logo) e no celular. Para tirar da Agenda, desmarque Aniversários e datas especiais em Agenda › Mostrar também.',
   'fampes:Padrão de gastos': 'Muda só os valores sugeridos. Econômico: metade do Intermediário e escola pública. Alto: 1,8 vez o Intermediário. Os valores sugeridos são estimativas de 2026, aproximadas.',
   'fampes:Filhos': 'Previsto: nascimento no futuro. Gêmeos e trigêmeos ficam ligados: mesmo nascimento, um parto e uma licença, enxoval e custos de cada bebê. Licença sem renda: a sua renda líquida do plano para nesses meses, como no sabático.',
   'famvg:Orçamento da casa': 'Resumo do Orçamento da casa: contas por mês, quanto cada um põe, o saldo de quem deve a quem até este mês e a reserva da família.',
