@@ -2885,7 +2885,7 @@ body.ct-modal { overflow: hidden; }
     </section>
     <div class="md-grid" id="md-grid"></div>
     <section data-nav="Linha do tempo" class="panel">
-      <div class="row"><h2>Linha do tempo da vida</h2><div class="seg" id="md-tl-f" role="group" aria-label="O que mostrar na linha do tempo"><button type="button" data-mdtlf="tudo">Tudo</button><button type="button" data-mdtlf="real">Só o real</button></div></div>
+      <div class="row"><h2>Linha do tempo da vida</h2><div class="seg" id="md-tl-f" role="group" aria-label="O que mostrar na linha do tempo"><button type="button" data-mdtlf="tudo">Tudo</button><button type="button" data-mdtlf="real">Só o Meu plano</button></div></div>
       <p class="sub">O que cada módulo planeja, no tempo. Barra cheia e marca <b>Meu plano</b>: está no Meu plano; tracejada e marca <b>Simulação</b>: só entra nos cenários. Clique no nome para abrir o item.</p>
       <div id="md-tl"></div>
     </section>
@@ -3781,7 +3781,7 @@ body.ct-modal { overflow: hidden; }
   <!-- ============ CENÁRIOS E COMPRAS ============ -->
   <!-- ============ SIMULAÇÃO: CENÁRIOS ============ -->
   <section role="tabpanel" id="p-simcen" hidden>
-    <div class="block-title"><span class="num">01</span><div><h1>Cenários</h1><p class="desc">Tudo o que você cadastrou nos módulos, num lugar só. Em cada cenário, inclua ou tire cada item com um clique. O Meu plano é o que vale em Finanças; quando decidir, use "Tornar este o real".</p></div></div>
+    <div class="block-title"><span class="num">01</span><div><h1>Cenários</h1><p class="desc">Tudo o que você cadastrou nos módulos, num lugar só. Em cada cenário, inclua ou tire cada item com um clique. O Meu plano é o que vale em Finanças; quando decidir, use "Tornar este o Meu plano".</p></div></div>
     <div class="kpis" id="kpi-sc"></div>
     <section data-nav="Cenários" class="panel">
       <h2>Cenários</h2>
@@ -8944,11 +8944,11 @@ function renderSimCen(manter) {
   $('sc-dec').innerHTML = real ? `<p>Este é o <b>Meu plano</b>: é o que Finanças usa na aba Meu plano, na Projeção e nos checkpoints. Para testar mudanças, abra outro cenário ou crie um novo.</p>`
     : `<p>Se você tornar <b>${esc(cen.nome)}</b> o Meu plano, ${dif.length ? 'isto muda em Finanças:' : 'nenhum item muda em Finanças.'}</p>${dif.length ? `<ul>${dif.map(x => `<li class="${emCen(cen, x) ? 'entra' : 'sai'}">${emCen(cen, x) ? 'Entra' : 'Sai'}: ${esc(x.nome)}${x.ini ? ' (' + mLabel(mIndex(x.ini)) + ')' : ''}</li>`).join('')}</ul>` : ''}
       ${premDif(cen) ? '<p class="hint">As premissas próprias deste cenário não passam sozinhas para o Meu plano. Se quiser mantê-las, ajuste o Meu plano depois.</p>' : ''}
-      <div class="btns"><button class="btn" type="button" id="sc-real">Tornar este o real</button><button class="btn ghost" type="button" id="sc-dup2">Duplicar</button></div>
+      <div class="btns"><button class="btn" type="button" id="sc-real">Tornar este o Meu plano</button><button class="btn ghost" type="button" id="sc-dup2">Duplicar</button></div>
       <p class="hint">O Meu plano de hoje fica guardado como o cenário "${esc(R.nome)}", para você voltar se quiser.</p>`;
   if (simFoco) { const tr = document.querySelector(`#tbl-sc tr[data-scit="${CSS.escape(simFoco)}"]`); simFoco = null; if (tr) requestAnimationFrame(() => tr.scrollIntoView({ behavior: 'smooth', block: 'center' })); }
 }
-// abrir a Simulação já no item (link "Tornar real" dos módulos)
+// abrir a Simulação já no item (link "Levar ao Meu plano" dos módulos)
 function simIr(id) { simFoco = id; showTab('simcen'); }
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-simir]'); if (a) { e.preventDefault(); simIr(a.dataset.simir); return; }
@@ -8965,7 +8965,7 @@ document.addEventListener('change', e => { if (e.target.dataset && e.target.data
 // no cadastro de cada módulo: onde o item está e o link para decidir na Simulação (v313: o seletor Só simulação / Meu plano saiu dos módulos)
 function simUsoHtml(id, rot) {
   const x = itensModulos().find(y => y.id === id), real = x && x.uso === 'real';
-  return `<span class="sim-uso"><span class="l">Na Simulação</span>${simSelo(id) || '<span class="chip">Só simulação</span>'}<a href="#" data-simir="${esc(id)}">${real ? 'Mudar na Simulação' : 'Tornar real na Simulação'} ›</a></span>`;
+  return `<span class="sim-uso"><span class="l">Na Simulação</span>${simSelo(id) || '<span class="chip">Só simulação</span>'}<a href="#" data-simir="${esc(id)}">${real ? 'Mudar na Simulação' : 'Levar ao Meu plano na Simulação'} ›</a></span>`;
 }
 
 function vgDataPadrao() { const d = new Date(NOW.getFullYear(), NOW.getMonth() + 6, 1); while (d.getDay() !== 6) d.setDate(d.getDate() + 1); const v = new Date(d); v.setDate(v.getDate() + 14); const f = x => x.toISOString().slice(0, 10); return [f(d), f(v)]; }
@@ -13902,7 +13902,7 @@ function buildCompras() {
     <div class="tscroll"><table class="incm"><thead><tr><th>Bem</th><th>Tipo</th><th>Mês</th><th>Uso</th>${state.cenarios.map(c => `<th${c.id === cen.id ? ' class="cur"' : ''}>${esc(c.nome)}</th>`).join('')}</tr></thead><tbody>
     ${todas.map(b => `<tr><td class="name">${esc(b.nome)}</td><td class="name">${nomeTipo[b.tipo] || 'bem'}</td><td>${mLabel(mIndex(b.mes))}</td><td class="name">${(state.plan.inc || []).includes(b.id) ? 'Meu plano' : 'Simulação'}</td>${state.cenarios.map(c => `<td${c.id === cen.id ? ' class="cur"' : ''}><input type="checkbox" data-inc="${c.id}:${b.id}" ${incluida(c, b) ? 'checked' : ''} aria-label="${esc(b.nome)} em ${esc(c.nome)}"></td>`).join('')}</tr>`).join('')}
     </tbody></table></div>` : '<p class="hint">Nenhum bem cadastrado ainda. Cadastre em <a href="#" class="lm-ir" data-lmtab="compras" data-lmsec="Compras e financiamentos">Compras e bens</a>.</p>');
-  $('compraMsg').innerHTML = (compraNova ? `<div class="ok">${esc(compraNova.nome)} cadastrado como só simulação, no cenário "${esc(cen.nome)}". Para valer no plano, use "Tornar real na Simulação" no card. O card está no fim da lista, destacado.</div>` : '');
+  $('compraMsg').innerHTML = (compraNova ? `<div class="ok">${esc(compraNova.nome)} cadastrado como só simulação, no cenário "${esc(cen.nome)}". Para valer no plano, use "Levar ao Meu plano na Simulação" no card. O card está no fim da lista, destacado.</div>` : '');
   if ($('pg-cen')) $('pg-cen').textContent = '"' + cen.nome + '"';
   const pg = $('pg-compra'), s0 = mIndex(lastCp().mes), fut = todas.filter(b => mIndex(b.mes) > s0 && !ehFin(b));
   if (!fut.find(b => b.id === state.pgCompra)) state.pgCompra = fut[0] ? fut[0].id : '';
@@ -16838,7 +16838,7 @@ function renderTroca() {
       <p class="hint">Rescisão e FGTS entram uma vez, no primeiro mês do período. O seguro entra todo mês, do início ao fim que você escolher, enquanto você estiver sem emprego no plano.</p></div><label>Custos do CNPJ parado (R$/mês)<input type="number" step="10" id="tr-contab" value="${esc(t.contab)}" placeholder="0"><span class="hint">Só se você mantiver a empresa aberta sem faturar: contador, DAS mínimo (MEI), certificado digital, alvará, tarifa da conta PJ. Seus gastos pessoais já estão no plano, não repita aqui. Se fechar o CNPJ, deixe 0.</span></label>` : `<label>${salL} (R$/mês)<input type="number" step="100" id="tr-sal" value="${esc(t.sal)}"></label>`}
     ${t.modelo === 'pj' ? `<label>${cr ? 'Impostos e DAS' : 'DAS'} (% do faturamento)<input type="number" step="0.1" id="tr-das" value="${esc(t.das)}"></label><label>Contabilidade (R$/mês)<input type="number" step="10" id="tr-contab" value="${esc(t.contab)}"></label>` : ''}
     ${cr && !sem ? trExtrasHtml(t) : ''}
-    <p class="hint">Uma troca futura entra como só simulação. Para valer no plano, depois de salvar use "Tornar real na Simulação".</p>
+    <p class="hint">Uma troca futura entra como só simulação. Para valer no plano, depois de salvar use "Levar ao Meu plano na Simulação".</p>
     <p class="hint">${cr ? `${sem ? 'Nesses meses o salário ou faturamento fica em zero e os custos seguem normais; a sobra negativa sai dos investimentos.' : 'Antes desse mês o plano segue como você recebe hoje; a partir dele usa este cenário.'} Com "Até", o período acaba nesse mês e depois o plano volta ao que valia antes; sem "Até", vale daí em diante.${t.calc ? ' Valores trazidos do cálculo acima: no PJ, o % junta DAS, INSS e IR do pró-labore, para o plano chegar no mesmo líquido do mês faturado.' : ''}` : `Antes desse mês o plano continua como ${nome(t.de)}, com os valores de hoje; a partir dele usa ${nome(t.modelo)} com o valor novo. Os meses que já passaram não mudam.`} Uma troca futura começa como só simulação: o plano real não muda e ela aparece no módulo Simulação para comparar.${t.modelo === 'clt' ? '' : ''}</p>
     <div class="btns"><button class="btn tiny" type="button" data-troca="programar">${cr ? 'Salvar cenário' : 'Trocar a partir desse mês'}</button>${cr ? '' : ` <button class="btn ghost tiny" type="button" data-troca="sempre">Sempre foi ${nome(t.modelo)}: corrigir desde o início</button>`} <button class="btn ghost tiny" type="button" data-troca="cancelar">Cancelar</button></div>
     <p class="hint" id="tr-msg" role="status"></p>`;
@@ -21273,7 +21273,7 @@ function jorSimDb(real) {
   function passos(b) {
     const id = b.id, S = k => `[data-compra="${id}"] [data-bind="compra:${id}:${k}"]`, modo = () => (state.compras.find(x => x.id === id) || {}).modo;
     const nome = { sel: S('nome'), t: 'Nome', o: 'Um nome que você reconheça depois, como "Carro da família" ou "Empréstimo do banco".', p: 'É como o item aparece no plano, no Patrimônio e no fechamento do mês.', ok: cheio };
-    const uso = { sel: `[data-compra="${id}"] [data-plsel="${id}"]`, t: 'No real ou só simulação', o: 'Todo bem novo começa como só simulação. Para entrar no Meu plano e no fechamento do mês, use Tornar real na Simulação: lá você decide o que é real.', p: 'Bens que você já tem, dívidas e valores a receber de verdade devem ficar no Meu plano.', ok: () => true };
+    const uso = { sel: `[data-compra="${id}"] [data-plsel="${id}"]`, t: 'No real ou só simulação', o: 'Todo bem novo começa como só simulação. Para entrar no Meu plano e no fechamento do mês, use Levar ao Meu plano na Simulação: lá você decide o que é real.', p: 'Bens que você já tem, dívidas e valores a receber de verdade devem ficar no Meu plano.', ok: () => true };
     const res = { sel: `#cres-${id}`, t: 'Resumo', o: 'Aqui o painel mostra a conta que fez com o que você preencheu: quanto sai e quando, as parcelas, o que já foi pago e o que falta.', p: 'Confira se bate com o seu contrato. Se não bater, ajuste os campos acima.', ok: () => true };
     if (b.tipo === 'pagar' || b.tipo === 'receber') { const rec = b.tipo === 'receber';
       return [nome,
