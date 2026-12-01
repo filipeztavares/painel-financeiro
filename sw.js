@@ -39,3 +39,13 @@ self.addEventListener('fetch', (e) => {
     }
   })());
 });
+
+// Agenda (ag1): tocar na notificação do dia abre o app (ou traz a janela aberta para a frente)
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil((async () => {
+    const abertas = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    for (const c of abertas) { if (c.url.startsWith(ESCOPO) && 'focus' in c) return c.focus(); }
+    return self.clients.openWindow(ESCOPO);
+  })());
+});
