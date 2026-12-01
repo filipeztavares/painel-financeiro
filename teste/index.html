@@ -799,6 +799,13 @@ input.fatcat:focus { cursor: text; }
 tr.og td { font-weight: 700; background: var(--field); }
 #tbl-orc-rec input, #tbl-orc-cat input, #tbl-orc-rec select, #tbl-orc-cat select, #tbl-fech input { min-width: 90px; }
 #tbl-orc-rec input[type=text] { min-width: 160px; }
+@media (max-width: 1279px) {
+  #tbl-orc-rec th, #tbl-orc-cat th, #tbl-orc-rec td.name, #tbl-orc-cat td.name { white-space: normal; }
+  #tbl-orc-rec .reaj, #tbl-orc-cat .reaj { flex-direction: column; align-items: stretch; }
+  #tbl-orc-rec input, #tbl-orc-cat input, #tbl-orc-rec input[type=text], #tbl-orc-cat input[type=text], #tbl-orc-rec select, #tbl-orc-cat select { min-width: 76px; }
+  #tbl-orc-rec input[type=text].name { min-width: 120px; width: 130px; }
+  #tbl-orc-rec td:last-child .btn, #tbl-orc-cat td:last-child .btn { padding-left: 8px; padding-right: 8px; }
+}
 #tbl-fech input { max-width: 120px; text-align: right; }
 .fech tr.og2 td { font-weight: 600; color: var(--ink); }
 /* hierarquia do fechamento: seção (Custos) > grupo (Fixos) > categoria > compras */
@@ -2917,7 +2924,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 412</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 413</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -5623,7 +5630,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 312;
+  const SITE_V = 313;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
