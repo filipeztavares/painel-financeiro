@@ -2841,7 +2841,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span></div><div class="src">Focus atualizado toda segunda · versão 408</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span></div><div class="src">Focus atualizado toda segunda · versão 409</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -4981,6 +4981,30 @@ html.onb-on,html.onb-on body{overflow:hidden!important}
 #onb .kpi small{font-size:12px;color:var(--muted)}
 #onb .insight{padding:16px;border-radius:12px;background:var(--card2);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 #onb .insight b.v{color:var(--ok)}
+/* tela final v2 (Tudo pronto) */
+#onb .fx{display:grid;gap:14px}
+#onb .fx-hd .eyebrow{color:var(--acc)}
+#onb .fx-hd h1{margin:4px 0 0}
+#onb .fx-big{border-radius:18px;padding:18px 18px 14px;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 20%,var(--card)),var(--card) 70%);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line))}
+#onb .fx-big.neg{background:var(--card);border-color:color-mix(in srgb,var(--alt) 45%,var(--line))}
+#onb .fx-big .l{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#onb .fx-big .v{font:800 40px/1.05 var(--f-d);color:var(--ink);margin:6px 0 2px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#onb .fx-big.neg .v{color:var(--alt)}
+#onb .fx-big .s{font-size:13px;color:var(--muted)}
+#onb .fx-big .s b{color:var(--ink)}
+#onb .fx-big svg{display:block;width:100%;height:86px;margin-top:10px}
+#onb .fx-big .ax{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:2px}
+#onb .fx-mods .l{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+#onb .fx-chips{display:flex;flex-wrap:wrap;gap:6px}
+#onb .fx-chips span{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 11px;font-size:13px;font-weight:700}
+#onb .fx-chips i{width:9px;height:9px;border-radius:50%;flex:none}
+#onb .fx-prox{display:flex;gap:12px;align-items:center;border:1.5px dashed var(--acc);border-radius:14px;padding:12px 14px;background:var(--card)}
+#onb .fx-prox b{display:block;font-size:14px}
+#onb .fx-prox small{color:var(--muted);font-size:12.5px}
+#onb .fx-prox .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--accink);display:grid;place-items:center;font-weight:800}
+#onb .fx-img{justify-self:start;background:none;border:0;color:var(--acc);font-weight:700;font-size:13px;padding:4px 0;cursor:pointer}
+#onb .fx-img:focus-visible,#onb .fx-alt:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
+#onb .fx-alt{background:none;border:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;padding:4px 6px}
 #onb .scrim{position:absolute;inset:0;background:var(--scrim);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
 #onb .scrim.on{opacity:1;pointer-events:auto}
 #onb .sheet{position:absolute;left:0;right:0;bottom:0;z-index:21;max-height:88%;background:var(--sheet);border-radius:24px 24px 0 0;border-top:1px solid var(--line);transform:translateY(102%);transition:transform .25s ease;display:flex;flex-direction:column}
@@ -5432,7 +5456,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 308;
+  const SITE_V = 309;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -23193,26 +23217,67 @@ function renderCfgObj() {
       bind() { const liq = liquido().liq, i = q('#i_cus'); i.oninput = () => { fmtIn(i); D.custos = num(i.value); D.mesReal = null; D.mesFech = 0; q('#h_cus').innerHTML = cusHint(liq); upd(); };
         if (q('#usaSug')) q('#usaSug').onclick = () => shRegra(liq); },
       ok: () => D.custos > 0, falta: 'Digite um valor ou use a sugestão' },
-    { id: 'pronto', render() { const L = liquido(), sobra = L.liq - D.custos, pc = L.liq ? sobra / L.liq : 0, p = PERF[D.perfil] || PERF.mod, a = idade();
-      let pat = D.pl || 0; for (let m = 0; m < 120; m++) pat = pat * Math.pow(1 + p.r, 1 / 12) + Math.max(0, sobra);
-      return `<div class="eyebrow">Quase pronto</div><h1>${E(D.nome || 'Você')}, seu painel está montado</h1>
-      <div class="kpis">
-       <div class="kpi"><span>Patrimônio hoje</span><b>${sbrl(D.pl || 0)}</b></div>
-       <div class="kpi"><span>Perfil</span><b>${p.t}</b></div>
-       <div class="kpi"><span>Entra por mês</span><b>${brl(L.liq)}</b><small>${RN()}, aproximado</small></div>
-       <div class="kpi"><span>Sai por mês</span><b>${brl(D.custos)}</b><small>${D.mesFech ? 'gastos de ' + mesAnt() : 'estimativa'}</small></div></div>
-      <div class="insight">${sobra > 0 ? `<span>Sobram <b class="v">${brl(sobra)}</b> por mês, ${Math.round(pc * 100)}% do que você recebe.</span>
-        <span class="hint">Investindo essa sobra no perfil ${p.t.toLowerCase()}, em 10 anos${a ? ` (aos ${a + 10})` : ''} você pode chegar a cerca de <b style="color:var(--ink)">${brl(pat)}</b> em dinheiro de hoje.</span>`
-        : `<span>Hoje você gasta <b style="color:var(--alt)">${brl(-sobra)}</b> a mais do que recebe.</span><span class="hint">O primeiro passo vai ser achar onde cortar, em Gastos.</span>`}</div>
-      <p class="hint">Números aproximados. No próximo passo dá para acertar com os gastos de verdade.</p>`; } },
     { id: 'mes', render() { const m = mesAnt(); return `<div class="eyebrow">Último passo <span class="opc">Opcional · dá para fazer depois</span></div><h1>Comece com os gastos de ${m}</h1>
       <p class="lead">Até aqui os custos são uma estimativa. Com os gastos de ${m}, o app já abre com o valor real.</p>
       <div class="opts">
        <button type="button" class="opt" id="mFech" aria-checked="${!!D.mesFech}" role="checkbox"><span class="rd"></span><span><span class="t">Fechar ${m} por categoria</span><span class="s">Já vem com a estimativa de cada categoria. Você só corrige.</span><span class="tag">${D.mesFech ? '✓ ' + m + ': ' + brl(D.mesFech) : 'Uns 3 minutos'}</span></span></button>
        <button type="button" class="opt" id="mUp" aria-checked="${!!D.depois}" role="checkbox"><span class="rd"></span><span><span class="t">Subir planilha, fatura ou extrato</span><span class="s">O app lê o arquivo e separa por categoria.</span><span class="tag">${D.depois === 'plan' ? '✓ Abre a importação da planilha' : D.depois === 'fat' ? '✓ Abre a importação de fatura ou extrato' : 'Excel, CSV, PDF ou OFX'}</span></span></button></div>
       <div class="por">${ICO_I}<span>O lembrete de fechar o mês aparece todo começo de mês em <b>Gastos</b>.</span></div>`; },
-      bind() { q('#mFech').onclick = shFech; q('#mUp').onclick = shUp; }, cta: () => D.depois ? 'Salvar e importar o arquivo' : refazer ? 'Salvar configuração' : 'Entrar no LifeBoard', fim: true }
+      bind() { q('#mFech').onclick = shFech; q('#mUp').onclick = shUp; }, cta: () => D.depois || D.mesFech ? 'Continuar' : 'Pular por agora' },
+    { id: 'pronto', render: fxRender, bind: fxBind, fim: true, alt: () => !refazer && !D.depois ? 'Ir para o painel' : '',
+      cta: () => D.depois ? 'Salvar e importar o arquivo' : refazer ? 'Salvar configuração' : 'Lançar os gastos do mês' }
   ];
+  /* ---- tela final: Tudo pronto (v409) ---- */
+  function fxConta() { const L = liquido(), sobra = L.liq - D.custos, p = PERF[D.perfil] || PERF.mod, a = idade(), pts = [D.pl || 0];
+    let pat = D.pl || 0; for (let m = 1; m <= 120; m++) { pat = pat * Math.pow(1 + p.r, 1 / 12) + Math.max(0, sobra); if (m % 12 === 0) pts.push(pat); }
+    return { L, sobra, pc: L.liq ? sobra / L.liq : 0, p, a, pat, pts }; }
+  function fxMods() {   // o que fica ligado depois de salvar (mesma regra de aplicar)
+    const esc = new Set((D.obj || []).map(k => OBJ_MOD[k]).filter(Boolean)), off0 = T(() => Array.isArray(state.app.off) ? state.app.off : [], []), resp = (D.obj || []).length || String(D.objOutro || '').trim();
+    const off = !resp ? off0 : refazer ? off0.filter(id => !esc.has(id)) : MODS.filter(m => !m.fixo && !m.breve && !esc.has(m.id)).map(m => m.id);
+    return MODS.filter(m => m.id !== 'uso' && !m.breve && !off.includes(m.id) && T(() => modLiberado(m), true)); }
+  function fxCurva(pts) { const W = 300, H = 86, mx = Math.max(...pts, 1), mn = Math.min(...pts, 0), y = v => (H - 8 - (v - mn) / (mx - mn || 1) * (H - 16)).toFixed(1), x = i => (i * W / (pts.length - 1)).toFixed(1);
+    const d = pts.map((v, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(v)).join(' ');
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fxg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>
+      <path d="${d} L${W} ${H} L0 ${H} Z" fill="url(#fxg)"/><path d="${d}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`; }
+  function fxProx() { const m = mesAnt();
+    if (refazer) return ['Próximo passo: conferir o Meu plano', 'Os números novos já entram nas projeções.'];
+    if (D.depois === 'fat') return ['Próximo passo: importar a fatura ou o extrato', 'Ao entrar, a tela de importação já abre para você escolher o arquivo.'];
+    if (D.depois === 'plan') return ['Próximo passo: importar a sua planilha', 'Ao entrar, a tela de importação já abre para você escolher o arquivo.'];
+    if (D.mesFech) return ['Próximo passo: lançar os gastos deste mês', `${m[0].toUpperCase() + m.slice(1)} já está fechado. Lançando os gastos de agora, o plano compara o que você planejou com o que gastou.`];
+    return ['Próximo passo: lançar os gastos do mês', 'Importe a fatura ou o extrato. Assim o plano compara o que você planejou com o que gastou.']; }
+  function fxRender() { const c = fxConta(), M = fxMods(), [pt, ps] = fxProx();
+    const big = c.sobra > 0 ? `<div class="fx-big"><div class="l">Sobra por mês</div><div class="v">${brl(c.sobra)}</div>
+        <div class="s">${Math.round(c.pc * 100)}% do que você recebe. Investindo isso no perfil ${c.p.t.toLowerCase()}, em 10 anos você chega perto de <b>${brl(c.pat)}</b>${c.a ? `, aos ${c.a + 10}` : ''}, em dinheiro de hoje.</div>
+        ${fxCurva(c.pts)}<div class="ax"><span>Hoje</span><span>Em 5 anos</span><span>Em 10 anos</span></div></div>`
+      : `<div class="fx-big neg"><div class="l">Por mês</div><div class="v">${c.sobra < 0 ? '− ' + brl(-c.sobra) : brl(0)}</div>
+        <div class="s">${c.sobra < 0 ? 'Hoje você gasta mais do que recebe.' : 'Hoje o que entra é o que sai.'} O primeiro passo vai ser achar onde cortar, em Gastos.</div></div>`;
+    return `<div class="fx"><div class="fx-hd"><div class="eyebrow">Tudo pronto</div><h1>${E(D.nome || 'Você')}, seu LifeBoard está montado</h1></div>
+      ${big}
+      <div class="fx-mods"><div class="l">Seus módulos</div><div class="fx-chips">${M.map(m => `<span><i style="background:${m.corNav}"></i>${E(m.nome)}</span>`).join('')}</div></div>
+      <div class="fx-prox"><span class="n" aria-hidden="true">1</span><span><b>${pt}</b><small>${ps}</small></span></div>
+      ${c.sobra > 0 ? '<button type="button" class="fx-img" id="fxImg">Salvar como imagem</button>' : ''}
+      <p class="hint" style="margin:0">Números aproximados, a partir do que você contou. Dá para ajustar tudo no Meu plano.</p></div>`; }
+  function fxBind() { const b = q('#fxImg'); if (b) b.onclick = fxImagem; }
+  function fxImagem() {   // gera um PNG do resumo; só no aparelho da pessoa, nada é enviado
+    T(() => { const c = fxConta(), M = fxMods(), cs = getComputedStyle(root), v = k => cs.getPropertyValue(k).trim() || '#888', W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+      const g = cv.getContext('2d'), ff = getComputedStyle(q('#ob-tela h1')).fontFamily, bf = getComputedStyle(root).fontFamily;
+      g.fillStyle = v('--bg'); g.fillRect(0, 0, W, H);
+      const txt = (t, x, y, f, cor, mw) => { g.font = f; g.fillStyle = cor; const ws = String(t).split(' '); let l = '', yy = y; ws.forEach(w => { const tt = l ? l + ' ' + w : w; if (mw && g.measureText(tt).width > mw && l) { g.fillText(l, x, yy); l = w; yy += parseInt(f.match(/(\d+)px/)[1]) * 1.3; } else l = tt; }); g.fillText(l, x, yy); return yy; };
+      txt('LifeBoard', 90, 130, `800 44px ${ff}`, v('--ink'));
+      txt('TUDO PRONTO', 90, 230, `700 30px ${bf}`, v('--acc'));
+      let y = txt(`${D.nome || 'Você'}, seu LifeBoard está montado`, 90, 300, `800 64px ${ff}`, v('--ink'), 900);
+      y += 80; g.fillStyle = v('--card'); g.strokeStyle = v('--line'); g.lineWidth = 3; g.beginPath(); g.roundRect ? g.roundRect(90, y, 900, 560, 40) : g.rect(90, y, 900, 560); g.fill(); g.stroke();
+      txt('SOBRA POR MÊS', 140, y + 80, `700 28px ${bf}`, v('--muted'));
+      txt(brl(c.sobra), 140, y + 190, `800 110px ${ff}`, v('--ink'));
+      txt(`Em 10 anos, perto de ${brl(c.pat)}${c.a ? `, aos ${c.a + 10}` : ''}.`, 140, y + 260, `500 34px ${bf}`, v('--muted'), 800);
+      const mx = Math.max(...c.pts, 1), mn = Math.min(...c.pts, 0), gx = i => 140 + i * 800 / (c.pts.length - 1), gy = p => y + 510 - (p - mn) / (mx - mn || 1) * 170;
+      g.beginPath(); c.pts.forEach((p, i) => i ? g.lineTo(gx(i), gy(p)) : g.moveTo(gx(i), gy(p))); g.strokeStyle = v('--acc'); g.lineWidth = 8; g.lineJoin = g.lineCap = 'round'; g.stroke();
+      y += 660; txt('SEUS MÓDULOS', 90, y, `700 28px ${bf}`, v('--muted'));
+      let x = 90; y += 40; g.font = `700 32px ${bf}`; M.forEach(m => { const w = g.measureText(m.nome).width + 80; if (x + w > 990) { x = 90; y += 76; } g.fillStyle = v('--card'); g.strokeStyle = v('--line'); g.lineWidth = 2; g.beginPath(); g.roundRect ? g.roundRect(x, y, w, 60, 30) : g.rect(x, y, w, 60); g.fill(); g.stroke();
+        g.fillStyle = m.corNav; g.beginPath(); g.arc(x + 32, y + 30, 9, 0, 7); g.fill(); g.fillStyle = v('--ink'); g.fillText(m.nome, x + 52, y + 41); x += w + 14; });
+      cv.toBlob(bl => { if (!bl) return toast('Não deu para gerar a imagem.'); const nome = 'lifeboard.png', f = T(() => new File([bl], nome, { type: 'image/png' }), null);
+        if (f && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f] }).catch(() => {}); return; }
+        const a = document.createElement('a'); a.href = URL.createObjectURL(bl); a.download = nome; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Imagem salva.'); }, 'image/png'); }); }
   const vis = t => !t.so || t.so();
   const steps = () => F.filter(t => t.sec && vis(t));
 
@@ -23232,6 +23297,7 @@ function renderCfgObj() {
   function upd() {
     const t = F[cur], ok = t.ok ? t.ok() : true, b = q('#cta'); b.disabled = !ok; b.textContent = (typeof t.cta === 'function' ? t.cta() : t.cta) || 'Continuar';
     const ST = steps(), si = ST.indexOf(t); q('#why').textContent = !ok ? (typeof t.falta === 'function' ? t.falta() : t.falta || '') : t.sec ? `Pergunta ${si + 1} de ${ST.length}` : '';
+    const al = ok && t.alt && t.alt(); if (al) { q('#why').innerHTML = `<button type="button" class="fx-alt" id="fxAlt">${al}</button>`; q('#fxAlt').onclick = () => termina('home'); }
   }
   function guarda() {   // retoma de onde parou (só no primeiro acesso; no refazer, sair não salva nada)
     if (refazer || modAtual || typeof state === 'undefined' || !state) return;
@@ -23373,7 +23439,7 @@ function renderCfgObj() {
         <div class="sh-bd" id="shB"></div></div>
       <div class="toast" id="toast" role="status"></div></div>`;
     document.body.append(root);
-    q('#cta').onclick = () => { if (q('#cta').disabled) return; if (F[cur].fim) { if (modAtual) fimMod(); else termina(); } else go(cur + 1); };
+    q('#cta').onclick = () => { if (q('#cta').disabled) return; if (F[cur].fim) { if (modAtual) fimMod(); else termina('cta'); } else go(cur + 1); };
     q('#ob-voltar').onclick = () => go(cur - 1);
     q('#shX').onclick = closeSh; q('#scrim').onclick = closeSh;
     q('#sair').onclick = () => { if (modAtual) sairMod(); else fecha(); };
@@ -23412,11 +23478,12 @@ function renderCfgObj() {
     if (document.documentElement.classList.contains('cel')) clica(['data-cel', 'inicio']); else showTab('modulos');
     window.scrollTo(0, 0); document.querySelectorAll('main, .main, #main').forEach(el => { el.scrollTop = 0; });
   }
-  function termina() {
-    const dep = D.depois; aplicar(); fecha();
+  function termina(para) {
+    const dep = para === 'home' ? '' : D.depois || (!refazer && para !== 'home' ? 'gas' : ''); aplicar(); fecha();
     const cel = document.documentElement.classList.contains('cel');
     T(() => {
-      if (dep === 'fat') { if (cel) clica(['data-cel', 'foco:gastos|Lançar e importar']); else showTab('gastos');
+      if (dep === 'gas') { if (cel) clica(['data-cel', 'foco:gastos|Lançar e importar']); else showTab('gastos'); }
+      else if (dep === 'fat') { if (cel) clica(['data-cel', 'foco:gastos|Lançar e importar']); else showTab('gastos');
         setTimeout(() => { const z = document.getElementById('gas-drop'); if (z) { z.scrollIntoView({ block: 'center', behavior: 'smooth' }); z.classList.add('sobre'); setTimeout(() => z.classList.remove('sobre'), 2400); } }, 350); }
       else if (dep === 'plan') { if (cel) { clica(['data-cel', 'full:config']); setTimeout(() => { const s = document.getElementById('cfg-plan'); if (s) { T(() => abrirSecao(s)); s.scrollIntoView({ block: 'start', behavior: 'smooth' }); } }, 350); } else clica(['data-irplan', '']); }
       else irHome();
