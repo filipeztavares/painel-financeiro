@@ -1004,6 +1004,17 @@ tr.novo-row td { animation: novoRow 2.4s ease; }
 .md-card .chip { position: absolute; top: 24px; right: 24px; }
 .md-card.atual { border-color: var(--mc); }
 .md-esc { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.obj-bar { display: grid; gap: 7px; max-width: 760px; }
+.obj-l { display: grid; grid-template-columns: minmax(0, 220px) 1fr 74px; gap: 10px; align-items: center; font-size: 13px; }
+.obj-l > span:last-child { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.obj-b { height: 10px; background: var(--card2); border-radius: 9px; overflow: hidden; }
+.obj-b i { display: block; height: 100%; background: var(--accent); border-radius: 9px; }
+.obj-b i.nv { background: #D4A72C; }
+.obj-leg { font-size: 12px; color: var(--muted); margin: 12px 0 0; }
+.obj-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; margin: 0 4px 0 0; background: var(--accent); }
+.obj-leg i.nv { background: #D4A72C; margin-left: 12px; }
+.obj-out { margin-top: 12px; font-size: 13px; } .obj-out ul { margin: 8px 0 0; padding-left: 18px; color: var(--ink); }
+@media (max-width: 640px) { .obj-l { grid-template-columns: 1fr 64px; } .obj-l .obj-b { grid-column: 1 / -1; grid-row: 2; } }
 .md-esc label.check { font-size: 13px; }
 .md-esc .subdet { margin-left: 4px; }
 @media (max-width: 1100px) { .md-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -2838,7 +2849,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 407</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 408</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -4379,7 +4390,7 @@ body.ct-modal { overflow: hidden; }
       </section>
       <section data-nav="Configuração inicial" class="panel" id="cfg-onb">
         <h2>Configuração inicial</h2>
-        <p class="sub">As perguntas do primeiro acesso: nome, nascimento, patrimônio, perfil, como você recebe, salário, benefícios e custos. Ao salvar, as respostas trocam o patrimônio, o salário e os custos do Meu plano.</p>
+        <p class="sub">As perguntas do primeiro acesso: o que você quer organizar, nome, nascimento, patrimônio, perfil, como você recebe, salário, benefícios e custos. Ao salvar, as respostas trocam o patrimônio, o salário e os custos do Meu plano.</p>
         <div class="btns"><button class="btn" type="button" data-onbrefaz>Refazer configuração inicial</button></div>
         <h3 style="margin-top:18px">Primeiro acesso de cada módulo</h3>
         <p class="sub">Carteira e Independência financeira perguntam na primeira vez que você entra. Os outros podem ficar para depois. Configure ou refaça por aqui.</p>
@@ -4395,6 +4406,11 @@ body.ct-modal { overflow: hidden; }
         <p class="sub">Só o administrador vê esta parte. O que você liberar aqui aparece para todas as pessoas, e cada uma escolhe o que quer ver na tela de módulos. As Finanças ficam sempre ligado.</p>
         <div class="md-esc" id="cfg-mods-l"></div>
         <p class="hint" id="cfg-mods-msg"></p>
+      </section>
+      <section data-nav="O que as pessoas querem" class="panel" id="cfg-obj" hidden>
+        <h2>O que as pessoas querem organizar</h2>
+        <p class="sub">Só o administrador vê esta parte. Respostas da primeira pergunta da configuração inicial, só contagens. Ajuda a escolher os próximos módulos.</p>
+        <div id="cfg-obj-res"></div>
       </section>
       <section data-nav="Pesquisa de mercado" class="panel" id="cfg-pesq" hidden>
         <h2>Pesquisa de mercado</h2>
@@ -5002,6 +5018,18 @@ html.onb-on,html.onb-on body{overflow:hidden!important}
 #onb .qz .row{display:flex;flex-wrap:wrap;gap:8px}
 #onb .chip[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--card));box-shadow:inset 0 0 0 1px var(--acc)}
 #onb .chip[aria-pressed="true"]::before{content:"✓";color:var(--acc);font-weight:800}
+#onb .objs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+#onb .obj{position:relative;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 30px 11px 12px;font:700 13.5px/1.25 var(--f-t);cursor:pointer;min-height:62px;transition:border-color .15s,background .15s}
+#onb .obj:hover{border-color:var(--muted)}
+#onb .obj:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#onb .obj small{display:block;font-weight:500;color:var(--muted);font-size:11.5px;margin-top:3px}
+#onb .obj .nv{display:inline-block;font-size:10px;font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card));border-radius:99px;padding:1px 7px;margin-top:5px}
+#onb .obj[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card));box-shadow:inset 0 0 0 1px var(--acc)}
+#onb .obj[aria-pressed="true"]::after{content:"✓";position:absolute;top:9px;right:9px;width:18px;height:18px;border-radius:50%;background:var(--acc);color:var(--accink);font-size:11px;font-weight:800;display:grid;place-items:center}
+#onb .obj-out{margin-top:8px}
+#onb .inp.obj-out{font-size:16px;font-weight:600;padding:14px 16px}
+#onb .obj-nota{font-size:12px;color:var(--muted);margin:10px 2px 0;line-height:1.4}
+@media (max-width:360px){#onb .objs{grid-template-columns:1fr}}
 #onb .bn>div:has(input[type=checkbox]:checked){background:color-mix(in srgb,var(--acc) 9%,var(--card))}
 #onb .opt[aria-checked="true"]{background:color-mix(in srgb,var(--acc) 12%,var(--card))!important}
 #onb .sufbox{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:6px;min-height:60px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 16px;cursor:text}
@@ -5421,7 +5449,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 307;
+  const SITE_V = 308;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -5579,6 +5607,11 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     async remover(evId, email) { await pronto; let q = sb.from('agenda_conv').delete().eq('dono', uid).eq('ev_id', evId); if (email) q = q.eq('para_email', String(email).toLowerCase()); const { error } = await q; if (error) throw error; },
     async responder(id, resp) { await pronto; const { error } = await sb.rpc('agenda_responder', { id_conv: id, resp }); if (error) throw error; },
     ouvir(cb) { pronto.then(() => { try { sb.channel('agenda').on('postgres_changes', { event: '*', schema: 'public', table: 'agenda_conv' }, () => cb()).subscribe(); } catch (e) {} }); }
+  };
+  // Objetivo do primeiro acesso: contagens anônimas (tabela objetivos, supabase-objetivos.sql); só o admin lê o total
+  window.__siteObjetivos = {
+    async enviar(r) { await pronto; const { error } = await sb.from('objetivos').insert({ opcoes: (r.opcoes || []).slice(0, 12), outro: String(r.outro || '').slice(0, 60) || null, mes: String(r.mes || new Date().toISOString().slice(0, 7)) }); if (error) throw error; },
+    async listar() { await pronto; const { data, error } = await sb.rpc('admin_objetivos'); if (error) throw error; return data || []; }
   };
   // Sugestões: caixa no rodapé do menu; qualquer conta envia, só o admin lê (tabela sugestoes, supabase-sugestoes.sql)
   window.__siteSugestoes = {
@@ -18064,6 +18097,7 @@ const INFO_SEC = {
   'viagcmp:Premissas': 'Spread e IOF entram na conversão de tudo o que é pago lá fora. A inflação lá fora corrige hospedagem e dia a dia até a data da viagem; passagem e lugares no Brasil usam o IPCA do Meu plano.',
   'orcamento:Itens dos módulos': 'O que os módulos planejam e já está no Meu plano: compras e bens, viagens, filhos, negócios, trocas de emprego, stock options e os eventos do próprio plano, com quando e quanto. O que entra ou sai você decide na Simulação. Item com aviso amarelo não entra na conta até você preencher o que falta.',
   'modulos:Escolher módulos': 'Quais módulos aparecem para você. O administrador decide quais estão disponíveis; aqui você escolhe, entre eles, o que quer ver. Desligar não apaga nada.',
+  'config:O que as pessoas querem': 'Só o administrador vê. Quantas pessoas marcaram cada opção na pergunta "O que você quer organizar aqui?" e os temas que escreveram. Nada identifica quem respondeu.',
   'config:Módulos': 'Só o administrador vê. Define quais módulos ficam disponíveis para todas as pessoas que usam o painel.',
   'global:Projeção': 'Quanto você terá ao longo do tempo. Tracejado: o plano do 01. Meu plano. Linhas cheias: cada cenário do 07, partindo do último checkpoint, com renda, gastos, parcelas e rendimento reinvestido todo mês. Pontos vermelhos: checkpoints reais. Os botões mudam o período.',
   'global:Mês a mês': 'A projeção do cenário em destaque mês por mês: ganhos (receita líquida e rendimento) menos gastos e parcelas. O resultado é quanto os investimentos variam no mês. Clique nos grupos para abrir os detalhes.',
@@ -22305,6 +22339,38 @@ html .sug-adm .btn.ghost[aria-pressed="true"], html[data-lb] .sug-adm .btn.ghost
 .sug-dlg .btn.ghost[data-sugdel] { color: var(--bad, #c0392b); }
 </style>
 <script>
+/* Pergunta de objetivo (01/12/2026): contagens anônimas do que as pessoas querem organizar.
+   Site: tabela objetivos (window.__siteObjetivos, supabase-objetivos.sql). Painel do Claude: db objetivos/<id> no prefixo da conta.
+   Só opções, o tema escrito (até 60 letras) e o mês. Sem nome, e-mail ou valores. A simulação de primeiro acesso não conta. */
+async function objEnviar(obj, outro) {
+  if (typeof JOR_SIM !== 'undefined' && JOR_SIM) return;
+  const r = { opcoes: (obj || []).map(String).filter(k => /^[a-z]{2,8}$/.test(k)).slice(0, 12), outro: String(outro || '').replace(/\s+/g, ' ').trim().slice(0, 60), mes: new Date().toISOString().slice(0, 7) };
+  if (!r.opcoes.length && !r.outro) return;
+  try { if (window.__siteObjetivos) await window.__siteObjetivos.enviar(r); else if (db) await pdoc('objetivos/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7)).set(r); } catch (e) { console.error(e); }
+}
+async function objListar() {
+  if (window.__siteObjetivos) return await window.__siteObjetivos.listar();
+  if (!db) return [];
+  const L = []; const lr = async b => { try { const sn = await db.collection(b + 'objetivos').get(); sn.docs.forEach(d => L.push(clone(d.data()))); } catch (e) {} };
+  await lr(''); try { const ps = await db.collection('perfis').get(); for (const p of ps.docs) await lr('perfis/' + p.id + '/'); } catch (e) {}
+  return L;
+}
+function renderCfgObj() {
+  const box = $('cfg-obj'); if (!box) return; box.hidden = !ehAdmin(); if (box.hidden) return;
+  const el = $('cfg-obj-res'); el.innerHTML = '<p class="hint">Carregando…</p>';
+  objListar().then(L => {
+    L = (L || []).filter(x => x && (Array.isArray(x.opcoes) || x.outro)); const n = L.length;
+    if (!n) { el.innerHTML = '<p class="hint">Ninguém respondeu ainda. As respostas chegam quando alguém termina a configuração inicial.</p>'; return; }
+    const O = window.OBJ_OPC || [], ex = k => !!MODS.find(m => !m.breve && m.id === ({ gastos: 'fin', inv: 'fin', bens: 'trab' }[k] || k));
+    const cont = O.map(([k, t]) => [k, t, L.filter(x => (x.opcoes || []).includes(k)).length]).sort((a, b) => b[2] - a[2]);
+    const out = L.filter(x => x.outro).map(x => x.outro);
+    el.innerHTML = `<p class="sub">${n} ${n === 1 ? 'pessoa respondeu' : 'pessoas responderam'}. Ninguém é identificado.</p>
+      <div class="obj-bar">${cont.map(([k, t, c]) => `<div class="obj-l"><span>${esc(t)}</span><div class="obj-b"><i class="${ex(k) ? '' : 'nv'}" style="width:${(c / n * 100).toFixed(0)}%"></i></div><span>${c} · ${Math.round(c / n * 100)}%</span></div>`).join('')}</div>
+      <p class="obj-leg"><i></i>módulo que já existe <i class="nv"></i>ainda não existe</p>
+      ${out.length ? `<details class="obj-out"><summary>Outros temas escritos (${out.length})</summary><ul>${out.slice(-100).reverse().map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>` : ''}`;
+  }).catch(e => { el.innerHTML = `<p class="hint">Não consegui carregar: ${esc(e && (e.message || e.code) || e)}${window.__SITE ? ' (o banco precisa da tabela objetivos; veja supabase-objetivos.sql)' : ''}</p>`; });
+}
+{ const o = showTab; showTab = function (t) { const r = o.apply(this, arguments); try { if ((typeof tab !== 'undefined' ? tab : t) === 'config') renderCfgObj(); } catch (e) { console.error(e); } return r; }; }
 /* v362: caixa de sugestões. A pessoa escolhe o módulo e escreve; só o administrador lê.
    Site: tabela sugestoes no Supabase (window.__siteSugestoes). Painel do Claude: db sugestoes/<id> (o dono lista). */
 (function () {
@@ -22974,7 +23040,7 @@ html .sug-adm .btn.ghost[aria-pressed="true"], html[data-lb] .sug-adm .btn.ghost
   const fmtIn = el => { const v = num(el.value); el.value = /\d/.test(el.value) ? v.toLocaleString('pt-BR') : ''; };   // 0 digitado fica 0 (não vira em branco)
   const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const T = (f, d) => { try { return f(); } catch (e) { return d; } };
-  const novoD = () => ({ nome: '', nasc: '', pl: null, soma: null, perfil: '', regime: '', tipo: '', lucro: 0, ben: {}, semBen: false, prev: { eu: 0, emp: 'igual', empPct: 0 }, reg: { ess: 50, est: 30, inv: 20 }, bruto: 0, custos: 0, mesReal: null, mesFech: 0, depois: '' });
+  const novoD = () => ({ nome: '', nasc: '', pl: null, soma: null, perfil: '', regime: '', tipo: '', lucro: 0, ben: {}, semBen: false, prev: { eu: 0, emp: 'igual', empPct: 0 }, reg: { ess: 50, est: 30, inv: 20 }, bruto: 0, custos: 0, mesReal: null, mesFech: 0, depois: '', obj: [], objOutro: '' });
 
   /* ---- cálculos aproximados (o Meu plano refaz com as regras completas depois) ---- */
   function inss(b) { const f = [[1518, .075], [2793.88, .09], [4190.83, .12], [8157.41, .14]]; let r = 0, a = 0; for (const [t, p] of f) { if (b > a) { r += (Math.min(b, t) - a) * p; a = t; } } return r; }
@@ -23043,14 +23109,32 @@ html .sug-adm .btn.ghost[aria-pressed="true"], html[data-lb] .sug-adm .btn.ghost
     ano > 600000 ? `Com cerca de ${brl(ano)} por ano, entra o IR mínimo anual (até 10%), acertado na declaração. O que já foi retido conta.` : '', 'Cálculo aproximado.'].filter(Boolean).join(' ');
   const D_falta = () => D.regime === 'pj' && D.tipo === 'mei' && D.bruto > 6750 ? 'Acima do limite do MEI. Volte e escolha outro tipo.' : 'Digite o valor para continuar';
 
+  // pergunta de objetivo: cada opção liga um módulo (edu e ir ainda não existem: só medem o interesse)
+  const OBJ_OPC = [['gastos', 'Gastos do mês', 'Quanto entra e quanto sai'], ['inv', 'Investimentos', 'Carteira e quanto rende'],
+    ['bens', 'Carro, imóvel, financiamento', 'Planejar compras grandes'], ['carr', 'Carreira e salário', 'CLT, PJ, stock options'],
+    ['viag', 'Viagens', 'Onde ir e quanto custa'], ['fam', 'Família e filhos', 'Custos de cada fase'],
+    ['neg', 'Um negócio próprio', 'Abrir ou acompanhar'], ['indep', 'Parar de trabalhar', 'Quando dá para viver de renda'],
+    ['agen', 'Contas e compromissos', 'Agenda e lembretes'], ['preco', 'Preço de algo que quero', 'Avisar quando baixar'],
+    ['edu', 'Educação', 'Cursos e escola dos filhos', 'em breve'], ['ir', 'Imposto de renda', 'Declaração e restituição', 'ideia']];
+  const OBJ_MOD = { gastos: 'fin', inv: 'fin', bens: 'trab', carr: 'carr', viag: 'viag', fam: 'fam', neg: 'neg', indep: 'indep', agen: 'agen', preco: 'preco' };
+  window.OBJ_OPC = OBJ_OPC;
   /* ---- telas ---- */
   const S = [
     { id: 'oi', render() { return `<div class="hero fade">${WM}
       <h1>${refazer ? 'Refazer a configuração inicial' : 'Vamos montar o seu painel'}</h1>
-      <p class="lead">${refazer ? 'As mesmas perguntas do primeiro acesso, já com as suas respostas. Mude o que quiser.' : 'São 8 perguntas rápidas (9 se você tiver empresa). Leva uns 3 minutos e o app já fica configurado para você.'}</p>
-      <div class="passos"><div>Sobre você<small>Nome e data de nascimento</small></div><div>Seu dinheiro hoje<small>Patrimônio e perfil de investimento</small></div><div>Seu mês<small>Como você recebe, quanto ganha e quanto gasta</small></div></div>
+      <p class="lead">${refazer ? 'As mesmas perguntas do primeiro acesso, já com as suas respostas. Mude o que quiser.' : 'São 9 perguntas rápidas (10 se você tiver empresa). Leva uns 3 minutos e o app já fica configurado para você.'}</p>
+      <div class="passos"><div>Sobre você<small>O que quer organizar, nome e data de nascimento</small></div><div>Seu dinheiro hoje<small>Patrimônio e perfil de investimento</small></div><div>Seu mês<small>Como você recebe, quanto ganha e quanto gasta</small></div></div>
       ${refazer ? `<div class="aviso">No fim, as respostas trocam o patrimônio, o salário e os custos do <b>Meu plano</b>. Para sair sem mudar nada, use "Sair sem salvar".</div>` : `<div class="por">${ICO_I}<span>Dá para mudar tudo depois, em Configurações. Se sair no meio, você continua de onde parou.</span></div>`}</div>`; },
       cta: 'Começar' },
+    { id: 'obj', sec: 1, render() { const v = D.obj || [];
+      return `<h1>O que você quer organizar aqui?</h1>
+      <p class="lead">Marque quantos quiser. Depois da parte financeira, o app abre com esses módulos. Os outros você liga quando quiser, em Escolher módulos.</p>
+      <div class="objs" role="group" aria-label="O que você quer organizar">${OBJ_OPC.map(([k, t, d, tag]) => `<button type="button" class="obj" data-obj="${k}" aria-pressed="${v.includes(k)}">${t}<small>${d}</small>${tag ? `<span class="nv">${tag}</span>` : ''}</button>`).join('')}</div>
+      <input class="inp obj-out" id="i_objout" maxlength="60" placeholder="Outro tema? Escreva aqui (opcional)" value="${E(D.objOutro)}" aria-label="Outro tema (opcional)">
+      <p class="obj-nota">Guardamos só quais opções foram marcadas e o tema que você escrever, sem nome nem valores, para decidir os próximos módulos.</p>`; },
+      bind() { qa('[data-obj]').forEach(b => b.onclick = () => { const k = b.dataset.obj, v = D.obj || (D.obj = []), i = v.indexOf(k); if (i < 0) v.push(k); else v.splice(i, 1); b.setAttribute('aria-pressed', String(i < 0)); upd(); guarda(); });
+        q('#i_objout').oninput = e => { D.objOutro = e.target.value.replace(/\s+/g, ' ').trimStart().slice(0, 60); upd(); }; },
+      ok: () => (D.obj || []).length > 0 || String(D.objOutro || '').trim().length >= 3, falta: 'Marque pelo menos uma opção' },
     { id: 'nome', sec: 1, render() { return `<div class="field"><label for="i_nome"><h1>Como você quer ser chamado?</h1></label>
       <input class="inp" id="i_nome" autocomplete="given-name" placeholder="Seu primeiro nome" value="${E(D.nome)}" maxlength="30"></div>`; },
       bind() { q('#i_nome').oninput = e => { D.nome = e.target.value.trim(); upd(); }; }, ok: () => D.nome.length >= 2, falta: 'Digite seu nome para continuar' },
@@ -23282,7 +23366,14 @@ html .sug-adm .btn.ghost[aria-pressed="true"], html[data-lb] .sug-adm .btn.ghost
     const cs = catsEditaveis(), est = D.mesReal || distrib(D.custos); cs.forEach(c => { c.orc = Math.max(0, Math.round(+est[c.nome] || 0)); });
     st.onb = { feito: true, quando: new Date().toISOString(), passo: '', resp: JSON.parse(JSON.stringify(D)), liq: Math.round(L.liq), mods: (st.onb && st.onb.mods) || {} };
     st.jornada = 'feita';
+    // objetivo: no primeiro acesso, só os módulos escolhidos ficam ligados; refazer só liga, nunca desliga
+    T(() => { if (!st.app || typeof st.app !== 'object') st.app = {}; const esc = new Set((D.obj || []).map(k => OBJ_MOD[k]).filter(Boolean)), off = Array.isArray(st.app.off) ? st.app.off : [];
+      if ((D.obj || []).length || String(D.objOutro || '').trim()) {
+        st.app.off = refazer ? off.filter(id => !esc.has(id)) : MODS.filter(m => !m.fixo && !m.breve && !esc.has(m.id)).map(m => m.id);
+        st.app.objetivos = { obj: (D.obj || []).slice(0, 12), quando: new Date().toISOString().slice(0, 10) }; } });
+    if (!refazer) T(() => objEnviar(D.obj || [], D.objOutro || ''));
     save();
+    T(() => { aplicarMod(); });
   }
 
   /* ---- abrir e fechar ---- */
