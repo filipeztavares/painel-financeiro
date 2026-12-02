@@ -2924,7 +2924,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 419</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 420</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -5800,7 +5800,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 322;
+  const SITE_V = 323;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -23810,7 +23810,33 @@ function renderCfgObj() {
     const pts = v.map((x, i) => x == null ? null : `${(i / (v.length - 1) * (w - 8) + 4).toFixed(1)},${(h - 6 - (x - mn) / r * (h - 14)).toFixed(1)}`).filter(Boolean).join(' ');
     return `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="Linha do plano até o fim"><polyline points="${pts}" fill="none" stroke="#7FA6E0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`; }
 
+  // v420: Início do Novo C no formato do protótipo (Branding, 02/12)
+  function bigCent(v) { const n = Math.abs(+v || 0), i = Math.trunc(n), c = Math.round((n - i) * 100) % 100;
+    return `${v < 0 ? '−' : ''}R$ ${i.toLocaleString('pt-BR')}<small>,${String(c).padStart(2, '0')}</small>`; }
+  const ICA = { mais: '<path d="M12 5v14M5 12h14"/>', imp: '<path d="M12 3v12M7 10l5 5 5-5M4 19h16"/>', ck: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>' };
+  const PINO = '<svg class="pino" width="18" height="24" viewBox="0 0 20 26" aria-hidden="true"><circle cx="10" cy="7" r="6" fill="#F0A46B" stroke="#0E1A2B" stroke-width="1.6"/><path d="M4 24l3-10h6l3 10z" fill="#F0A46B" stroke="#0E1A2B" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  function telaInicioC() {
+    const J = dJogo(), P = dPatr(), p = dPlano(), nome = T(() => (document.getElementById('side-quem') || {}).textContent.trim(), '') || '';
+    const h = new Date().getHours(), oi = h < 5 ? 'Boa noite' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+    const L = J ? [...(J.L.semana || []), ...(J.L.mes || [])].slice(0, 6) : [], nOk = L.filter(x => x.ok).length, at = L.findIndex(x => !x.ok), prox = at >= 0 ? L[at] : null;
+    const mods = T(() => MODS.filter(visivel), []);
+    const act = (cls, ic, rot, attrs) => `<button type="button" class="c-act" ${attrs}><span class="c${cls}">${ico(ic)}</span>${rot}</button>`;
+    const pn = nome.split(' ')[0];
+    return `<div class="c-ini"><span class="c-ini-hi"><span class="c-ini-av" aria-hidden="true">${E((pn || 'V').charAt(0).toUpperCase())}</span>${oi}${pn ? ', ' + E(pn) : ''}${J ? ' · Nível ' + J.d.nivel : ''}</span><h2 class="c-ini-tt">Seu tabuleiro</h2>
+      <span class="c-ini-lbl">Patrimônio hoje</span>
+      ${P && P.tem ? `<a href="#" class="c-ini-big" data-cel="tab:patrimonio">${bigCent(P.pl)}</a>${p && p.rend > 0 ? `<span class="c-ini-chip">▲ ${fmx(p.rend)} por mês rendendo</span>` : ''}`
+        : `<span class="c-ini-big">–</span><a href="#" class="c-ini-chip n" data-cel="foco:carteira|Cadastrar aplicação">Cadastre a carteira para ver o total ›</a>`}
+      <div class="c-acts">${act(' on', ICA.mais, 'Lançar gasto', 'data-cel="foco:gastos|Lançar e importar" data-celpop="ac-novo-gasto"')}${act('', ICA.imp, 'Importar fatura', 'data-cel="foco:gastos|Lançar e importar"')}${act('', ICA.ck, 'Checkpoint', 'data-cel="foco:global|Checkpoint do mês"')}${act(' dd', DADO, 'Simular', 'data-cel="mod:simu"')}</div>
+      ${L.length ? `<div class="c-card c-jog"><div class="h"><b>Sua jogada da semana</b><span class="s">${nOk} de ${L.length} passos concluídos</span></div>
+        <div class="c-trilha" aria-hidden="true">${L.map((x, i) => `<span class="casa${x.ok ? ' ok' : i === at ? ' at' : ''}">${i + 1}${i === at ? PINO : ''}</span>`).join('')}</div>
+        ${prox ? `<span class="s">Próxima: ${E(prox.t)}</span>${prox.ir ? `<button type="button" class="c-btn p" data-cel="${E(alvo(prox.ir[0], prox.ir[1]))}">Jogar agora ›</button>` : ''}` : '<span class="s">Tudo feito por aqui. Novos passos na segunda.</span>'}</div>` : ''}
+      <div class="c-gt c-gt-l"><span>Seus módulos</span><a href="#" data-cel="full:modulos">ver todos</a></div>
+      <div class="c-tiles">${mods.filter(m => m.id !== 'uso').concat(mods.filter(m => m.id === 'uso')).map(m => m.breve
+        ? `<div class="c-tile breve" style="--mc:${m.corNav}" aria-disabled="true"><span class="ic">${T(() => MOD_SVG[m.id], '')}</span><b>${E(m.nome)}</b><span>Em breve</span></div>`
+        : `<button type="button" class="c-tile" style="--mc:${m.corNav}" data-cel="mod:${m.id}"><span class="ic">${T(() => MOD_SVG[m.id], '')}</span><b>${E(m.nome)}</b><span>${T(() => modResumo(m), '')}</span></button>`).join('')}</div></div>`;
+  }
   function telaInicio() {
+    if (celC()) return telaInicioC();
     const J = dJogo(), P = dPatr(), G = dGastos(), Ii = dInd(), nome = T(() => (document.getElementById('side-quem') || {}).textContent.trim(), '') || '';
     const prox = J ? [...(J.L.semana || []), ...(J.L.mes || [])].find(x => !x.ok && x.ir) : null;
     const mods = T(() => MODS.filter(visivel), []);
@@ -23971,7 +23997,7 @@ function renderCfgObj() {
     if (b.dataset.cellemb) { const c = b.dataset.cellemb; if (c === 'abre') lembAberto = !lembAberto; else if (c === 'depois') lembAberto = false; else if (c === 'fecha') { lsS(KLEMB, JSON.stringify({ dia: hojeISO(), ids: lembFech().concat(lembretes().map(a => a.id)).slice(-300) })); lembAberto = false; } pintaLemb(); return; }
     if (b.dataset.celconta != null) { const cs = [...document.querySelectorAll('.side-foot .lg-acoes .lg-link, .side-foot .lg-link')].filter((a, i, arr) => arr.indexOf(a) === i); const a = cs[+b.dataset.celconta]; if (a) a.click(); return; }
     if (b.hasAttribute('data-celoff')) { lsS(KOFF, 'off'); aplicar(); window.scrollTo(0, 0); return; }
-    if (b.dataset.cel) ir(b.dataset.cel);
+    if (b.dataset.cel) { ir(b.dataset.cel); if (b.dataset.celpop) setTimeout(() => T(() => document.getElementById(b.dataset.celpop).click()), 150); }
   });
 
   // mudanças de aba feitas pelo próprio painel (depois de salvar, importar etc.)
@@ -24776,6 +24802,41 @@ function renderCfgObj() {
   document.addEventListener('drop', e => { if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) lendo(alvo(e.target)); }, true);
 })();
 </script>
+<style id="lb-c-ini">
+/* v420 · Início do Novo C (protótipo) */
+html[data-lb="c"] .c-ini{display:flex;flex-direction:column}
+html[data-lb="c"] .c-ini-hi{font:600 13px var(--f-ui);color:var(--muted);display:flex;align-items:center;gap:8px}
+html[data-lb="c"] .c-ini-av{width:26px;height:26px;border-radius:50%;border:var(--traco);background:var(--cobre);color:#0E1A2B;display:grid;place-items:center;font:800 12px var(--f-ui);flex:none}
+html[data-lb="c"] .c-ini-tt{font:800 28px var(--f-head);letter-spacing:-.03em;margin:4px 0 16px;color:var(--ink)}
+html[data-lb="c"] .c-ini-lbl{font:700 12px var(--f-ui);color:var(--muted)}
+html[data-lb="c"] #cel-view .c-ini-big{font:800 40px var(--f-head);letter-spacing:-.03em;line-height:1.05;margin-top:4px;font-variant-numeric:tabular-nums;color:var(--ink);text-decoration:none}
+html[data-lb="c"] .c-ini-big small{font-size:20px;letter-spacing:0}
+html[data-lb="c"] .c-ini-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:4px;margin-top:8px;font:700 12px var(--f-ui);padding:4px 12px;border-radius:999px;border:1.6px solid var(--tinta);background:var(--good-soft);color:var(--good);text-decoration:none;font-variant-numeric:tabular-nums}
+html[data-lb="c"] .c-ini-chip.n{background:var(--papel);color:var(--ink)}
+html[data-lb="c"] .c-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0}
+html[data-lb="c"] .c-act{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:8px;font:700 12px var(--f-ui);color:var(--ink);text-align:center;cursor:pointer;line-height:1.2}
+html[data-lb="c"] .c-act .c{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:var(--traco);background:var(--papel);box-shadow:var(--sombra-pc);color:var(--ink);transition:transform .08s,box-shadow .08s}
+html[data-lb="c"] .c-act .c svg{width:22px;height:22px}
+html[data-lb="c"] .c-act .c.on{background:var(--cobre);color:#0E1A2B}
+html[data-lb="c"] .c-act:active .c{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--tinta)}
+html[data-lb="c"] .c-act:focus-visible .c{outline:2px solid var(--cobre);outline-offset:3px}
+html[data-lb="c"] .c-jog{display:flex;flex-direction:column;gap:12px;margin-bottom:8px;padding:16px}
+html[data-lb="c"] .c-jog .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+html[data-lb="c"] .c-jog .h b{font:800 16px var(--f-head);letter-spacing:-.01em}
+html[data-lb="c"] .c-jog .s{font:600 12px var(--f-ui);color:var(--muted)}
+html[data-lb="c"] .c-jog .c-btn{align-self:stretch;margin:0}
+html[data-lb="c"] .c-trilha{display:flex;gap:4px;padding-top:12px}
+html[data-lb="c"] .c-trilha .casa{flex:1;height:32px;border:var(--traco);border-radius:8px;background:var(--papel);display:grid;place-items:center;font:800 12px var(--f-ui);color:var(--ink);position:relative;font-variant-numeric:tabular-nums}
+html[data-lb="c"] .c-trilha .casa.ok{background:var(--cobre);color:#0E1A2B}
+html[data-lb="c"] .c-trilha .casa.at{background:var(--tinta);color:var(--bg)}
+html[data-lb="c"] .c-trilha .pino{position:absolute;top:-20px;left:50%;transform:translateX(-50%)}
+html[data-lb="c"] .c-gt-l{display:flex;justify-content:space-between;align-items:baseline}
+html[data-lb="c"] .c-gt-l a{font:700 13px var(--f-ui);color:var(--accent);text-transform:none;letter-spacing:0;text-decoration:none}
+html[data-lb="c"] .c-ini .c-tiles{padding-bottom:72px}
+html[data-lb="c"] #cel-view .c-tile span b{padding-right:0!important}
+html[data-lb="c"][data-theme="dark"] #cel-view .c-jog .c-btn.p{background:var(--cobre);border-color:var(--cobre);color:#0E1A2B;box-shadow:2px 2px 0 var(--tinta)}
+@media (prefers-color-scheme: dark){ html[data-lb="c"]:not([data-theme="light"]) #cel-view .c-jog .c-btn.p{background:var(--cobre);border-color:var(--cobre);color:#0E1A2B;box-shadow:2px 2px 0 var(--tinta)} }
+</style>
 <style id="lb-c-css">
 /* ===== Novo C · Desenhado (Tabuleiro desenhado, skills lifeboard-marca + lifeboard-layout v1). Ativo só com html[data-lb="c"] ===== */
 html[data-lb="c"]{
