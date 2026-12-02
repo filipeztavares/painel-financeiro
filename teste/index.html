@@ -2924,7 +2924,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 420</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 421</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -5800,7 +5800,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 323;
+  const SITE_V = 324;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -25102,6 +25102,251 @@ html[data-lb="c"] #cel-top .cb[aria-current]{background:var(--cobre);color:#0E1A
   const orig = showTab;
   showTab = function () { const r = orig.apply(this, arguments); try { agenda(); } catch (e) {} return r; };
   agenda();
+})();
+</script>
+<style id="lb-c-l2css">
+/* v421 · Lote 2: barra de atalhos e folhas (Novo C, celular) */
+#lb-acao,#lbf-w,#lbf-toast{display:none}
+html[data-lb="c"].cel.lb-acao-on #lb-acao{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;left:14px;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:899;background:var(--tinta);border:var(--traco);border-radius:14px;box-shadow:3px 3px 0 var(--cobre-esc);overflow:hidden;font-family:var(--f-ui)}
+#lb-acao button{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;padding:8px 4px;color:#F7F3EC;font:700 12px var(--f-ui);cursor:pointer;text-align:center;transition:transform .08s}
+#lb-acao button+button{border-left:1px solid rgba(255,255,255,.15)}
+#lb-acao button:active{transform:translateY(2px)}
+#lb-acao button:focus-visible{outline:2px solid var(--cobre);outline-offset:-4px;border-radius:12px}
+html[data-lb="c"][data-theme="dark"] #lb-acao{background:var(--cobre);border-color:var(--cobre);box-shadow:3px 3px 0 #0E1A2B}
+html[data-lb="c"][data-theme="dark"] #lb-acao button{color:#0E1A2B}
+html[data-lb="c"][data-theme="dark"] #lb-acao button+button{border-left-color:rgba(14,26,43,.2)}
+@media (prefers-color-scheme: dark){ html[data-lb="c"]:not([data-theme="light"]) #lb-acao{background:var(--cobre);border-color:var(--cobre);box-shadow:3px 3px 0 #0E1A2B} html[data-lb="c"]:not([data-theme="light"]) #lb-acao button{color:#0E1A2B} html[data-lb="c"]:not([data-theme="light"]) #lb-acao button+button{border-left-color:rgba(14,26,43,.2)} }
+html[data-lb="c"].cel.lb-acao-on .main>.wrap{padding-bottom:190px!important}
+html[data-lb="c"].cel.lb-acao-on #cel-lemb{bottom:calc(148px + env(safe-area-inset-bottom))}
+/* folha */
+html[data-lb="c"] #lbf-w{display:block;position:fixed;inset:0;z-index:1200}
+#lbf-w .lbf-veu{position:absolute;inset:0;background:rgba(14,26,43,.55);opacity:0;transition:opacity .2s}
+#lbf-w.on .lbf-veu{opacity:1}
+#lbf{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--papel);color:var(--ink);border:var(--traco);border-bottom:0;border-radius:22px 22px 0 0;padding:12px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:16px;transform:translateY(100%);transition:transform .22s ease-out;font-family:var(--f-ui)}
+#lbf-w.on #lbf{transform:none}
+@media (min-width:701px){#lbf{left:50%;right:auto;width:420px;margin-left:-210px}}
+#lbf .alca{width:40px;height:4px;border-radius:4px;background:var(--tr-fraco);align-self:center}
+#lbf h3{font:800 20px var(--f-head);letter-spacing:-.01em;margin:0}
+#lbf .lbf-cs{display:flex;flex-direction:column;gap:16px}
+#lbf .lbf-c{display:flex;flex-direction:column;gap:8px}
+#lbf .lbf-l{font:700 12px var(--f-ui);color:var(--muted)}
+#lbf .lbf-in{height:44px;border:var(--traco);border-radius:12px;padding:0 12px;font:500 16px var(--f-ui);background:var(--field);color:var(--ink);width:100%;box-sizing:border-box}
+#lbf .lbf-step{display:flex;align-items:center;gap:12px}
+#lbf .lbf-step .sb{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:50%;border:var(--traco);background:var(--papel);box-shadow:2px 2px 0 var(--tinta);display:grid;place-items:center;color:var(--ink);cursor:pointer;flex:none}
+#lbf .lbf-step .sb:active{transform:translate(2px,2px);box-shadow:none}
+#lbf .lbf-step .sb:focus-visible{outline:2px solid var(--cobre);outline-offset:2px}
+#lbf .lbf-big{flex:1;display:flex;align-items:baseline;justify-content:center;gap:6px;min-width:0;border-bottom:1.6px dashed var(--tr-fraco);padding-bottom:4px}
+#lbf .lbf-big:focus-within{border-bottom-color:var(--cobre)}
+#lbf .lbf-big small{font:800 16px var(--f-head);color:var(--muted)}
+#lbf .lbf-big input{all:unset;box-sizing:content-box;max-width:100%;min-width:0;text-align:center;font:800 34px var(--f-head);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--ink)}
+#lbf .lbf-chips{display:flex;flex-wrap:wrap;gap:8px}
+#lbf .ch{all:unset;box-sizing:border-box;padding:8px 14px;min-height:36px;border-radius:999px;border:var(--traco);background:var(--papel);color:var(--ink);font:700 13px var(--f-ui);cursor:pointer}
+#lbf .ch[aria-pressed="true"]{background:var(--tinta);color:var(--bg)}
+#lbf .ch:focus-visible{outline:2px solid var(--cobre);outline-offset:2px}
+#lbf .lbf-msg{margin:0;font:600 13px var(--f-ui);color:var(--neg,#B4462B);min-height:0}
+#lbf .lbf-msg:empty{display:none}
+#lbf .lbf-mais{all:unset;align-self:flex-start;font:700 13px var(--f-ui);color:var(--accent);cursor:pointer}
+#lbf .lbf-ok{all:unset;box-sizing:border-box;text-align:center;min-height:48px;padding:12px;border-radius:999px;background:var(--tinta);color:var(--bg);border:var(--traco);box-shadow:3px 3px 0 var(--cobre-esc);font:800 14px var(--f-ui);cursor:pointer}
+#lbf .lbf-ok:active{transform:translate(2px,2px);box-shadow:none}
+#lbf .lbf-x{all:unset;align-self:center;font:600 13px var(--f-ui);color:var(--muted);cursor:pointer;padding:4px 8px}
+#lbf button:focus-visible{outline:2px solid var(--cobre);outline-offset:2px}
+html[data-lb="c"][data-theme="dark"] #lbf .lbf-ok{background:var(--cobre);color:#0E1A2B;border-color:var(--cobre);box-shadow:3px 3px 0 #0E1A2B}
+@media (prefers-color-scheme: dark){ html[data-lb="c"]:not([data-theme="light"]) #lbf .lbf-ok{background:var(--cobre);color:#0E1A2B;border-color:var(--cobre);box-shadow:3px 3px 0 #0E1A2B} }
+/* toast */
+html[data-lb="c"] #lbf-toast{display:flex;position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:1300;align-items:center;gap:12px;background:var(--tinta);color:var(--bg);border-radius:999px;padding:10px 16px;font:700 13px var(--f-ui);box-shadow:3px 3px 0 var(--cobre-esc);transition:opacity .2s,transform .2s;white-space:nowrap}
+html[data-lb="c"] #lbf-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#lbf-toast button{all:unset;color:var(--cobre);font:800 13px var(--f-ui);cursor:pointer;text-decoration:underline}
+html[data-lb="c"][data-theme="dark"] #lbf-toast button{color:#A8582A}
+@media (prefers-color-scheme: dark){ html[data-lb="c"]:not([data-theme="light"]) #lbf-toast button{color:#A8582A} }
+</style>
+<script id="lb-c-l2js">
+/* v421 · Lote 2 do protótipo (só Novo C, celular): barra de atalhos nos módulos e folhas curtas.
+   Fonte: painel/diretoria/prototipo/lote2.js (spec do Branding: marca/layout-2026-12/lote2-folhas.md) */
+(function () {
+  if (window.lbFolha) return;
+  const root = document.documentElement, $ = id => document.getElementById(id);
+  const on = () => root.getAttribute('data-lb') === 'c' && root.classList.contains('cel');
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const T = (f, d) => { try { const r = f(); return r === undefined ? d : r; } catch (e) { return d; } };
+  const ic = p => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const IC = { mais: '<path d="M12 5v14M5 12h14"/>', imp: '<path d="M12 3v12M7 10l5 5 5-5M4 19h16"/>', fech: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M9 15l2 2 4-4"/>',
+    cmp: '<path d="M7 4v16M17 4v16M3 8h8M13 16h8"/>', dado: '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r=".9" fill="currentColor"/><circle cx="15" cy="15" r=".9" fill="currentColor"/><circle cx="12" cy="12" r=".9" fill="currentColor"/>',
+    rot: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/>', cal: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>' };
+  const ir = v => T(() => window.celLayout.ir(v));
+  const hoje = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  const somaDias = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+  const num = v => (+v || 0).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+  const lerNum = s => { const t = String(s || '').replace(/[^\d,.-]/g, ''); const n = parseFloat(t.includes(',') ? t.replace(/\./g, '').replace(',', '.') : t); return isFinite(n) ? n : 0; };
+
+  // ---------- toast com Desfazer ----------
+  let tTm = null;
+  function toast(msg, desfazer) {
+    let t = $('lbf-toast'); if (!t) { t = document.createElement('div'); t.id = 'lbf-toast'; t.setAttribute('role', 'status'); document.body.append(t); }
+    t.innerHTML = `<span>${esc(msg)}</span>${desfazer ? '<button type="button">Desfazer</button>' : ''}`; t.classList.add('on');
+    if (desfazer) t.querySelector('button').onclick = () => { T(desfazer); t.classList.remove('on'); };
+    clearTimeout(tTm); tTm = setTimeout(() => t.classList.remove('on'), 5000);
+  }
+
+  const larg = t => Math.max(1.6, String(t).length * .62 + .4).toFixed(2) + 'em';
+  // ---------- folha ----------
+  // def = { tit, campos:[{k, tipo:'step'|'chips'|'texto'|'mes', rot, ops:[[v,rotulo]], val, passo, pre, se:vals=>bool}], bot, salvar(vals), mais(vals) }
+  let F = null, foco0 = null;
+  function campoH(c, v) {
+    if (c.se && !c.se(v)) return '';
+    const id = 'lbf-' + c.k;
+    if (c.tipo === 'step') return `<div class="lbf-c"><span class="lbf-l" id="${id}-l">${esc(c.rot)}</span><div class="lbf-step"><button type="button" class="sb" data-lbfs="${c.k}" data-d="-1" aria-label="Menos">${ic('<path d="M5 12h14"/>')}</button>
+      <div class="lbf-big">${c.pre ? `<small>${esc(c.pre(v))}</small>` : ''}<input id="${id}" inputmode="decimal" aria-labelledby="${id}-l" value="${esc(num(v[c.k]))}" style="width:${larg(num(v[c.k]))}" data-lbfk="${c.k}"></div><button type="button" class="sb" data-lbfs="${c.k}" data-d="1" aria-label="Mais">${ic(IC.mais)}</button></div></div>`;
+    if (c.tipo === 'chips') return `<div class="lbf-c" role="group" aria-labelledby="${id}-l"><span class="lbf-l" id="${id}-l">${esc(c.rot)}</span><div class="lbf-chips">${c.ops.map(([o, r]) => `<button type="button" class="ch" data-lbfc="${c.k}" data-v="${esc(o)}" aria-pressed="${v[c.k] === o}">${esc(r)}</button>`).join('')}</div>
+      ${c.extra && c.extra(v) ? c.extra(v) : ''}</div>`;
+    if (c.tipo === 'mes') { const MS = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'], ops = [];
+      for (let i = HOJE_IDX; i <= HOJE_IDX + 36; i++) { const k = mKey(i); ops.push(`<option value="${k}"${k === v[c.k] ? ' selected' : ''}>${MS[+k.slice(5) - 1]}/${k.slice(2, 4)}</option>`); }
+      return `<label class="lbf-c"><span class="lbf-l">${esc(c.rot)}</span><select class="lbf-in" data-lbfk="${c.k}">${ops.join('')}</select></label>`; }
+    return `<label class="lbf-c"><span class="lbf-l">${esc(c.rot)}</span><input type="text" class="lbf-in" data-lbfk="${c.k}" value="${esc(v[c.k] || '')}" placeholder="${esc(c.ph || '')}"></label>`;
+  }
+  function pinta() {
+    const b = $('lbf'); if (!b || !F) return;
+    b.querySelector('.lbf-cs').innerHTML = F.def.campos.map(c => campoH(c, F.v)).join('');
+  }
+  function abre(def) {
+    fecha(true); foco0 = document.activeElement; T(() => $('lbf-toast').classList.remove('on'));
+    const v = {}; def.campos.forEach(c => { v[c.k] = c.val; });
+    F = { def, v };
+    const w = document.createElement('div'); w.id = 'lbf-w';
+    w.innerHTML = `<div class="lbf-veu" data-lbfx></div><div id="lbf" role="dialog" aria-modal="true" aria-labelledby="lbf-t"><span class="alca" aria-hidden="true"></span><h3 id="lbf-t">${esc(def.tit)}</h3><div class="lbf-cs"></div>
+      <p class="lbf-msg" id="lbf-msg" role="alert"></p>${def.mais ? '<button type="button" class="lbf-mais" data-lbfmais>Mais detalhes ›</button>' : ''}<button type="button" class="lbf-ok" data-lbfok>${esc(def.bot)}</button><button type="button" class="lbf-x" data-lbfx>Cancelar</button></div>`;
+    document.body.append(w); pinta(); root.classList.add('lbf-aberta');
+    requestAnimationFrame(() => { w.classList.add('on'); const f = w.querySelector('#lbf input, #lbf .ch'); if (f) f.focus({ preventScroll: true }); });
+  }
+  function fecha(ja) { const w = $('lbf-w'); if (w) w.remove(); root.classList.remove('lbf-aberta'); F = null; if (!ja && foco0 && foco0.focus) T(() => foco0.focus({ preventScroll: true })); }
+  function erro(m) { const e = $('lbf-msg'); if (e) e.textContent = m; }
+  document.addEventListener('click', e => {
+    if (!F) return; const t = e.target;
+    if (t.closest('[data-lbfx]')) { e.preventDefault(); fecha(); return; }
+    const s = t.closest('[data-lbfs]'); if (s) { const c = F.def.campos.find(x => x.k === s.dataset.lbfs); F.v[c.k] = Math.max(c.min != null ? c.min : 0, Math.round(((+F.v[c.k] || 0) + (+s.dataset.d) * (c.passo || 1)) * 100) / 100); const i = $('lbf-' + c.k); if (i) { i.value = num(F.v[c.k]); i.style.width = larg(i.value); } return; }
+    const ch = t.closest('[data-lbfc]'); if (ch) { F.v[ch.dataset.lbfc] = ch.dataset.v; const k = ch.dataset.lbfc; pinta(); const n = document.querySelector(`#lbf [data-lbfc="${k}"][data-v="${CSS.escape(ch.dataset.v)}"]`); if (n) n.focus({ preventScroll: true }); return; }
+    if (t.closest('[data-lbfok]')) { const r = T(() => F.def.salvar(F.v), 'Não consegui salvar. Tente pela tela completa.'); if (typeof r === 'string') { erro(r); return; } fecha(); if (r && r.msg) toast(r.msg, r.desfazer); return; }
+    if (t.closest('[data-lbfmais]')) { const d = F.def, v = F.v; fecha(true); T(() => d.mais(v)); return; }
+  });
+  document.addEventListener('input', e => { if (!F) return; const k = e.target.dataset && e.target.dataset.lbfk; if (!k) return; const c = F.def.campos.find(x => x.k === k); F.v[k] = c && c.tipo === 'step' ? lerNum(e.target.value) : e.target.value; if (c && c.tipo === 'step') e.target.style.width = larg(e.target.value); });
+  document.addEventListener('keydown', e => { if (!F) return; if (e.key === 'Escape') { e.preventDefault(); fecha(); return; }
+    if (e.key === 'Tab') { const fs = [...document.querySelectorAll('#lbf button, #lbf input')]; if (!fs.length) return; const i = fs.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); fs[fs.length - 1].focus(); } else if (!e.shiftKey && i === fs.length - 1) { e.preventDefault(); fs[0].focus(); } } });
+
+  // ---------- folhas ----------
+  function catsTop() { const n = {}; T(() => allItens().forEach(x => { if (x.cat) n[x.cat] = (n[x.cat] || 0) + 1; })); const L = Object.entries(n).sort((a, b) => b[1] - a[1]).slice(0, 6).map(x => x[0]);
+    if (L.length < 6) T(() => [...$('gf-cat').options].map(o => o.value).filter(x => x && !L.includes(x)).slice(0, 6 - L.length).forEach(x => L.push(x)));
+    if (L.length < 6) ['Mercado', 'Restaurantes', 'Transporte', 'Casa', 'Saúde', 'Lazer'].filter(x => !L.includes(x)).slice(0, 6 - L.length).forEach(x => L.push(x)); return L; }
+  function folhaGasto() {
+    const cats = catsTop();
+    abre({ tit: 'Novo gasto', bot: 'Salvar gasto', campos: [
+      { k: 'valor', tipo: 'step', rot: 'Valor', val: 0, passo: 10, pre: () => 'R$' },
+      { k: 'cat', tipo: 'chips', rot: 'Categoria', val: cats[0] || '', ops: cats.map(c => [c, c]).concat([['', 'Outra']]) },
+      { k: 'dia', tipo: 'chips', rot: 'Quando', val: 'hoje', ops: [['hoje', 'Hoje'], ['ontem', 'Ontem'], ['outro', 'Outro dia']], extra: v => v.dia === 'outro' ? `<input type="date" class="lbf-in" data-lbfk="data" value="${esc(v.data || hoje())}" aria-label="Dia do gasto">` : '' }],
+      salvar: v => {
+        if (!(v.valor > 0)) return 'Digite o valor do gasto.';
+        const data = v.dia === 'ontem' ? somaDias(hoje(), -1) : v.dia === 'outro' ? (v.data || hoje()) : hoje(), comp = data.slice(0, 7);
+        const it = { data, comp, desc: v.cat || 'Gasto', valor: v.valor, cat: v.cat || '', forma: T(() => $('gf-forma').value, ''), conta: '', parcela: '', rec: false, obs: '' };
+        const r = addItens([it], 'artefato'); if (!r.n) return 'Já existe um gasto igual nesse dia.';
+        T(() => { gMes = comp; }); salvarMes(comp); T(renderGastos);
+        return { msg: 'Gasto salvo', desfazer: () => { const k = chave(it); gastos[comp] = (gastos[comp] || []).filter(x => chave(x) !== k); salvarMes(comp); T(renderGastos); toast('Gasto desfeito'); } };
+      },
+      mais: v => { const data = v.dia === 'ontem' ? somaDias(hoje(), -1) : v.dia === 'outro' ? (v.data || hoje()) : hoje(); ir('foco:gastos|Lançar e importar');
+        setTimeout(() => T(() => { $('ac-novo-gasto').click(); $('gf-data').value = data; $('gf-comp').value = data.slice(0, 7); if (v.valor) $('gf-valor').value = v.valor; if (v.cat) $('gf-cat').value = v.cat; $('gf-desc').focus(); }), 180); } });
+  }
+  function folhaCarr() {
+    abre({ tit: 'Novo cenário de carreira', bot: 'Criar cenário', campos: [
+      { k: 'nome', tipo: 'texto', rot: 'Nome', val: '', ph: 'ex.: Proposta empresa X' },
+      { k: 'tipo', tipo: 'chips', rot: 'Como recebe', val: 'pj', ops: [['pj', 'PJ'], ['clt', 'CLT']] },
+      { k: 'valor', tipo: 'step', rot: 'Valor bruto por mês', val: 10000, passo: 500, pre: () => 'R$' }],
+      salvar: v => criaCarr(v, false), mais: v => { const r = criaCarr(v, true); if (typeof r === 'string') { toast(r); return; } ir('full:carrtraj'); } });
+  }
+  function criaCarr(v, mais) {
+    if (!(v.valor > 0)) return 'Digite o valor por mês.';
+    const mes = mKey(HOJE_IDX + 1), nome = (v.nome || '').trim() || (v.tipo === 'pj' ? 'Proposta PJ' : 'Proposta CLT');
+    const per = ctNormPer(Object.assign({ emp: nome, tipo: v.tipo, ini: mes, reajs: [{ mes, valor: v.valor, motivo: 'Entrada' }] }, v.tipo === 'clt' ? { cltModo: 'bruto' } : { das: 6, contab: 0 }));
+    const op = { id: uid(), nome, per: [per], escolhida: false, desde: '', fimAnt: null }; state.carr.opcs.push(op); T(() => ctCmpSel.add(op.id));
+    T(() => ctSync()); save(); T(renderTab);
+    return { msg: 'Cenário criado', desfazer: () => { state.carr.opcs = state.carr.opcs.filter(o => o.id !== op.id); T(() => ctSync()); save(); T(renderTab); toast('Cenário desfeito'); } };
+  }
+  function novoBem(tipo, nome, valor, mes) {
+    const b = novaCompra(tipo), v0 = +b.valor || 0;
+    if (nome) b.nome = nome;
+    if (tipo === 'pagar' || tipo === 'receber') { b.parcela = Math.max(1, Math.round(valor / (b.prazo || 10))); }
+    else { b.valor = valor; b.entrada = b.modo === 'avista' || !v0 ? valor : Math.round(valor * (b.entrada / v0)); }
+    if (mes) b.mes = mes;
+    const n = state.compras.filter(x => x.nome === b.nome || x.nome.startsWith(b.nome + ' ')).length; if (n) b.nome += ' ' + (n + 1);
+    state.compras.push(b); T(() => cenAtual().inc.push(b.id)); save(); T(buildCompras); T(renderCenarios); T(renderTab);
+    return { b, desfazer: () => { state.compras = state.compras.filter(x => x.id !== b.id); state.cenarios.forEach(c => { c.inc = c.inc.filter(id => id !== b.id); }); save(); T(buildCompras); T(renderCenarios); T(renderTab); toast('Cadastro desfeito'); } };
+  }
+  function folhaBem() {
+    const Q = { carro: 'Carro', imovel: 'Imóvel', moto: 'Moto', outro: 'Outro' };
+    const cria = v => { if (!(v.valor > 0)) return 'Digite o valor.'; const t = v.tipo === 'bem' ? (v.oque === 'moto' ? 'outro' : v.oque) : v.tipo;
+      const r = novoBem(t, v.tipo === 'bem' ? (v.oque === 'moto' ? 'Moto' : v.oque === 'outro' ? '' : '') : '', v.valor);
+      return { msg: `${r.b.nome} cadastrado`, desfazer: r.desfazer, b: r.b }; };
+    abre({ tit: 'Cadastrar', bot: 'Salvar', campos: [
+      { k: 'tipo', tipo: 'chips', rot: 'O que é', val: 'bem', ops: [['bem', 'Bem'], ['pagar', 'Dívida'], ['receber', 'Valor a receber']] },
+      { k: 'oque', tipo: 'chips', rot: 'Qual', val: 'carro', ops: Object.entries(Q), se: v => v.tipo === 'bem' },
+      { k: 'valor', tipo: 'step', rot: 'Valor', val: 0, passo: 1000, pre: () => 'R$' }],
+      salvar: cria, mais: v => { const r = cria(v); if (typeof r === 'string') { toast(r); return; } ir('full:compras'); setTimeout(() => T(() => document.querySelector(`.compra[data-compra="${r.b.id}"]`).scrollIntoView({ block: 'center' })), 300); } });
+  }
+  function folhaComp() {
+    const cria = v => { if (!(v.oque || '').trim()) return 'Diga o que é o compromisso.'; if (!(v.valor > 0)) return 'Digite quanto custa.'; if (!/^\d{4}-\d{2}$/.test(v.mes || '')) return 'Escolha o mês.';
+      const r = novoBem('evento', v.oque.trim(), v.valor, v.mes); r.b.evTipo = 'outro'; save(); return { msg: `${r.b.nome} cadastrado`, desfazer: r.desfazer, b: r.b }; };
+    abre({ tit: 'Novo compromisso', bot: 'Salvar compromisso', campos: [
+      { k: 'oque', tipo: 'texto', rot: 'O quê', val: '', ph: 'ex.: Casamento, reforma' },
+      { k: 'mes', tipo: 'mes', rot: 'Quando', val: mKey(HOJE_IDX + 12) },
+      { k: 'valor', tipo: 'step', rot: 'Quanto', val: 0, passo: 1000, pre: () => 'R$' }],
+      salvar: cria, mais: v => { const r = cria(v); if (typeof r === 'string') { toast(r); return; } ir('full:compras'); setTimeout(() => T(() => document.querySelector(`.compra[data-compra="${r.b.id}"]`).scrollIntoView({ block: 'center' })), 300); } });
+  }
+  function criaViag(v) {
+    const dest = (v.dest || '').trim(); if (!dest) return 'Diga para onde.'; if (!/^\d{4}-\d{2}$/.test(v.mes || '')) return 'Escolha o mês.';
+    const V = state.viag, P = V.plano || {}, ida = v.mes + '-01', noites = Math.max(1, Math.round(+v.noites || 1));
+    const x = { id: vgId(), nome: `${dest} ${v.mes.slice(0, 4)}`, lugar: '', lugarNome: dest, pais: '', ida, volta: somaDias(ida, noites), pessoas: P.pessoas || 2, estilo: P.estilo || 'conforto', total: 0, st: 'ideia', criado: hoje(), rot: { tipos: (P.tipos || []).slice(), paradas: [], itens: [], legs: {}, criado: true } };
+    V.viagens.push(x); V.rotSel = x.id; save(); T(vgRe);
+    return { msg: 'Viagem criada', desfazer: () => { V.viagens = V.viagens.filter(y => y.id !== x.id); if (V.rotSel === x.id) V.rotSel = ''; save(); T(vgRe); toast('Viagem desfeita'); } };
+  }
+  function folhaViag() {
+    abre({ tit: 'Nova viagem', bot: 'Criar viagem', campos: [
+      { k: 'dest', tipo: 'texto', rot: 'Destino', val: '', ph: 'ex.: Lisboa' },
+      { k: 'mes', tipo: 'mes', rot: 'Quando', val: mKey(HOJE_IDX + 6) },
+      { k: 'noites', tipo: 'step', rot: 'Noites', val: 7, passo: 1, min: 1 }],
+      salvar: criaViag, mais: v => { const r = criaViag(v); if (typeof r === 'string') { toast(r); return; } ir('full:viagrot'); } });
+  }
+  function folhaDur() {
+    const x = T(vgRotSel); if (!x) return; const g = vgDurNorm(x), m = g.ultMoeda || 'BRL';
+    abre({ tit: 'Gasto na viagem', bot: 'Salvar gasto', campos: [
+      { k: 'valor', tipo: 'step', rot: `Valor (${m})`, val: 0, passo: 10, pre: () => m === 'BRL' ? 'R$' : m },
+      { k: 'cat', tipo: 'chips', rot: 'Categoria', val: 'comida', ops: [['comida', 'Comida'], ['passeio', 'Passeios'], ['transp', 'Transporte'], ['compras', 'Compras']] }],
+      salvar: v => { if (!(v.valor > 0)) return 'Digite o valor.'; const e = { id: vgId(), data: hoje(), valor: Math.round(v.valor * 100) / 100, moeda: m, cat: v.cat, par: '', nota: '' }; g.gastos.push(e); save(); T(vgRe);
+        return { msg: 'Gasto salvo', desfazer: () => { g.gastos = g.gastos.filter(y => y.id !== e.id); save(); T(vgRe); toast('Gasto desfeito'); } }; },
+      mais: v => { ir('full:viagdur'); setTimeout(() => T(() => { if (v.valor) $('vgd-valor').value = v.valor; $('vgd-cat').value = v.cat; $('vgd-valor').focus(); }), 250); } });
+  }
+
+  // ---------- barra ----------
+  const GRUPO = { gastos: 'gastos', carrtraj: 'carr', pjpf: 'carr', stock: 'carr', trabvg: 'trab', compras: 'trab', viagvg: 'viag', viagens: 'viag', viagcmp: 'viag', viagrot: 'viag', viagcus: 'viag', viagdur: 'dur' };
+  const MODG = { fin: 'gastos', carr: 'carr', trab: 'trab', viag: 'viag' };
+  const BARS = {
+    gastos: [['Gasto', IC.mais, folhaGasto, 'Novo gasto'], ['Importar', IC.imp, () => ir('foco:gastos|Lançar e importar'), 'Importar fatura ou extrato'], ['Fechar mês', IC.fech, () => ir('foco:gastos|Fechamento do mês'), 'Fechar o mês']],
+    carr: [['Cenário', IC.mais, folhaCarr, 'Novo cenário de carreira'], ['PJ × CLT', IC.cmp, () => ir('tab:pjpf'), 'Comparar PJ e CLT']],
+    trab: [['Bem', IC.mais, folhaBem, 'Cadastrar bem, dívida ou valor a receber'], ['Compromisso', IC.cal, folhaComp, 'Novo compromisso']],
+    viag: [['Viagem', IC.mais, folhaViag, 'Nova viagem'], ['Sortear', IC.dado, () => ir('foco:viagens|Sortear'), 'Sortear um destino']],
+    dur: [['Gasto', IC.mais, folhaDur, 'Gasto na viagem'], ['Roteiro', IC.rot, () => ir('tab:viagrot'), 'Ver o roteiro']]
+  };
+  function grupo() { const v = T(() => window.celLayout.v, ''); if (!v) return null; const i = v.indexOf(':'), k = v.slice(0, i), a = v.slice(i + 1);
+    if (k === 'mod') return MODG[a] || null; if (k === 'tab' || k === 'foco' || k === 'full') { const g = GRUPO[a.split('|')[0]]; if (g === 'dur' && !T(vgRotSel)) return null; return g || null; } return null; }
+  let gAt = '';
+  function pintaBarra() {
+    let b = $('lb-acao'); const g = on() ? grupo() : null;
+    root.classList.toggle('lb-acao-on', !!g);
+    if (!g) { if (b) b.remove(); gAt = ''; return; }
+    if (b && gAt === g) return;
+    if (!b) { b = document.createElement('nav'); b.id = 'lb-acao'; b.setAttribute('aria-label', 'Atalhos deste módulo'); document.body.append(b); }
+    gAt = g; b.innerHTML = BARS[g].map(([r, i, , al], n) => `<button type="button" data-lbacao="${n}" aria-label="${esc(al)}">${ic(i)}<span>${esc(r)}</span></button>`).join('');
+  }
+  document.addEventListener('click', e => { const t = e.target.closest('[data-lbacao]'); if (!t || !gAt) return; e.preventDefault(); const a = BARS[gAt][+t.dataset.lbacao]; if (a) a[2](); });
+  const top = $('cel-top'); if (top) new MutationObserver(pintaBarra).observe(top, { childList: true });
+  new MutationObserver(pintaBarra).observe(root, { attributes: true, attributeFilter: ['data-lb', 'class'] });
+  window.lbFolha = { abre, fecha, toast, pintaBarra, folhas: { folhaGasto, folhaCarr, folhaBem, folhaComp, folhaViag, folhaDur } };
+  pintaBarra();
 })();
 </script>
 <script>
