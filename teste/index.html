@@ -2924,7 +2924,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 421</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 422</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -5800,7 +5800,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 324;
+  const SITE_V = 325;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -23767,7 +23767,43 @@ function renderCfgObj() {
   // descrição da parte: só a primeira frase, cortada numa palavra
   function cxCurto(x) { let f = String(x).split(/(?<=[.:!?])\s/)[0].replace(/[.:]$/, ''); if (f.length > 74) f = f.slice(0, 72).replace(/\s+\S*$/, '') + '…'; return f; }
   // grade: pequenas em pares, largas na linha toda; uma pequena sozinha vira larga (mantém a ordem dos números)
+  // v422: no Novo C as seções viram uma peça em lista (título, resumo e seta), sem números e na mesma ordem
+  // v422: resumo do módulo no Novo C (número ou placar; sem dado: texto + botão)
+  function resumoC(m) {
+    const vaz = (rot, txt, alvoV, bt) => `<div class="c-res"><span class="c-ini-lbl">${rot}</span><span class="c-res-vz">${txt}</span>${alvoV ? `<button type="button" class="c-btn s c-res-bt" data-cel="${alvoV}">${bt || 'Começar'} ›</button>` : ''}</div>`;
+    const numF = (rot, val, chip, cls) => `<div class="c-res"><span class="c-ini-lbl">${rot}</span><span class="c-ini-big">${val}</span>${chip ? `<span class="c-ini-chip${cls ? ' ' + cls : ''}">${chip}</span>` : ''}</div>`;
+    const plac = (rot, val, d, vz) => `<div class="c-placar"><span class="l">${rot}</span><span class="v${vz ? ' vz' : ''}">${val}</span>${d ? `<span class="d">${d}</span>` : ''}</div>`;
+    const t0 = 'tab:' + ((m.tabs || [])[0] || m.vg), pl = (n, a, b) => n + ' ' + (n === 1 ? a : b);
+    const r = T(() => {
+      if (m.id === 'fin') { const P = dPatr(), p = dPlano(); return P && P.tem ? numF('Patrimônio hoje', bigCent(P.pl), p ? `sobra ${fmx(p.sobra)} por mês` : '', p && p.sobra < 0 ? 'n' : '') : vaz('Patrimônio hoje', 'Cadastre a carteira para ver o total', 'foco:carteira|Cadastrar aplicação', 'Cadastrar'); }
+      if (m.id === 'simu') { const n = state.cenarios.length - 1, sm = itensModulos().filter(x => x.uso === 'sim').length; return n > 0 ? numF('Cenários', pl(n, 'cenário', 'cenários'), pl(sm, 'item só na simulação', 'itens só na simulação'), 'n') : vaz('Cenários', 'Crie o primeiro cenário', t0, 'Criar'); }
+      if (m.id === 'trab') { const C = state.compras || [], nb = C.filter(ehBem).length, nd = C.filter(ehFin).length, ne = C.filter(b => b.tipo === 'evento').length; if (!C.length) return vaz('Bens e compromissos', 'Nada cadastrado ainda', t0, 'Cadastrar');
+        return numF('Cadastrados', String(C.length), [nb ? pl(nb, 'bem', 'bens') : '', ne ? pl(ne, 'evento', 'eventos') : '', nd ? pl(nd, 'dívida ou valor a receber', 'dívidas ou valores a receber') : ''].filter(Boolean).join(' · '), 'n'); }
+      if (m.id === 'carr') { const h = ctEmpAtual(), v = h ? ctValEm(h, HOJE_IDX) : null; return h && v && +v.valor ? numF(`Renda hoje (${E(CT_TIPOS[h.tipo] || '')})`, `${fmx(+v.valor)}<small>/mês</small>`, h.emp ? E(h.emp) : '', 'n') : vaz('Renda hoje', 'Conte como você recebe', t0, 'Começar'); }
+      if (m.id === 'viag') { const hj = agHoje(), L = ((state.viag || {}).viagens || []).filter(x => x.ida && x.ida >= hj && x.st !== 'concluida').sort((a, b) => a.ida < b.ida ? -1 : 1), x = L[0];
+        if (!x) return plac('Próxima viagem', 'Nenhuma viagem marcada', '', 1); const d = Math.round((new Date(x.ida + 'T12:00:00') - new Date(hj + 'T12:00:00')) / 864e5);
+        return plac('Próxima viagem', d === 0 ? 'é hoje' : `faltam ${pl(d, 'dia', 'dias')}`, `${E(x.lugarNome || x.nome || '')} · ida ${x.ida.slice(8, 10)}/${x.ida.slice(5, 7)}`); }
+      if (m.id === 'neg') { const L = ngLista(); if (!L.length) return vaz('Seus negócios', 'Cadastre o seu negócio', t0, 'Cadastrar'); const v = L.reduce((t, x) => t + (ngCalcC(x).voceMad || 0), 0);
+        return numF('Para você por mês, quando maduros', (v < 0 ? '−' : '') + fmx(Math.abs(v)), pl(L.length, 'negócio', 'negócios'), 'n'); }
+      if (m.id === 'fam') { const n = famL().filter(p => p.tipo !== 'pet').length, C = famCasa(); if (!n && !C.contas.length) return vaz('Custo da casa', 'Adicione quem mora com você', t0, 'Adicionar');
+        return C.contas.length ? numF('Custo da casa', `${fmx(famDivisao().tot)}<small>/mês</small>`, n ? pl(n, 'pessoa no plano', 'pessoas no plano') : '', 'n') : numF('Pessoas no plano', String(n), 'falta o custo da casa', 'w'); }
+      if (m.id === 'agen') { const hj = agHoje(), L = agDoDia(hj, hj); if (!L.length) return plac('Hoje', 'Dia livre', '', 1); const p = L[0];
+        return plac('Hoje', pl(L.length, 'compromisso', 'compromissos'), `próximo: ${E(p.titulo || p.nome || p.t || '')}${p.hora ? ' às ' + E(p.hora) : ''}`); }
+      if (m.id === 'indep') { const r = indCalc(); if (r.C <= 0) return plac('Você pode parar em', 'Confira o custo de vida', '', 1); if (r.cruz == null) return plac('Você pode parar em', 'Fora do horizonte do Meu plano', '', 1);
+        const ano = mLabel(r.cruz).replace(/^.*?(\d{4}).*$/, '$1'), fa = Math.max(0, Math.round((r.cruz - HOJE_IDX) / 12)); return plac('Você pode parar em', r.cruz <= r.st ? 'já chegou lá' : ano, r.nascI == null ? 'falta sua data de nascimento' : `faltam ${pl(fa, 'ano', 'anos')}`); }
+      if (m.id === 'uso') { const t = cuTotais(); return numF('Configurado', `${t.f} de ${t.n}`, t.obF === t.ob ? 'obrigatórios feitos' : `${pl(t.ob - t.obF, 'passo obrigatório falta', 'passos obrigatórios faltam')}`, t.obF === t.ob ? '' : 'w'); }
+      if (m.id === 'preco') { const L = rdL(), V = L.filter(x => x.st === 'vig'); if (!V.length) return vaz('De olho', 'Acompanhe o primeiro produto', t0, 'Começar'); const n = V.filter(rdNoAlvo).length; return numF('De olho', pl(V.length, 'produto', 'produtos'), n ? `${n} no menor preço` : '', 'n'); }
+      return null; }, null);
+    return r || `<div class="c-res"><span class="c-res-vz">${T(() => modResumo(m), '') || E(m.nome)}</span></div>`;
+  }
+  function infoC(txt) { return txt ? `<details class="c-info"><summary>Sobre este módulo</summary><p>${E(txt)}</p></details>` : ''; }
+  function listaC(itens) {
+    const mc = (itens.find(x => x.mc) || {}).mc;
+    return `<div class="c-secs"${mc ? ` style="--mc:${mc}"` : ''}>${itens.map(x => { const c = x.c || {}, tx = h => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(), raw = c.s || (c.v ? tx(c.v) : ''), sub = tx(raw).length <= 40 ? raw : E(tx(raw).slice(0, 39).replace(/\s+\S*$/, '') + '…'), v = '';
+      return `<a href="#" class="c-sec" ${x.attr}><span class="t"><b>${x.t}</b>${sub ? `<span>${sub}</span>` : ''}</span>${v ? `<span class="v">${v}</span>` : ''}${seta}</a>`; }).join('')}</div>`;
+  }
   function grade(itens) {
+    if (celC()) return listaC(itens);
     const w = itens.map(x => !!(x.c && x.c.w)); let solta = -1;
     for (let i = 0; i < itens.length; i++) { if (w[i]) { if (solta >= 0) { w[solta] = true; solta = -1; } } else solta = solta >= 0 ? -1 : i; }
     if (solta >= 0) w[solta] = true;
@@ -23878,16 +23914,17 @@ function renderCfgObj() {
     const ordNum = xs => xs.slice().sort((a, b) => (parseInt(T(() => numTab(a), ''), 10) || -1) - (parseInt(T(() => numTab(b), ''), 10) || -1));
     const it = t => ({ attr: `data-cel="tab:${t}"`, n: E(numTab(t) || '•'), t: E(tituloTab(t)), c: T(() => cxTab(t), null), mc: m.corNav });
     let corpo = '';
-    if (id === 'fin') { const usados = []; corpo = heroFin() + GRUPOS_FIN.map(([g, ts]) => { const v = ordNum(ts.filter(t => tabs.includes(t))); v.forEach(t => usados.push(t)); return v.length ? `<div class="c-gt">${g}</div>${grade(v.map(it))}` : ''; }).join('');
+    if (id === 'fin') { const usados = []; corpo = (celC() ? resumoC(m) : heroFin()) + GRUPOS_FIN.map(([g, ts]) => { const v = ordNum(ts.filter(t => tabs.includes(t))); v.forEach(t => usados.push(t)); return v.length ? `<div class="c-gt">${g}</div>${grade(v.map(it))}` : ''; }).join('');
       const resto = tabs.filter(t => !usados.includes(t) && t !== 'inicio'); if (resto.length) corpo += `<div class="c-gt">Mais</div>${grade(ordNum(resto).map(it))}`;
       corpo += `<button type="button" class="c-btn s" data-cel="full:inicio">Ver o resumo completo das Finanças</button>`; }
-    else corpo = `<div class="c-card c-hero" style="--celm:${m.corNav}"><span class="c-lab">${E(m.nome)}</span><span class="c-sub" style="font-size:14px;color:var(--ink)">${E(m.desc || '')}</span>${T(() => `<span class="c-sub">${modResumo(m)}</span>`, '')}</div><div class="c-gt">Escolha o que ver</div>${grade(ordNum(tabs).map(it))}`;
+    else if (celC()) corpo = resumoC(m) + `<div class="c-gt">Seções</div>${grade(ordNum(tabs).map(it))}` + infoC(m.desc);
+    else corpo = `<div class="c-card c-hero" style="--celm:${m.corNav}"><span class="c-lab">${E(m.nome)}</span><span class="c-sub" style="font-size:14px;color:var(--ink)">${E(m.desc || '')}</span>${T(() => `<span class="c-sub">${modResumo(m)}</span>`, '')}</div><div class="c-gt">${celC() ? 'Seções' : 'Escolha o que ver'}</div>${grade(ordNum(tabs).map(it))}`;
     return corpo;
   }
   function telaTab(t) {
     const ss = secoes(t), m = modDeTab(t);
     const itens = ss.map((sec, i) => ({ attr: `data-cel="foco:${E(t + '|' + sec)}"`, n: String(i + 1), t: E(sec), c: T(() => cxSec(t, sec), null), mc: m && m.corNav }));
-    return heroTab(t) + (itens.length ? `<div class="c-gt">Escolha o que ver</div>${grade(itens)}` : '') + `<button type="button" class="c-btn s" data-cel="full:${t}">Ver a tela inteira</button>`;
+    return heroTab(t) + (itens.length ? `<div class="c-gt">${celC() ? 'Seções' : 'Escolha o que ver'}</div>${grade(itens)}` : '') + (celC() ? '' : `<button type="button" class="c-btn s" data-cel="full:${t}">Ver a tela inteira</button>`);
   }
 
   function telaMissoes() {
@@ -25104,6 +25141,41 @@ html[data-lb="c"] #cel-top .cb[aria-current]{background:var(--cobre);color:#0E1A
   agenda();
 })();
 </script>
+<style id="lb-c-l3css">
+/* v422 · Lote 3: Seções em lista (Novo C, celular) */
+html[data-lb="c"] #cel-view .c-secs{border:var(--traco);border-radius:14px;box-shadow:var(--sombra-pc);background:var(--panel);position:relative;overflow:hidden;display:flex;flex-direction:column}
+html[data-lb="c"] #cel-view .c-secs::after{content:"";position:absolute;right:-1px;top:-1px;width:22px;height:22px;background:var(--mc,var(--cobre));border-left:var(--traco);border-bottom:var(--traco);border-radius:0 12px 0 8px;pointer-events:none}
+html[data-lb="c"] #cel-view .c-sec{display:flex;align-items:center;gap:12px;padding:14px 40px 14px 16px;min-height:56px;color:var(--ink);text-decoration:none;box-sizing:border-box}
+html[data-lb="c"] #cel-view .c-sec+.c-sec{border-top:1.6px dashed var(--tr-fraco)}
+html[data-lb="c"] #cel-view .c-sec .c-chev{margin-right:-24px}
+html[data-lb="c"].cel .main>.wrap{padding-bottom:150px!important}
+html[data-lb="c"].cel.lb-acao-on .main>.wrap{padding-bottom:240px!important}
+html[data-lb="c"] #cel-view .c-sec:active{background:var(--card2)}
+html[data-lb="c"] #cel-view .c-sec:focus-visible{outline:2px solid var(--cobre);outline-offset:-3px;border-radius:12px}
+html[data-lb="c"] #cel-view .c-sec .t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+html[data-lb="c"] #cel-view .c-sec .t b{font:800 14px var(--f-ui);color:var(--ink)}
+html[data-lb="c"] #cel-view .c-sec .t span{font:500 12px var(--f-ui);color:var(--muted);line-height:1.35}
+html[data-lb="c"] #cel-view .c-sec .t span b{font:inherit;font-weight:800;color:var(--ink)}
+html[data-lb="c"] #cel-view .c-sec .v{font:800 14px var(--f-ui);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+html[data-lb="c"] #cel-view .c-sec .c-chev{flex:none;color:var(--muted)}
+html[data-lb="c"] #cel-view .c-sec .t b{font-size:15px;font-weight:700}
+html[data-lb="c"] #cel-view .c-sec .t span{font-size:12px}
+html[data-lb="c"] #cel-view .c-res{display:flex;flex-direction:column;align-items:flex-start}
+html[data-lb="c"] #cel-view .c-res .c-ini-lbl{font-size:13px;font-weight:600}
+html[data-lb="c"] #cel-view .c-res-vz{font:700 16px var(--f-ui);color:var(--ink);margin-top:4px}
+html[data-lb="c"] #cel-view .c-res-bt{margin-top:12px;align-self:flex-start;width:auto;padding:8px 16px}
+html[data-lb="c"] .c-ini-chip.w{background:var(--warn-soft,#F6EDD3);color:var(--warn,#8A6212)}
+html[data-lb="c"] #cel-view .c-placar{display:flex;flex-direction:column;gap:4px;background:var(--tinta);color:#F7F3EC;border:var(--traco);border-radius:14px;box-shadow:3px 3px 0 var(--cobre-esc);padding:16px}
+html[data-lb="c"] #cel-view .c-placar .l{font:600 13px var(--f-ui);color:#A3B1C8}
+html[data-lb="c"] #cel-view .c-placar .v{font:800 28px var(--f-head);letter-spacing:-.03em;color:#F7F3EC;font-variant-numeric:tabular-nums}
+html[data-lb="c"] #cel-view .c-placar .v.vz{font:700 16px var(--f-ui);letter-spacing:0}
+html[data-lb="c"] #cel-view .c-placar .d{font:700 13px var(--f-ui);color:#F0A46B}
+html[data-lb="c"][data-theme="dark"] #cel-view .c-placar{background:var(--papel);border-color:#EEF2F8;box-shadow:3px 3px 0 #F0A46B}
+@media (prefers-color-scheme: dark){ html[data-lb="c"]:not([data-theme="light"]) #cel-view .c-placar{background:var(--papel);border-color:#EEF2F8;box-shadow:3px 3px 0 #F0A46B} }
+html[data-lb="c"] #cel-view .c-info{border:1.6px dashed var(--tr-fraco);border-radius:12px;padding:12px 16px;font:500 13px var(--f-ui);color:var(--muted)}
+html[data-lb="c"] #cel-view .c-info summary{cursor:pointer;font-weight:700;color:var(--ink)}
+html[data-lb="c"] #cel-view .c-info p{margin:8px 0 0;line-height:1.45}
+</style>
 <style id="lb-c-l2css">
 /* v421 · Lote 2: barra de atalhos e folhas (Novo C, celular) */
 #lb-acao,#lbf-w,#lbf-toast{display:none}
