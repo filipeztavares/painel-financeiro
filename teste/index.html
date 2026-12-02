@@ -2924,7 +2924,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 415</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 416</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -5630,7 +5630,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 315;
+  const SITE_V = 316;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -23713,7 +23713,7 @@ function renderCfgObj() {
     if (k === 'tab') { const m = modDeTab(a); return m ? 'mod:' + m.id : 'inicio'; } if (k === 'mod') return m0(a); return 'inicio'; }
   const m0 = id => id === 'fin' ? 'inicio' : 'inicio';
   function aba() { const [k, a] = parte(V); if (k === 'inicio' || k === 'resumo' || k === 'missoes' || k === 'mais') return k; const t = k === 'mod' ? null : a.split('|')[0], id = k === 'mod' ? a : (modDeTab(t) || {}).id;
-    if (id === 'fin') return 'fin'; if (['config', 'leia', 'comousar'].includes(t)) return 'mais'; return 'inicio'; }
+    if (id === 'fin') return 'fin'; if (id === 'simu' && celC()) return 'simu'; if (['config', 'leia', 'comousar'].includes(t)) return 'mais'; return 'inicio'; }
 
   // ---------- foco numa seção ----------
   function limpaFoco() { ocultos.forEach(n => n.removeAttribute('data-celoculto')); ocultos = []; }
@@ -23740,10 +23740,13 @@ function renderCfgObj() {
     top.innerHTML = (raiz ? '' : `<button type="button" class="cb" data-celvoltar aria-label="Voltar">${ico(I.voltar)}</button>`) +
       (k === 'inicio' ? `<div class="tt"><span class="logo" role="img" aria-label="LifeBoard">${window.__LB_WM || 'LifeBoard'}</span></div>` : `<div class="tt"><small><i></i>${E(crumb)}</small><b>${E(tit)}</b></div>`) +
       (guiaChave() ? `<button type="button" class="cb" data-celguia aria-label="Guia desta tela">${ico(I.guia)}</button>` : '') +
-      `<button type="button" class="cb" data-celsino aria-label="${n ? 'Seus avisos: ' + E(n) + ' novos' : 'Seus avisos'}">${ico(I.sino)}${n ? `<span class="dot">${E(n)}</span>` : ''}</button>`;
+      `<button type="button" class="cb" data-celsino aria-label="${n ? 'Seus avisos: ' + E(n) + ' novos' : 'Seus avisos'}">${ico(I.sino)}${n ? `<span class="dot">${E(n)}</span>` : ''}</button>` +
+      (celC() ? `<button type="button" class="cb" data-celnav="mais" aria-label="Mais"${aba() === 'mais' ? ' aria-current="page"' : ''}>${ico(I.mais)}</button>` : '');
   }
-  function pintaNav() { const a = aba(); nav.innerHTML = [['inicio', 'Início', I.casa], ['resumo', 'Resumo', I.res], ['fin', 'Finanças', I.fin], ['missoes', 'Missões', I.mis], ['mais', 'Mais', I.mais]]
-    .map(([id, l, ic]) => `<button type="button" data-celnav="${id}"${a === id ? ' aria-current="page"' : ''}><span class="nb">${ico(ic)}</span>${l}</button>`).join(''); }
+  const celC = () => root.getAttribute('data-lb') === 'c';
+  const DADO = '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/>';
+  function pintaNav() { const a = aba(); nav.innerHTML = (celC() ? [['inicio', 'Início', I.casa], ['resumo', 'Resumo', I.res], ['simu', 'Simular', DADO], ['fin', 'Finanças', I.fin], ['missoes', 'Missões', I.mis]] : [['inicio', 'Início', I.casa], ['resumo', 'Resumo', I.res], ['fin', 'Finanças', I.fin], ['missoes', 'Missões', I.mis], ['mais', 'Mais', I.mais]])
+    .map(([id, l, ic]) => `<button type="button" data-celnav="${id}"${id === 'simu' ? ' class="dado"' : ''}${a === id ? ' aria-current="page"' : ''}><span class="nb">${ico(ic)}</span>${l}</button>`).join(''); }
   function pintaLemb() {
     const L = lembretes(); if (!L.length || parte(V)[0] === 'foco') { lemb.hidden = true; lemb.innerHTML = ''; return; } lemb.hidden = false;
     lemb.innerHTML = (lembAberto ? `<div class="lc" role="dialog" aria-label="Lembretes da agenda"><div class="h"><span>Agenda · próximos dias</span><button type="button" class="x" data-cellemb="fecha" aria-label="Fechar lembretes">${ico(I.x)}</button></div>
@@ -23784,7 +23787,7 @@ function renderCfgObj() {
     if (!ligado()) return;
     const b = e.target.closest('[data-cel],[data-celnav],[data-celvoltar],[data-celtog],[data-celguia],[data-celsino],[data-cellemb],[data-celconta],[data-celoff]'); if (!b) return;
     e.preventDefault();
-    if (b.dataset.celnav) { const id = b.dataset.celnav; ir(id === 'fin' ? 'mod:fin' : id, true); return; }
+    if (b.dataset.celnav) { const id = b.dataset.celnav; ir(id === 'fin' ? 'mod:fin' : id === 'simu' ? 'mod:simu' : id, true); return; }
     if (b.hasAttribute('data-celvoltar')) { voltar(); return; }
     if (b.dataset.celtog) { abertos[b.dataset.celtog] = !abertos[b.dataset.celtog]; const y = window.scrollY; aplicar(); window.scrollTo(0, y); return; }
     if (b.hasAttribute('data-celguia')) { const k = guiaChave(); if (k) { if (parte(V)[0] === 'tab') { const s = k.split('|')[1]; ir('foco:' + parte(V)[1] + '|' + s); } setTimeout(() => T(() => guiaAbre(k)), 60); } return; }
@@ -23809,6 +23812,7 @@ function renderCfgObj() {
   const pn = document.getElementById('pess-n'); if (pn) new MutationObserver(() => { if (ligado()) { pintaTop(); pintaLemb(); } }).observe(pn, { attributes: true, childList: true });
   (MQ.addEventListener ? MQ.addEventListener('change', () => { aplicar(); pintaOn(); }) : MQ.addListener(() => { aplicar(); pintaOn(); }));
   let tent = 0; (function espera() { if (pronto() || tent++ > 120) { aplicar(); botaoVolta(); pintaOn(); return; } aplicar(); setTimeout(espera, 250); })();
+  new MutationObserver(() => { if (ligado()) aplicar(); }).observe(root, { attributes: true, attributeFilter: ['data-lb'] });
   window.celLayout = { ir, aplicar, get v() { return V; } };
 })();
 </script>
@@ -24822,6 +24826,15 @@ html[data-lb="c"] #cel-lemb .lc{border:var(--traco);border-radius:16px;box-shado
 html[data-lb="c"] .lb-fim circle{fill:var(--papel);stroke:var(--s1);stroke-width:2.2}
 html[data-lb="c"] .lb-fim text{fill:var(--ink);font-size:11px;font-weight:800}
 .lb-fim{display:none} html[data-lb="c"] .lb-fim{display:inline}
+
+
+/* Novo C · dado no meio da barra do celular */
+html[data-lb="c"] #cel-nav button.dado .nb{width:52px;height:52px;border-radius:14px;background:var(--cobre)!important;color:#0E1A2B!important;border:1.6px solid var(--tinta);box-shadow:3px 3px 0 var(--tinta);margin-top:-24px}
+html[data-lb="c"] #cel-nav button.dado .nb svg{width:28px;height:28px}
+html[data-lb="c"] #cel-nav button.dado[aria-current] .nb{box-shadow:1px 1px 0 var(--tinta);transform:translate(2px,2px)}
+html[data-lb="c"] #cel-nav button.dado:active .nb{transform:translate(2px,2px);box-shadow:none}
+html[data-lb="c"] #cel-view :is(.c-cx .c-cxh,.c-tile b){padding-right:20px}
+html[data-lb="c"] #cel-top .cb[aria-current]{background:var(--cobre);color:#0E1A2B;border:1.6px solid var(--tinta)}
 </style>
 <script id="lb-c-js">
 /* Novo C · Desenhado: tabelas que viram listas. Só age com html[data-lb="c"]. */
