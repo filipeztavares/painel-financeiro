@@ -2924,7 +2924,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 416</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 417</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -5630,7 +5630,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 316;
+  const SITE_V = 317;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -23744,7 +23744,7 @@ function renderCfgObj() {
       (celC() ? `<button type="button" class="cb" data-celnav="mais" aria-label="Mais"${aba() === 'mais' ? ' aria-current="page"' : ''}>${ico(I.mais)}</button>` : '');
   }
   const celC = () => root.getAttribute('data-lb') === 'c';
-  const DADO = '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/>';
+  const DADO = '<rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="0.95" fill="currentColor"/><circle cx="12" cy="12" r="0.95" fill="currentColor"/><circle cx="15" cy="15" r="0.95" fill="currentColor"/>';
   function pintaNav() { const a = aba(); nav.innerHTML = (celC() ? [['inicio', 'Início', I.casa], ['resumo', 'Resumo', I.res], ['simu', 'Simular', DADO], ['fin', 'Finanças', I.fin], ['missoes', 'Missões', I.mis]] : [['inicio', 'Início', I.casa], ['resumo', 'Resumo', I.res], ['fin', 'Finanças', I.fin], ['missoes', 'Missões', I.mis], ['mais', 'Mais', I.mais]])
     .map(([id, l, ic]) => `<button type="button" data-celnav="${id}"${id === 'simu' ? ' class="dado"' : ''}${a === id ? ' aria-current="page"' : ''}><span class="nb">${ico(ic)}</span>${l}</button>`).join(''); }
   function pintaLemb() {
