@@ -2924,7 +2924,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 423</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 424</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -5800,7 +5800,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 326;
+  const SITE_V = 327;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -25491,7 +25491,7 @@ html[data-lb="c"].cel .lb-vg-dica{display:block;margin:0;text-align:center;font:
     const lg = w.parentElement.querySelector('.vg-leg'); (lg || w).after(r);
     const v = state.viag || {}, fu = (v.fui || []).filter(c => T(() => VG_UN.includes(c), true)), conts = new Set(fu.map(c => T(() => vgContDe(c), ''))), x = prox();
     const dias = x ? Math.round((new Date(x.ida + 'T12:00:00') - new Date(hoje() + 'T12:00:00')) / 864e5) : 0;
-    r.innerHTML = `<p class="lb-vg-dica">arraste para girar · toque num país para marcar</p><p class="lb-vg-n"><b>${fu.length} ${fu.length === 1 ? 'país' : 'países'}</b> · ${Math.round(fu.length / 195 * 100)}% do mundo · ${conts.size} ${conts.size === 1 ? 'continente' : 'continentes'}</p>
+    r.innerHTML = `<p class="lb-vg-dica">Arraste para girar · Toque num país para marcar</p><p class="lb-vg-n"><b>${fu.length} ${fu.length === 1 ? 'país' : 'países'}</b> · ${Math.round(fu.length / 195 * 100)}% do mundo · ${conts.size} ${conts.size === 1 ? 'continente' : 'continentes'}</p>
       ${x ? `<div class="lb-vg-prox"><span class="l">Próxima viagem</span><b>${esc(x.lugarNome || x.nome)}</b><span class="d">${dias === 0 ? 'é hoje' : `faltam ${dias} ${dias === 1 ? 'dia' : 'dias'}`} · ${dm(x.ida)} a ${dm(x.volta)}</span><button type="button" class="btn ghost tiny" data-vgrabre="${esc(x.id)}">Ver o roteiro</button></div>`
         : '<div class="lb-vg-prox vz"><span class="l">Próxima viagem</span><b>Nenhuma viagem marcada</b><button type="button" class="btn ghost tiny" data-tab="viagcmp">Comparar destinos</button></div>'}`;
   }
