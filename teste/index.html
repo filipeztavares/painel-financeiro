@@ -2924,7 +2924,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 424</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 425</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -5800,7 +5800,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 327;
+  const SITE_V = 328;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -19172,7 +19172,7 @@ let prepT = 0; new MutationObserver(() => { clearTimeout(prepT); prepT = setTime
 // sk2 (Diretoria): a seta sai de dentro do botão do menu e vira um botão ao lado
 document.querySelectorAll('.nav-head > .caret[data-navtog]').forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.className = 'caret'; b.dataset.navtog = c.dataset.navtog; const nm = (c.parentNode.textContent || '').replace('▾', '').trim(); b.setAttribute('aria-label', 'Abrir ou recolher as partes de ' + nm); b.textContent = '▾'; c.parentNode.after(b); c.remove(); });
 function aplicarNav() {
-  document.querySelectorAll('.nav-group').forEach(g => { const id = g.querySelector('.nav-head').dataset.tab, ab = navAbertos ? navAbertos.includes(id) : id === tab; g.classList.toggle('fechado', !ab); const c = g.querySelector(':scope > .caret'); if (c) { c.setAttribute('aria-expanded', String(ab)); const h = g.querySelector('.nav-head'); if (h.offsetHeight) g.style.setProperty('--caret-top', (h.offsetTop + (h.offsetHeight - 24) / 2) + 'px'); } });
+  { const gs = [...document.querySelectorAll('.nav-group')]; gs.forEach(g => { const id = g.querySelector('.nav-head').dataset.tab, ab = navAbertos ? navAbertos.includes(id) : id === tab; g.classList.toggle('fechado', !ab); const c = g.querySelector(':scope > .caret'); if (c) c.setAttribute('aria-expanded', String(ab)); }); const ms = gs.map(g => { const h = g.querySelector(':scope > .caret') && g.querySelector('.nav-head'); return h && h.offsetHeight ? h.offsetTop + (h.offsetHeight - 24) / 2 : null; }); gs.forEach((g, i) => { if (ms[i] != null) g.style.setProperty('--caret-top', ms[i] + 'px'); }); }
   aplicarSecoes();
 }
 let secFechadas = [];
@@ -21684,9 +21684,9 @@ function jorSimDb(real) {
     const int = (i < 0 ? s : s.slice(0, i)).replace(/^0+(?=\d)/, ''), dec = i < 0 ? null : s.slice(i + 1);
     return (neg ? '-' : '') + int.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (dec == null ? '' : ',' + dec);
   }
-  function converte(el) {
+  function converte(el, cs) {
     if (el.dataset.milhar) return; el.dataset.milhar = '1';
-    const cs = getComputedStyle(el), v0 = D.get.call(el);
+    const v0 = D.get.call(el);
     if (cs.width && cs.width !== 'auto' && !el.style.width) el.style.width = cs.width;
     if (!el.style.textAlign) el.style.textAlign = cs.textAlign;
     el.type = 'text'; el.inputMode = 'decimal'; el.autocomplete = 'off'; el.classList.add('num-milhar');
@@ -21704,7 +21704,10 @@ function jorSimDb(real) {
     }, true);
   }
   const main = document.querySelector('.main') || document.body;
-  const varre = () => main.querySelectorAll('input[type="number"]:not([data-milhar])').forEach(converte);
+  // v425: mede todos os campos antes de mudar qualquer um (medir e mudar um por um forçava o navegador a refazer a página a cada campo)
+  const varre = () => { const els = [...main.querySelectorAll('input[type="number"]:not([data-milhar])')]; if (!els.length) return;
+    const ms = els.map(el => { const c = getComputedStyle(el); return { width: c.width, textAlign: c.textAlign }; });
+    els.forEach((el, i) => converte(el, ms[i])); };
   varre();
   new MutationObserver(ms => { if (ms.some(m => m.addedNodes.length)) varre(); }).observe(main, { childList: true, subtree: true });
 })();
@@ -24878,7 +24881,7 @@ html[data-lb="c"][data-theme="dark"] #cel-view .c-jog .c-btn.p{background:var(--
 /* ===== Novo C · Desenhado (Tabuleiro desenhado, skills lifeboard-marca + lifeboard-layout v1). Ativo só com html[data-lb="c"] ===== */
 html[data-lb="c"]{
   --f-head:"Plus Jakarta Sans",system-ui,sans-serif;
-  --tinta:#0E1A2B; --papel:#FFFDF8; --panel:#FFFDF8; --kpi-bg:#FFFDF8; --kpi-line:#0E1A2B; --card2:#F3EDE2; --field:#FFFDF8;
+  --tinta:#0E1A2B; --papel:#FFFFFF; --panel:#FFFFFF; --kpi-bg:#FFFFFF; --kpi-line:#0E1A2B; --card2:#F3EDE2; --field:#FFFFFF;
   --cobre:#F0A46B; --cobre-esc:#A8582A; --sombra-pc:3px 3px 0 var(--tinta); --traco:1.6px solid var(--tinta); --tr-fraco:rgba(14,26,43,.22);
   --band-dot:var(--m); --shadow:none;
   --good-soft:#E4F1EA; --warn:#8A6212; --warn-soft:#F6EDD3;
@@ -25502,6 +25505,72 @@ html[data-lb="c"].cel .lb-vg-dica{display:block;margin:0;text-align:center;font:
   new MutationObserver(tudo).observe(root, { attributes: true, attributeFilter: ['data-lb'] });
   window.lbGlobo = { tudo };
   tudo();
+})();
+</script>
+
+<style id="lb-cat-rank">
+#cat-rank{margin:6px 0 14px;max-width:760px}
+#cat-rank .cr-h{display:grid;gap:2px;margin:0 0 10px}
+#cat-rank .cr-h b{font-size:15px}
+#cat-rank .cr-h span{font-size:12.5px;color:var(--muted)}
+#cat-rank ol{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#cat-rank li{display:grid;gap:5px}
+#cat-rank .cr-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+#cat-rank .cr-t b{font-size:14px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cat-rank .cr-t .v{font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;white-space:nowrap}
+#cat-rank .cr-t .v small{font-weight:500;color:var(--muted);font-size:12px}
+#cat-rank .cr-b{position:relative;height:10px;border-radius:5px;background:var(--card2,rgba(127,127,127,.15))}
+#cat-rank .cr-b i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--tinta,var(--ink))}
+#cat-rank li.acima .cr-b i{background:var(--bad)}
+#cat-rank li.acima .cr-b u{background:var(--tinta,var(--ink))}
+#cat-rank .cr-b u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--cobre,var(--accent));border-radius:2px}
+#cat-rank .cr-d{font-size:12.5px;color:var(--muted)}
+#cat-rank li.acima .cr-d{color:var(--bad);font-weight:600}
+#cat-rank .cr-mais,#cat-tog{margin-top:10px}
+#cat-rank .cr-vazio{font-size:14px;color:var(--muted);margin:0}
+#cat-tog{display:none}
+@media (max-width:700px){ #cat-tog{display:inline-flex} #p-gastos .cat-tab-off{display:none} }
+</style>
+
+<script id="lb-cat-rank-js">
+/* v425: Gastos › Por categoria — onde você mais gastou, com o gasto contra o orçamento de cada categoria (Filipe 02/12) */
+(function () {
+  const o = window.renderGastos; if (typeof o !== 'function') return;
+  let todas = false, tabAberta = false;
+  function pinta() {
+    const sec = document.querySelector('#p-gastos section[data-nav="Por categoria"]'); if (!sec) return;
+    let box = document.getElementById('cat-rank');
+    if (!box) { box = document.createElement('div'); box.id = 'cat-rank'; const dn = document.getElementById('dn-cat'); dn.parentNode.insertBefore(box, dn); }
+    const tsc = sec.querySelector('.tscroll');
+    let tog = document.getElementById('cat-tog');
+    if (!tog && tsc) { tog = document.createElement('button'); tog.type = 'button'; tog.id = 'cat-tog'; tog.className = 'btn ghost'; tsc.parentNode.insertBefore(tog, tsc); }
+    const t = totaisMes(gMes), cs = cats(), ml = mLabel(mIndex(gMes));
+    const orc = n => +((cs.find(c => c.nome === n) || {}).orc) || 0;
+    const L = Object.entries(t.porCat).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+    if (!L.length) {
+      const ant = Object.keys(gastos).filter(m => m < gMes && (gastos[m] || []).length).sort().pop();
+      box.innerHTML = `<p class="cr-vazio">Ainda não há gastos em ${esc(ml)}.</p>${ant ? `<button type="button" class="btn ghost cr-mais" data-crmes="${ant}">Ver ${esc(mLabel(mIndex(ant)))}</button>` : ''}`;
+    } else {
+      const acima = L.filter(([c, v]) => orc(c) && v > orc(c)).length;
+      const vis = todas ? L : L.slice(0, 6), mx = Math.max(1, ...vis.map(([c, v]) => Math.max(v, orc(c))));
+      box.innerHTML = `<div class="cr-h"><b>Onde você mais gastou</b><span>${esc(ml)}${acima ? ` · ${acima} acima do orçamento` : ''}</span></div>
+        <ol>${vis.map(([c, v]) => { const b = orc(c), ac = b && v > b;
+          const d = !b ? '' : ac ? `${fm(v - b)} acima do orçamento` : `sobraram ${fm(b - v)}`;
+          return `<li class="${ac ? 'acima' : ''}"><div class="cr-t"><b>${esc(c)}</b><span class="v">${fm(v)}${b ? ` <small>de ${fm(b)}</small>` : ''}</span></div>
+            <div class="cr-b" role="img" aria-label="${esc(c)}: gastou ${fm(v)}${b ? ` de ${fm(b)} do orçamento` : ''}"><i style="width:${(v / mx * 100).toFixed(1)}%"></i>${b ? `<u style="left:${(b / mx * 100).toFixed(1)}%"></u>` : ''}</div>
+            ${d ? `<div class="cr-d">${d}</div>` : ''}</li>`; }).join('')}</ol>
+        ${L.length > 6 ? `<button type="button" class="btn ghost cr-mais" data-crtodas>${todas ? 'Mostrar só as 6 maiores' : `Ver todas as ${L.length} categorias`}</button>` : ''}`;
+    }
+    if (tog) tog.hidden = !L.length;
+    if (tsc && tog) { tsc.classList.toggle('cat-tab-off', !tabAberta); tog.textContent = tabAberta ? 'Esconder a tabela' : 'Ver a tabela completa'; tog.setAttribute('aria-expanded', String(tabAberta)); }
+  }
+  window.renderGastos = function () { const r = o.apply(this, arguments); try { pinta(); } catch (e) { console.warn('cat-rank', e); } return r; };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-crtodas],[data-crmes],#cat-tog'); if (!a) return;
+    if (a.id === 'cat-tog') { tabAberta = !tabAberta; pinta(); return; }
+    if (a.hasAttribute('data-crtodas')) { todas = !todas; pinta(); return; }
+    if (a.dataset.crmes) { gMes = a.dataset.crmes; renderGastos(); }
+  });
 })();
 </script>
 <script>
