@@ -5562,13 +5562,22 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
 #lg-ov.c .barra{height:14px;border-radius:3px;background:rgba(14,26,43,.14);-webkit-mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 4px),transparent calc(10% - 4px) 10%);mask:repeating-linear-gradient(90deg,#000 0 calc(10% - 4px),transparent calc(10% - 4px) 10%)}
 #lg-ov.c .barra i{background:var(--cobre);border-radius:0}
 
-/* o tabuleiro: faixa marinha, como a mesa do jogo */
-#lg-ov.c .lp-brd{background:var(--tinta);color:#F4F1EA;border-top:var(--traco);border-bottom:var(--traco)}
-#lg-ov.c .lp-brd .kick{color:var(--cobre)}
-#lg-ov.c .info{background:#15243A;border:1.6px solid #EEF2F8;border-radius:16px;box-shadow:3px 3px 0 var(--cobre)}
-#lg-ov.c .info i{border:1.6px solid #EEF2F8;border-radius:50%}
-#lg-ov.c .info small{letter-spacing:0;text-transform:none;font-size:13px}
+/* o tabuleiro no formato novo: papel creme, estrada tracejada, casas em peça (traço + sombra dura) e o pino na casa escolhida */
+#lg-ov.c .lp-brd{background:transparent;color:var(--tinta)}
+#lg-ov.c .trilha svg .lp-rua{stroke:#EADFCB}
+#lg-ov.c .trilha svg .lp-tra{stroke:var(--tinta);stroke-opacity:.35}
+#lg-ov.c .trilha svg g[pointer-events="none"]{fill:var(--tinta)}
+#lg-ov.c .lp-casa rect.f{transition:transform .12s;transform-box:fill-box;transform-origin:center}
+#lg-ov.c .lp-casa:hover rect.f{transform:translate(-2px,-2px)}
+#lg-ov.c .lp-casa.sel rect.f{stroke-width:4}
+#lg-ov.c .lp-casa:focus-visible rect.f{stroke:var(--cobre-esc);stroke-width:4}
+#lg-ov.c .lp-pino{pointer-events:none;transition:transform .25s ease}
+#lg-ov.c .info{background:var(--papel);border:var(--traco);border-radius:14px;box-shadow:var(--sombra);position:relative;overflow:hidden}
+#lg-ov.c .info i{border:var(--traco);border-radius:50%;background:var(--papel)!important;color:var(--tinta)}
+#lg-ov.c .info small{letter-spacing:0;text-transform:none;font-size:13px;color:var(--muted)}
+#lg-ov.c .info p,#lg-ov.c .info .num span{color:var(--muted)}
 #lg-ov.c .info .num b{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em}
+#lg-ov.c .info::after{content:"";position:absolute;right:-1px;top:-1px;width:24px;height:24px;background:var(--mc,var(--cobre));border-left:var(--traco);border-bottom:var(--traco);border-radius:0 12px 0 8px}
 
 /* módulos: peça com canto na cor do módulo, ícone em círculo de traço */
 #lg-ov.c .lp-mods{background:transparent}
@@ -5631,6 +5640,33 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     // cor do módulo vai para o canto da peça; o ícone fica em círculo de traço
     // (a grade de módulos é montada logo depois; por isso espera um instante)
     setTimeout(() => ov.querySelectorAll('.md').forEach(m => { const i = m.querySelector('i'); if (i && i.style.background) m.style.setProperty('--mc', i.style.background); }), 0);
+    // tabuleiro no formato novo: estrada com contorno, casas em peça e o pino na casa escolhida (o desenho é montado logo depois)
+    setTimeout(() => {
+      const NS = 'http://www.w3.org/2000/svg', el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+      ov.querySelectorAll('#lp-trilha > svg').forEach(sv => {
+        const [rua, tra] = sv.querySelectorAll(':scope > path');
+        if (rua) { const b = rua.cloneNode(); b.setAttribute('stroke', '#0E1A2B'); b.setAttribute('stroke-width', '56'); sv.insertBefore(b, rua); rua.setAttribute('class', 'lp-rua'); rua.setAttribute('stroke-width', '50'); }
+        if (tra) tra.setAttribute('class', 'lp-tra');
+        sv.querySelectorAll('.lp-casa').forEach(g => {
+          const c = g.querySelector('circle'); if (!c) return;
+          const x = +c.getAttribute('cx'), y = +c.getAttribute('cy'), r = +c.getAttribute('r'), s = r * 1.7, fim = r > 35;
+          const cor = fim ? '#F0A46B' : c.getAttribute('fill');
+          g.insertBefore(el('rect', { x: x - s / 2 + 4, y: y - s / 2 + 4, width: s, height: s, rx: 10, fill: '#0E1A2B' }), c);
+          g.insertBefore(el('rect', { class: 'f', x: x - s / 2, y: y - s / 2, width: s, height: s, rx: 10, fill: cor, stroke: '#0E1A2B', 'stroke-width': 3 }), c);
+          c.remove(); g.dataset.x = x; g.dataset.y = y - s / 2;
+        });
+        const p = el('g', { class: 'lp-pino' });
+        p.innerHTML = '<circle cx="0" cy="-30" r="9" fill="#F0A46B" stroke="#0E1A2B" stroke-width="3"/><path d="M-10 -4l4-17h12l4 17z" fill="#F0A46B" stroke="#0E1A2B" stroke-width="3" stroke-linejoin="round"/>';
+        sv.appendChild(p);
+      });
+      const poePino = () => {
+        ov.querySelectorAll('#lp-trilha > svg').forEach(sv => { const g = sv.querySelector('.lp-casa.sel'), p = sv.querySelector('.lp-pino'); if (g && p) p.setAttribute('transform', `translate(${g.dataset.x} ${+g.dataset.y - 4}) scale(1.5)`); });
+        const inf = ov.querySelector('#lp-info'), i = inf && inf.querySelector('i'); if (i && i.style.background) inf.style.setProperty('--mc', i.style.background);
+      };
+      const tri = ov.querySelector('#lp-trilha');
+      if (tri) { tri.addEventListener('click', poePino); tri.addEventListener('keydown', poePino); }
+      poePino();
+    }, 0);
     // ponto final nos títulos grandes: puxa o ponto para perto da letra (a Plus Jakarta 800 deixa um vão)
     ov.querySelectorAll('h1, h3.dsp, h3.t').forEach(h => { h.innerHTML = h.innerHTML.replace(/([^\s>])([.?!])(?=\s|<|$)/g, '$1<span class="pt">$2</span>'); });
     // números dos passos: cores da paleta de módulos
@@ -5764,7 +5800,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 321;
+  const SITE_V = 322;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
