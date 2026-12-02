@@ -2924,7 +2924,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 418</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 419</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -5630,7 +5630,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 318;
+  const SITE_V = 319;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -23679,12 +23679,13 @@ function renderCfgObj() {
   function telaMod(id) {
     const m = mod(id); if (!m) return telaInicio();
     const tabs = (m.tabs || []).filter(tabOk);
+    const ordNum = xs => xs.slice().sort((a, b) => (parseInt(T(() => numTab(a), ''), 10) || -1) - (parseInt(T(() => numTab(b), ''), 10) || -1));
     const it = t => ({ attr: `data-cel="tab:${t}"`, n: E(numTab(t) || '•'), t: E(tituloTab(t)), c: T(() => cxTab(t), null), mc: m.corNav });
     let corpo = '';
-    if (id === 'fin') { const usados = []; corpo = heroFin() + GRUPOS_FIN.map(([g, ts]) => { const v = ts.filter(t => tabs.includes(t)); v.forEach(t => usados.push(t)); return v.length ? `<div class="c-gt">${g}</div>${grade(v.map(it))}` : ''; }).join('');
-      const resto = tabs.filter(t => !usados.includes(t) && t !== 'inicio'); if (resto.length) corpo += `<div class="c-gt">Mais</div>${grade(resto.map(it))}`;
+    if (id === 'fin') { const usados = []; corpo = heroFin() + GRUPOS_FIN.map(([g, ts]) => { const v = ordNum(ts.filter(t => tabs.includes(t))); v.forEach(t => usados.push(t)); return v.length ? `<div class="c-gt">${g}</div>${grade(v.map(it))}` : ''; }).join('');
+      const resto = tabs.filter(t => !usados.includes(t) && t !== 'inicio'); if (resto.length) corpo += `<div class="c-gt">Mais</div>${grade(ordNum(resto).map(it))}`;
       corpo += `<button type="button" class="c-btn s" data-cel="full:inicio">Ver o resumo completo das Finanças</button>`; }
-    else corpo = `<div class="c-card c-hero" style="--celm:${m.corNav}"><span class="c-lab">${E(m.nome)}</span><span class="c-sub" style="font-size:14px;color:var(--ink)">${E(m.desc || '')}</span>${T(() => `<span class="c-sub">${modResumo(m)}</span>`, '')}</div><div class="c-gt">Escolha o que ver</div>${grade(tabs.map(it))}`;
+    else corpo = `<div class="c-card c-hero" style="--celm:${m.corNav}"><span class="c-lab">${E(m.nome)}</span><span class="c-sub" style="font-size:14px;color:var(--ink)">${E(m.desc || '')}</span>${T(() => `<span class="c-sub">${modResumo(m)}</span>`, '')}</div><div class="c-gt">Escolha o que ver</div>${grade(ordNum(tabs).map(it))}`;
     return corpo;
   }
   function telaTab(t) {
