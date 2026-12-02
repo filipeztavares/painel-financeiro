@@ -2924,7 +2924,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 422</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 423</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -5800,7 +5800,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 325;
+  const SITE_V = 326;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -25184,10 +25184,10 @@ html[data-lb="c"].cel.lb-acao-on #lb-acao{display:grid;grid-auto-flow:column;gri
 #lb-acao button+button{border-left:1px solid rgba(255,255,255,.15)}
 #lb-acao button:active{transform:translateY(2px)}
 #lb-acao button:focus-visible{outline:2px solid var(--cobre);outline-offset:-4px;border-radius:12px}
-html[data-lb="c"][data-theme="dark"] #lb-acao{background:var(--cobre);border-color:var(--cobre);box-shadow:3px 3px 0 #0E1A2B}
+html[data-lb="c"][data-theme="dark"].cel.lb-acao-on #lb-acao{background:var(--cobre);border-color:var(--cobre);box-shadow:3px 3px 0 #0E1A2B}
 html[data-lb="c"][data-theme="dark"] #lb-acao button{color:#0E1A2B}
 html[data-lb="c"][data-theme="dark"] #lb-acao button+button{border-left-color:rgba(14,26,43,.2)}
-@media (prefers-color-scheme: dark){ html[data-lb="c"]:not([data-theme="light"]) #lb-acao{background:var(--cobre);border-color:var(--cobre);box-shadow:3px 3px 0 #0E1A2B} html[data-lb="c"]:not([data-theme="light"]) #lb-acao button{color:#0E1A2B} html[data-lb="c"]:not([data-theme="light"]) #lb-acao button+button{border-left-color:rgba(14,26,43,.2)} }
+@media (prefers-color-scheme: dark){ html[data-lb="c"]:not([data-theme="light"]).cel.lb-acao-on #lb-acao{background:var(--cobre);border-color:var(--cobre);box-shadow:3px 3px 0 #0E1A2B} html[data-lb="c"]:not([data-theme="light"]) #lb-acao button{color:#0E1A2B} html[data-lb="c"]:not([data-theme="light"]) #lb-acao button+button{border-left-color:rgba(14,26,43,.2)} }
 html[data-lb="c"].cel.lb-acao-on .main>.wrap{padding-bottom:190px!important}
 html[data-lb="c"].cel.lb-acao-on #cel-lemb{bottom:calc(148px + env(safe-area-inset-bottom))}
 /* folha */
@@ -25419,6 +25419,89 @@ html[data-lb="c"][data-theme="dark"] #lbf-toast button{color:#A8582A}
   new MutationObserver(pintaBarra).observe(root, { attributes: true, attributeFilter: ['data-lb', 'class'] });
   window.lbFolha = { abre, fecha, toast, pintaBarra, folhas: { folhaGasto, folhaCarr, folhaBem, folhaComp, folhaViag, folhaDur } };
   pintaBarra();
+})();
+</script>
+<style id="lb-c-l4css">
+/* v423 · Lote 4: globo no traço do tabuleiro (Novo C) */
+html[data-lb="c"] #p-viagens .vg-modo{display:none}
+html[data-lb="c"] .vg-mapa.vg-globo{background:transparent;border:0;height:clamp(300px,90vw,520px);max-width:520px;margin:0 auto}
+html[data-lb="c"] .vg-globo #vg-gh,html[data-lb="c"] .vg-globo #vg-gluz,html[data-lb="c"] .vg-globo #vg-ggrat{display:none}
+html[data-lb="c"] .vg-globo #vg-gesf{fill:none!important;stroke:var(--tinta);stroke-width:1.4px;stroke-dasharray:2 5;stroke-linecap:round}
+html[data-lb="c"] #vg-gg-paises path{fill:var(--papel);stroke:var(--tinta);stroke-width:.6px}
+html[data-lb="c"] #vg-gg-paises path:hover{fill:var(--card2)}
+html[data-lb="c"] #vg-gg-paises path.st-fui{fill:var(--cobre)}
+html[data-lb="c"] #vg-gg-paises path.st-quero{fill:url(#lb-hq)}
+html[data-lb="c"] #vg-gg-paises path.st-talvez{fill:color-mix(in srgb,var(--cobre) 30%,var(--papel))}
+html[data-lb="c"] #vg-gg-paises path.sel{stroke-width:2px}
+html[data-lb="c"] .vg-globo .vg-pt{fill:var(--papel);stroke:var(--tinta)}
+html[data-lb="c"] .vg-globo .vg-pt.st-fui{fill:var(--cobre)}
+html[data-lb="c"] .vg-globo .vg-pin circle{stroke:var(--tinta)}
+html[data-lb="c"] .vg-globo .vg-pin.st-quero circle{fill:var(--papel)}
+html[data-lb="c"] .vg-globo .vg-pin.st-fui circle{fill:var(--cobre)}
+html[data-lb="c"] .vg-globo .vg-pin.st-talvez circle{fill:color-mix(in srgb,var(--cobre) 30%,var(--papel))}
+html[data-lb="c"] .vg-zoom .btn{width:40px;height:40px;border-radius:50%!important;font-size:18px}
+html[data-lb="c"] .vg-sw{width:14px;height:14px;border-radius:4px;border:1.4px solid var(--tinta)}
+html[data-lb="c"] .vg-sw.fui{background:var(--cobre)}
+html[data-lb="c"] .vg-sw.quero{background:repeating-linear-gradient(45deg,var(--tinta) 0 1.4px,var(--papel) 1.4px 4px)}
+html[data-lb="c"] .vg-sw.talvez{background:color-mix(in srgb,var(--cobre) 30%,var(--papel))}
+html[data-lb="c"] .vg-leg .vg-dot.st-fui{background:var(--cobre)}
+html[data-lb="c"] .vg-mpop{border:var(--traco);border-radius:14px;box-shadow:var(--sombra-pc);background:var(--papel);padding:14px 16px}
+#lb-vg-res{display:none}
+html[data-lb="c"] #lb-vg-res{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+html[data-lb="c"] .lb-vg-n{margin:0;text-align:center;font:500 13px var(--f-ui);color:var(--muted)}
+html[data-lb="c"] .lb-vg-n b{color:var(--ink);font-weight:800}
+html[data-lb="c"] .lb-vg-prox{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;border:var(--traco);border-radius:14px;box-shadow:var(--sombra-pc);background:var(--papel);padding:14px 16px;position:relative}
+html[data-lb="c"] .lb-vg-prox::after{content:"";position:absolute;right:-1px;top:-1px;width:22px;height:22px;background:#5fc2f5;border-left:var(--traco);border-bottom:var(--traco);border-radius:0 12px 0 8px}
+html[data-lb="c"] .lb-vg-prox .l{grid-column:1;font:600 12px var(--f-ui);color:var(--muted)}
+html[data-lb="c"] .lb-vg-prox b{grid-column:1;font:800 16px var(--f-head);color:var(--ink)}
+html[data-lb="c"] .lb-vg-prox .d{grid-column:1;font:700 13px var(--f-ui);color:var(--accent)}
+html[data-lb="c"] .lb-vg-prox .btn{grid-column:2;grid-row:1 / span 3;margin-right:12px}
+/* celular: globo solto sobre o papel, sem título repetido */
+html[data-lb="c"].cel #p-viagens .vg-mpanel{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+html[data-lb="c"].cel #p-viagens .vg-mpanel::after,html[data-lb="c"].cel #p-viagens .vg-mpanel::before{display:none!important}
+html[data-lb="c"].cel #vg-msub,html[data-lb="c"].cel #p-viagens .vg-mpanel>h2 .sec-tog{display:none!important}
+html[data-lb="c"].cel #p-viagens .vg-mpanel>h2{font-size:0!important;margin:0 0 -8px!important;display:flex;justify-content:flex-end;min-height:0}
+html[data-lb="c"].cel #p-viagens .vg-mpanel>h2 .ibtn{font-size:12px}
+.lb-vg-dica{display:none}
+html[data-lb="c"].cel .lb-vg-dica{display:block;margin:0;text-align:center;font:500 12px var(--f-ui);color:var(--muted)}
+</style>
+<script id="lb-c-l4js">
+/* v423 · Lote 4 do protótipo (só Novo C): o globo das viagens no traço do tabuleiro.
+   Só muda a visualização; os dados continuam os de hoje (state.viag.fui, lugares, viagens). Fonte: painel/diretoria/prototipo/lote4.js */
+(function () {
+  if (window.lbGlobo) return;
+  const root = document.documentElement, $ = id => document.getElementById(id), C = () => root.getAttribute('data-lb') === 'c';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const T = (f, d) => { try { const r = f(); return r === undefined ? d : r; } catch (e) { return d; } };
+  const hoje = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  const dm = iso => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : '';
+  function prox() { const v = state.viag || {}, hj = hoje(); return (v.viagens || []).filter(x => x.ida && x.ida >= hj && x.st !== 'concluida').sort((a, b) => a.ida < b.ida ? -1 : 1)[0] || null; }
+  // hachurado do "Quero ir" dentro do svg do globo
+  function defs() { const s = $('vg-gsvg'); if (!s || s.querySelector('#lb-hq')) return;
+    const d = s.querySelector('defs'); if (!d) return;
+    d.insertAdjacentHTML('beforeend', '<pattern id="lb-hq" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" style="fill:var(--papel)"/><line x1="0" y1="0" x2="0" y2="4" style="stroke:var(--tinta);stroke-width:1.4"/></pattern>'); }
+  // pino da próxima viagem: realça o lugar dela (o globo redesenha os pinos a cada quadro)
+  function pino() { let st = $('lb-vg-prox'); if (!st) { st = document.createElement('style'); st.id = 'lb-vg-prox'; document.head.append(st); }
+    const x = prox(); st.textContent = x && x.lugar ? `html[data-lb="c"] #vg-gg-pins [data-lugar="${CSS.escape(x.lugar)}"] circle:not(.halo){r:7px;fill:var(--cobre)!important;stroke:var(--tinta)!important;stroke-width:2px}` : ''; }
+  // embaixo do globo: países e o cartão da próxima viagem
+  function resumo() {
+    const w = document.querySelector('#p-viagens .vg-mwrap'); if (!w) return; let r = $('lb-vg-res');
+    if (!C()) { if (r) r.remove(); return; }
+    if (!r) { r = document.createElement('div'); r.id = 'lb-vg-res'; }
+    const lg = w.parentElement.querySelector('.vg-leg'); (lg || w).after(r);
+    const v = state.viag || {}, fu = (v.fui || []).filter(c => T(() => VG_UN.includes(c), true)), conts = new Set(fu.map(c => T(() => vgContDe(c), ''))), x = prox();
+    const dias = x ? Math.round((new Date(x.ida + 'T12:00:00') - new Date(hoje() + 'T12:00:00')) / 864e5) : 0;
+    r.innerHTML = `<p class="lb-vg-dica">arraste para girar · toque num país para marcar</p><p class="lb-vg-n"><b>${fu.length} ${fu.length === 1 ? 'país' : 'países'}</b> · ${Math.round(fu.length / 195 * 100)}% do mundo · ${conts.size} ${conts.size === 1 ? 'continente' : 'continentes'}</p>
+      ${x ? `<div class="lb-vg-prox"><span class="l">Próxima viagem</span><b>${esc(x.lugarNome || x.nome)}</b><span class="d">${dias === 0 ? 'é hoje' : `faltam ${dias} ${dias === 1 ? 'dia' : 'dias'}`} · ${dm(x.ida)} a ${dm(x.volta)}</span><button type="button" class="btn ghost tiny" data-vgrabre="${esc(x.id)}">Ver o roteiro</button></div>`
+        : '<div class="lb-vg-prox vz"><span class="l">Próxima viagem</span><b>Nenhuma viagem marcada</b><button type="button" class="btn ghost tiny" data-tab="viagcmp">Comparar destinos</button></div>'}`;
+  }
+  function globoSo() { if (!C()) return; const b = document.querySelector('#p-viagens [data-vgmodo="globo"]'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); }
+  function tudo() { if (!C()) { resumo(); return; } defs(); pino(); resumo(); globoSo(); }
+  const k = $('kpi-vg'); if (k) new MutationObserver(tudo).observe(k, { childList: true });
+  const g = $('vg-globo'); if (g) new MutationObserver(defs).observe(g, { childList: true });
+  new MutationObserver(tudo).observe(root, { attributes: true, attributeFilter: ['data-lb'] });
+  window.lbGlobo = { tudo };
+  tudo();
 })();
 </script>
 <script>
