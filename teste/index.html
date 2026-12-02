@@ -2924,7 +2924,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 414</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 415</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -5630,7 +5630,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 314;
+  const SITE_V = 315;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -14344,8 +14344,10 @@ function chart(el, roEl, n, series, fmtY, xLabel, startCursor, fmtR = fm) {
     s.v.forEach((v, j) => { if (v == null || !isFinite(v)) { pen = false; return; } d += (pen ? 'L' : 'M') + X(j).toFixed(1) + ' ' + Y(v).toFixed(1); pen = true; });
     return `<path data-si="${si}" d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w || 2}" stroke-linejoin="round" ${s.dash ? 'stroke-dasharray="5 4"' : ''}/>`;
   }).join('');
+  // G3 (Novo C): ponto e valor na ponta da linha principal; escondido nos outros visuais
+  let fim = ''; { const s0 = series.find(s => !s.bars && !s.dots); if (s0) { let j = s0.v.length - 1; while (j >= 0 && (s0.v[j] == null || !isFinite(s0.v[j]))) j--; if (j >= 0) { const fx = X(j), fy = Y(s0.v[j]); fim = `<g class="lb-fim" aria-hidden="true"><circle cx="${fx.toFixed(1)}" cy="${fy.toFixed(1)}" r="4"/><text x="${(fx - 8).toFixed(1)}" y="${Math.max(pt + 10, fy - 9).toFixed(1)}" text-anchor="end">${esc(String(fmtR(s0.v[j])))}</text></g>`; } } }
   const chNome = ((el.closest('section') || el).querySelector('h2, h3') || {}).textContent || 'Gráfico';
-  el.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(chNome.trim() + ': ' + series.map(x => x.name).filter(Boolean).join(', '))}">${g}${zero}${xt}${paths}<line class="cursor" x1="0" x2="0" y1="${pt}" y2="${Hh - pb}" visibility="hidden"/><rect x="${pl}" y="${pt}" width="${W - pl - pr}" height="${Hh - pt - pb}" fill="transparent"/></svg>`;
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="${esc(chNome.trim() + ': ' + series.map(x => x.name).filter(Boolean).join(', '))}">${g}${zero}${xt}${paths}${fim}<line class="cursor" x1="0" x2="0" y1="${pt}" y2="${Hh - pb}" visibility="hidden"/><rect x="${pl}" y="${pt}" width="${W - pl - pr}" height="${Hh - pt - pb}" fill="transparent"/></svg>`;
   const svg = el.querySelector('svg'), cur = svg.querySelector('.cursor');
   const show = t => {
     roEl.innerHTML = `<span>${xLabel(t)}</span>` + series.filter(s => s.v[t] != null).map(s => `<span><i style="color:${s.c};font-style:normal" aria-hidden="true">●</i> ${esc(s.name)}: <b>${fmtR(s.v[t])}</b></span>`).join('');
@@ -24642,7 +24644,7 @@ html[data-lb="c"] .sec-band{background:none;border:0;box-shadow:none;border-radi
 html[data-lb="c"] .sec-band h2{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
 html[data-lb="c"] .sec-band h2::before{display:none}
 html[data-lb="c"] .sec-band .hint{color:var(--muted);font-size:13px}
-html[data-lb="c"] .panel>h2:first-child,html[data-lb="c"] .panel>.row:first-child:has(h2){background:none!important;border:0!important;border-radius:0!important;margin:0 0 12px!important;padding:0!important;color:var(--ink)}
+html[data-lb="c"] .panel>h2:first-child,html[data-lb="c"] .panel>.row:first-child:has(h2){background:none!important;border:0!important;border-radius:0!important;margin:0 0 12px!important;padding:0 54px 0 0!important;min-height:28px;color:var(--ink)}
 html[data-lb="c"] .panel>h2:first-child,html[data-lb="c"] .panel>.row:first-child:has(h2) h2{color:var(--ink)!important;font-size:18px;font-weight:800;letter-spacing:-.02em}
 html[data-lb="c"] .panel>h2:first-child::before,html[data-lb="c"] .panel>.row:first-child:has(h2) h2::before{display:none}
 html[data-lb="c"] .panel>h2.tem-guia:first-child,html[data-lb="c"] .panel>.row.tem-guia:first-child:has(h2){padding-right:86px!important;min-height:30px}
@@ -24756,7 +24758,6 @@ html[data-lb="c"] #cel-view .c-btn.p{background:var(--tinta);color:var(--bg);box
 html[data-lb="c"] #cel-view .c-btn.s{background:var(--papel);color:var(--ink);box-shadow:2px 2px 0 var(--tinta)}
 html[data-lb="c"] #cel-view .c-btn:active{transform:translate(2px,2px);box-shadow:none}
 html[data-lb="c"] #cel-view .c-alert{border:var(--traco)}
-html[data-lb="c"] #cel-lemb button{border:var(--traco)!important;box-shadow:var(--sombra-pc)!important}
 html[data-lb="c"] .nav-modbox *{text-transform:none!important;letter-spacing:0!important}
 
 /* ---- tabelas viram listas (celular) ---- */
@@ -24779,6 +24780,48 @@ html[data-lb="c"] .nav-modbox *{text-transform:none!important;letter-spacing:0!i
   html[data-lb="c"] table.lb-lista tr.totrow td{background:none!important;border:0!important}
   html[data-lb="c"] .tscroll:has(> table.lb-lista){overflow:visible}
 }
+
+/* ===== Branding · ajustes 1 sobre c.css (02/12/2026) =====
+   Colar no FIM de c.css. Tudo continua preso a html[data-lb="c"].
+   Base: protótipo aprovado (marca/layout-2026-12/prototipo) e skills lifeboard-marca / lifeboard-layout. */
+
+/* 1. Campos são peças: traço de tinta inteiro (hoje está fraco, 22%), raio 12, sem sombra.
+      Ao focar, ganham a sombra dura cobre, como no protótipo. */
+html[data-lb="c"] input:not([type=checkbox]):not([type=radio]):not([type=range]),
+html[data-lb="c"] select,html[data-lb="c"] textarea{
+  border:1.6px solid var(--tinta);border-radius:12px;background:var(--field);color:var(--ink);font-weight:600;min-height:40px}
+html[data-lb="c"] input:not([type=checkbox]):not([type=radio]):not([type=range]):focus,
+html[data-lb="c"] select:focus,html[data-lb="c"] textarea:focus{
+  outline:none;border-color:var(--tinta);box-shadow:2px 2px 0 var(--cobre-esc)}
+html[data-lb="c"].cel input:not([type=checkbox]):not([type=radio]):not([type=range]),
+html[data-lb="c"].cel select{min-height:44px;font-size:15px}  /* 15px evita o zoom do iPhone ao tocar */
+
+/* 2. Rótulos dos campos: 12,5px, 600, cinza. Sem caixa alta (já zerado) e sem peso 700. */
+html[data-lb="c"] :is(label,.lbl,.c-lab){font-size:12px;font-weight:600;color:var(--muted)}
+
+/* 3. (i) e (?) lado a lado precisam do mesmo traço: o (i) está fino (1px) e o (?) grosso. */
+html[data-lb="c"] :is(.ibtn,.info-i,.guia-btn){border:1.6px solid var(--tinta)!important;border-radius:50%;width:22px;height:22px;
+  display:inline-grid;place-items:center;font:800 12px var(--f-ui);color:var(--ink)!important;background:var(--papel)!important}
+
+/* 4. Botão flutuante da agenda (celular) vira peça: traço + sombra dura cobre, igual às ações redondas. */
+html[data-lb="c"] #cel-lemb .bola{border:1.6px solid var(--tinta)!important;box-shadow:3px 3px 0 var(--cobre-esc)!important}
+html[data-lb="c"] #cel-lemb .bola:active{transform:translate(2px,2px);box-shadow:none!important}
+
+/* 5. Toque nunca deixa contorno nem linha (pedido do Filipe no protótipo). */
+html[data-lb="c"] :is(button,a,.md-card,.c-cx,.c-tile,.c-rw){-webkit-tap-highlight-color:transparent}
+html[data-lb="c"] :is(button,a,.md-card,.c-cx,.c-tile,.c-rw):focus:not(:focus-visible){outline:none}
+
+/* 6. Número grande com centavos menores (padrão do layout). Vale onde o painel já separa os centavos em <small>. */
+html[data-lb="c"] :is(.kpi .v,#cel-view .c-big) small{font-size:.5em;font-weight:800;letter-spacing:0}
+
+/* 7. Peças dentro de peças: o tracejado está claro demais no tema escuro; sobe um pouco. */
+html[data-lb="c"][data-theme="dark"] :is(.panel,fieldset) :is(.panel,fieldset,.c-card){border-color:rgba(238,242,248,.32)}
+@media (prefers-color-scheme: dark){ html[data-lb="c"]:not([data-theme="light"]) :is(.panel,fieldset) :is(.panel,fieldset,.c-card){border-color:rgba(238,242,248,.32)} }
+html[data-lb="c"] #cel-lemb .lc{border:var(--traco);border-radius:16px;box-shadow:4px 4px 0 var(--tinta)}
+/* G3: valor na ponta da linha principal (desenhado pelo c.js) */
+html[data-lb="c"] .lb-fim circle{fill:var(--papel);stroke:var(--s1);stroke-width:2.2}
+html[data-lb="c"] .lb-fim text{fill:var(--ink);font-size:11px;font-weight:800}
+.lb-fim{display:none} html[data-lb="c"] .lb-fim{display:inline}
 </style>
 <script id="lb-c-js">
 /* Novo C · Desenhado: tabelas que viram listas. Só age com html[data-lb="c"]. */
