@@ -796,6 +796,10 @@ input.fatcat:focus { cursor: text; }
 .fech input.fatcat.bad, #tbl-fat input.fatcat.bad { border-color: #c0392b; }
 #tbl-fat input.fatcat.bad { border-color: var(--neg, #c0392b); box-shadow: 0 0 0 2px rgba(192,57,43,.2); }
 #fat-prev { margin-top: 14px; }
+.bk-banco { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 12px 14px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card, var(--bg)); grid-column: 1 / -1; }
+.bk-banco .bk-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bk-banco .bk-txt span { color: var(--muted); font-size: 13px; }
+.bk-banco .btn:disabled { opacity: .55; cursor: default; }
 tr.og td { font-weight: 700; background: var(--field); }
 #tbl-orc-rec input, #tbl-orc-cat input, #tbl-orc-rec select, #tbl-orc-cat select, #tbl-fech input { min-width: 90px; }
 #tbl-orc-rec input[type=text] { min-width: 160px; }
@@ -2924,7 +2928,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 426</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 427</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -4327,6 +4331,7 @@ body.ct-modal { overflow: hidden; }
       </fieldset>
       <fieldset>
         <legend>Importar fatura ou extrato</legend>
+        <div class="bk-banco" id="bk-banco" hidden><div class="bk-txt"><b>Direto do banco</b><span id="bk-info" role="status" aria-live="polite">Lendo…</span></div><button type="button" class="btn" id="bk-abrir" aria-label="Conferir os lançamentos que vieram do banco">Conferir</button></div>
         <div class="gas-drop" id="gas-drop" role="button" tabindex="0" aria-label="Escolher os arquivos da fatura ou do extrato"><b>Solte aqui os arquivos da fatura ou do extrato</b><span>ou clique para escolher · CSV, OFX, PDF ou o ZIP do banco, vários de uma vez</span><input type="file" id="gas-file" multiple hidden accept=".csv,.ofx,.txt,.pdf,.zip,text/csv,application/pdf,application/zip,application/x-ofx"></div>
         <div class="gas-senha" id="gas-senha" hidden role="group" aria-labelledby="gas-senha-t"><b id="gas-senha-t">Este arquivo tem senha</b><span>Digite a senha e clique em Abrir. Muitos bancos usam os 6 primeiros números do seu CPF.</span><div class="gas-senha-l"><input type="password" id="fat-senha" autocomplete="off" placeholder="senha do arquivo" aria-label="Senha do arquivo"><button type="button" class="btn" id="gas-senha-ok">Abrir</button></div></div>
         <label>Cartão<input type="text" class="name" id="fat-conta" value="Nubank" list="bancos-lista" placeholder="digite ou escolha o banco"></label>
@@ -5803,7 +5808,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 329;
+  const SITE_V = 330;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -17475,12 +17480,12 @@ function fatResumo() {
 function renderFatPrev() {
   const box = $('fat-prev');
   if (!fatPrev) { box.innerHTML = ''; return; }
-  box.innerHTML = `<h2>Conferir a fatura antes de importar</h2><p class="hint">${fatPrev.lotes.map(l => `Fatura de ${mLabel(mIndex(l.comp))}: ${l.itens.length} lançamentos, ${fm(l.itens.reduce((s, i) => s + i.valor, 0))}${l.pagos ? ` (ignorei ${l.pagos} pagamento${l.pagos > 1 ? 's' : ''} da fatura)` : ''}`).join(' · ')}. Os gastos entram no mês da fatura. Confira as categorias antes de importar.</p>
+  box.innerHTML = `<h2>Conferir a fatura antes de importar</h2><p class="hint">${fatPrev.lotes.map(l => `Fatura ${l.itens[0] && l.itens[0].bid && l.banco ? l.banco + ' ' : 'de '}${mLabel(mIndex(l.comp))}: ${l.itens.length} lançamentos, ${fm(l.itens.reduce((s, i) => s + i.valor, 0))}${l.pagos ? ` (ignorei ${l.pagos} pagamento${l.pagos > 1 ? 's' : ''} da fatura)` : ''}`).join(' · ')}. Os gastos entram no mês da fatura. Confira as categorias antes de importar.</p>
     <p class="hint">A categoria funciona como numa planilha: digite (basta o começo, como "rest" ou "merc") ou escolha na lista, Enter desce para a linha de baixo, e dá para colar uma coluna inteira copiada do Excel ou Sheets a partir da linha selecionada. Ao mudar uma linha, as outras com a mesma descrição mudam junto, se você ainda não tiver mexido nelas.</p>
     <div class="chips" id="fat-chips" style="margin:6px 0 10px"></div>
     <datalist id="fat-cats">${cats().map(c => `<option value="${esc(c.nome)}"></option>`).join('')}</datalist>
     <div class="tscroll" style="max-height:420px;overflow:auto"><table id="tbl-fat"><thead><tr><th>Data</th><th>Descrição</th><th>Valor</th><th>Categoria</th><th>Fatura</th></tr></thead><tbody>
-    ${fatPrev.itens.map((i, j) => `<tr${i.rep ? ' style="opacity:.45"' : ''}><td>${i.data.split('-').reverse().join('/')}</td><td class="name">${esc(i.desc)}</td><td class="${i.valor < 0 ? 'pos' : ''}">${fm(i.valor)}</td><td class="name">${i.rep ? 'já importado' : `<input type="text" class="name fatcat" data-fatcat="${j}" value="${esc(i.cat)}" autocomplete="off" spellcheck="false" aria-label="Categoria de ${esc(i.desc)}">`}</td><td>${mLabel(mIndex(i.comp))}</td></tr>`).join('')}
+    ${fatPrev.itens.map((i, j) => `<tr${i.rep ? ' style="opacity:.45"' : ''}><td>${i.data.split('-').reverse().join('/')}</td><td class="name">${esc(i.desc)}</td><td class="${i.valor < 0 ? 'pos' : ''}">${fm(i.valor)}</td><td class="name">${i.rep ? 'já importado' : `<input type="text" class="name fatcat" data-fatcat="${j}" value="${esc(i.cat)}" autocomplete="off" spellcheck="false" aria-label="Categoria de ${esc(i.desc)}">`}</td><td>${i.bid && i.conta ? esc(i.conta) + ' · ' : ''}${mLabel(mIndex(i.comp))}</td></tr>`).join('')}
     </tbody></table></div>
     <div class="btns" style="margin-top:10px"><button class="btn" type="button" id="fat-go">Importar lançamentos</button><button class="btn ghost" type="button" id="fat-cancel">Cancelar</button></div>`;
   fatBotao();
@@ -17568,9 +17573,72 @@ function sugereExt(desc, valor) {
 function extItem(l) {
   const t = extTipo(l.rot); if (!t || t.tipo === 'ign') return null;
   const nd = normDesc(l.desc), forma = /pix/.test(nd) ? 'Pix' : /boleto/.test(nd) ? 'Boleto' : /debito/.test(nd) ? 'Débito' : /transfer/.test(nd) ? 'Transferência' : '';
-  return { data: l.data, desc: l.desc, valor: t.tipo === 'rec' ? l.v : -l.v, comp: l.data.slice(0, 7), cat: t.tipo === 'cat' ? t.cat : l.rot, linha: t.linha || '', forma, conta: $('ext-conta').value.trim(), origem: 'extrato', sync: false };
+  return { data: l.data, desc: l.desc, valor: t.tipo === 'rec' ? l.v : -l.v, comp: l.data.slice(0, 7), cat: t.tipo === 'cat' ? t.cat : l.rot, linha: t.linha || '', forma, conta: l.conta || $('ext-conta').value.trim(), origem: 'extrato', sync: false };
 }
 let extPrev = null;
+// ---------- banco1: lançamentos que vêm do banco (Pluggy, só o dono) ----------
+let BK = null, bkLido = 0;
+function bkVistosMap() { const g = state.gastosCfg || (state.gastosCfg = {}); return g.bancoVistos || (g.bancoVistos = {}); }
+function bkNovos() { if (!BK) return []; const v = bkVistosMap(); return (BK.itens || []).filter(x => !v[x.id]); }
+function bkVistos(lista) {
+  const ids = (lista || []).filter(x => x.bid); if (!ids.length) return; const v = bkVistosMap();
+  ids.forEach(x => { v[x.bid] = x.data || 1; });
+  const lim = BK && BK.desde ? BK.desde : ''; if (lim) Object.keys(v).forEach(k => { if (typeof v[k] === 'string' && v[k] < lim) delete v[k]; });
+  save(); setTimeout(bkMostrar, 0);
+}
+function bkQuando(iso) { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' às ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
+function bkMostrar() {
+  const box = $('bk-banco'); if (!box) return; if (!BK) { box.hidden = true; return; }
+  const n = bkNovos().length, bancos = [...new Set((BK.contas || []).map(c => c.banco))];
+  box.hidden = false;
+  $('bk-info').textContent = `${bancos.join(', ')} · buscado em ${bkQuando(BK.em)} · ${n ? plural(n, 'lançamento novo', 'lançamentos novos') : 'nada novo para conferir'}${(BK.avisos || []).length ? ' · ' + BK.avisos.join('; ') : ''}`;
+  const b = $('bk-abrir'); b.disabled = !n; b.textContent = n ? 'Conferir' : 'Em dia';
+}
+async function bkCarregar(forcar) {
+  if (!souDono || !db || (!forcar && Date.now() - bkLido < 300000)) return bkMostrar(); bkLido = Date.now();
+  try { const d = await db.doc('privado/banco').get(); BK = d.exists ? clone(d.data()) : null; } catch (e) { BK = null; }
+  bkMostrar();
+}
+function bkSeparaParc(desc, parc) {
+  if (!parc) { const m = desc.match(/\s+(\d{1,2})\s*\/\s*(\d{1,2})\s*$/); if (m && +m[1] <= +m[2]) { parc = `${m[1]}/${m[2]}`; desc = desc.slice(0, m.index).trim(); } }
+  return { desc, parc };
+}
+function bkAbrir() {
+  const novos = bkNovos(); if (!novos.length) return;
+  const contas = BK.contas || [], lotes = {}, linhas = [], bF = new Set(), bE = new Set(), ok = c => c && c !== 'ign' && cats().some(k => k.nome === c);
+  novos.forEach(x => {
+    const ct = contas[x.c] || {}, banco = ct.banco || '';
+    if (ct.tipo === 'fatura') {
+      const { desc, parc } = bkSeparaParc(x.desc, x.parc), r = itensFatura([{ data: x.d, desc, valor: x.v, parc, catB: '' }]), it = r.itens[0];
+      if (!it) { linhas.push(null); bkVistosMap()[x.id] = x.d; return; }   // pagamento da fatura: não entra
+      if (it.cat === 'Outros' && ok(x.ci)) it.cat = x.ci;
+      const comp = x.comp || x.d.slice(0, 7); Object.assign(it, { comp, conta: banco, bid: x.id });
+      const k = banco + '|' + comp; (lotes[k] || (lotes[k] = { nome: banco, comp, itens: [], pagos: 0, banco })).itens.push(it); bF.add(banco);
+    } else {
+      const desc = x.desc.replace(/\|/g, ' · '), s = sugereExt(desc, x.v), l = { data: x.d, desc, v: x.v, rot: s.rot, como: s.como, conta: banco + ' conta', bid: x.id };
+      if (s.como === 'confira' && x.ci === 'ign') { l.rot = EXT_IGN; l.como = 'banco'; }
+      else if (s.como === 'confira' && x.v < 0 && ok(x.ci)) { l.rot = x.ci; l.como = 'banco'; }
+      linhas.push(l); bE.add(banco);
+    }
+  });
+  const ls = linhas.filter(Boolean), lt = Object.values(lotes).sort((a, b) => a.comp.localeCompare(b.comp));
+  if (bF.size === 1) $('fat-conta').value = [...bF][0];
+  if (bE.size === 1) $('ext-conta').value = [...bE][0] + ' conta';
+  const keys = contarChaves(allItens());
+  const itens = lt.flatMap(l => l.itens.map(it => { const k2 = chave(it), c = keys.get(k2) || 0; if (c > 0) keys.set(k2, c - 1); return Object.assign(it, { rep: c > 0 }); }));
+  fatPrev = itens.length ? { itens, lotes: lt } : null;
+  ls.sort((a, b) => a.data.localeCompare(b.data)).forEach(l => { const it = extItem(l); if (!it) return; const k2 = chave(it), c = keys.get(k2) || 0; if (c > 0) { keys.set(k2, c - 1); l.rep = true; } });
+  extPrev = ls.length ? { linhas: ls } : null;
+  if (!itens.length && !ls.length) { save(); bkMostrar(); impPop('gas', 'ok', 'Nada para conferir', ['O que veio do banco eram só pagamentos de fatura, que não entram.']); return; }
+  renderFatPrev(); renderExtPrev();
+  const nRF = itens.filter(i => i.rep).length, nRE = ls.filter(l => l.rep).length, res = [];
+  if (itens.length) res.push(`Cartão (${[...bF].join(', ')}): ${plural(itens.length, 'gasto', 'gastos')}${nRF ? `, ${nRF} já no painel` : ''}.`);
+  if (ls.length) res.push(`Conta (${[...bE].join(', ')}): ${plural(ls.length, 'movimentação', 'movimentações')}${nRE ? `, ${nRE} já no painel` : ''}.`);
+  impPop('gas', 'ok', 'Lançamentos do banco', [...res, 'A categoria vem sugerida. Nada foi salvo ainda: clique em Conferir para revisar e importar.'], 'Conferir', itens.length ? 'fat-prev' : 'ext-prev');
+}
+$('bk-abrir').addEventListener('click', bkAbrir);
+{ const rg = renderGastos; renderGastos = function () { const r = rg.apply(this, arguments); bkCarregar(); return r; }; }
+
 // Nubank: Data, Valor, Identificador, Descrição. C6 Bank: cabeçalho do banco antes da tabela e colunas Data Lançamento, Título, Descrição, Entrada(R$), Saída(R$)
 function lerExtrato(nome, texto) {
   const all = parseCSV(texto.replace(/^\uFEFF/, '')), DATAS = ['data', 'date', 'data lancamento'];
@@ -17640,7 +17708,7 @@ $('ext-prev').addEventListener('click', e => {
   if (e.target.id !== 'ext-go' || !extPrev) return;
   extPrev.linhas.forEach(l => { if (l.man || l.como === 'aprendido') memSet(normDesc(l.desc), l.v, l.rot); });
   const novos = extPrev.linhas.filter(l => !l.rep).map(extItem).filter(Boolean);
-  const res = addItens(novos, 'extrato'); save(); salvarMeses(res.meses);
+  bkVistos(extPrev.linhas); const res = addItens(novos, 'extrato'); save(); salvarMeses(res.meses);
   $('ext-msg').textContent = `${res.n} lançamentos importados${res.dup ? `, ${res.dup} repetidos ignorados` : ''}. Receitas e deduções entram no fechamento do mês.`;
   impPop('ext', 'ok', `${plural(res.n, 'lançamento importado', 'lançamentos importados')} do extrato`, [...(res.dup ? [`${plural(res.dup, 'repetido ignorado', 'repetidos ignorados')}.`] : []), 'Gastos, receitas e deduções já entram no fechamento do mês.']);
   extPrev = null; renderExtPrev();
@@ -17721,7 +17789,7 @@ $('fat-prev').addEventListener('click', e => {
   if (e.target.id === 'fat-cancel') { fatPrev = null; $('gas-file').value = ''; $('fat-msg').textContent = ''; renderFatPrev(); return; }
   if (e.target.id !== 'fat-go' || !fatPrev) return;
   const conta = $('fat-conta').value.trim();
-  const res = addItens(fatPrev.itens.filter(i => !i.rep).map(i => ({ data: i.data, desc: i.desc, valor: i.valor, comp: i.comp, cat: i.cat, forma: 'Cartão de crédito', conta, parcela: i.parcela, obs: '' })), 'fatura');
+  const res = addItens(fatPrev.itens.filter(i => !i.rep).map(i => ({ data: i.data, desc: i.desc, valor: i.valor, comp: i.comp, cat: i.cat, forma: 'Cartão de crédito', conta: i.conta || conta, parcela: i.parcela, obs: '' })), 'fatura'); bkVistos(fatPrev.itens);
   salvarMeses(res.meses);
   $('fat-msg').textContent = `${res.n} lançamentos importados${res.dup ? `, ${res.dup} repetidos ignorados` : ''}.`;
   impPop('fat', 'ok', `${plural(res.n, 'lançamento importado', 'lançamentos importados')} da fatura`, [...(res.dup ? [`${plural(res.dup, 'repetido ignorado', 'repetidos ignorados')}.`] : []), 'Eles já aparecem em Gastos e no fechamento do mês.']);
