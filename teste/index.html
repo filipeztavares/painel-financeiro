@@ -505,7 +505,7 @@ html.lb-olho input[type="number"]:not(:focus), html.lb-olho input.num-milhar:not
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 331;
+  const SITE_V = 332;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -1558,6 +1558,12 @@ input.fatcat:focus { cursor: text; }
 #fat-prev { margin-top: 14px; }
 .bk-banco { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 12px 14px; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card, var(--bg)); grid-column: 1 / -1; }
 .bk-banco .bk-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bk-sair { margin: 14px 0 10px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.bk-sair h3 { margin: 0 0 4px; font-size: 15px; }
+.bk-sair ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.bk-sair label { display: flex !important; flex-direction: row !important; gap: 8px; align-items: center; cursor: pointer; text-transform: none !important; letter-spacing: normal !important; font-size: 14px !important; font-weight: 600 !important; color: var(--ink) !important; margin: 0 !important; }
+.bk-sair label .subdet { font-weight: 400; color: var(--muted); }
+.bk-sair input[type=checkbox] { width: 18px; height: 18px; margin: 0; flex: none; }
 .bk-banco .bk-txt span { color: var(--muted); font-size: 13px; }
 .bk-banco .btn:disabled { opacity: .55; cursor: default; }
 tr.og td { font-weight: 700; background: var(--field); }
@@ -3688,7 +3694,7 @@ body.ct-modal { overflow: hidden; }
     </div>
     <div class="nav-mobile-sub" id="navMobileSub"></div>
   </div>
-  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 428</div></div>
+  <div class="side-foot"><div class="r"><span class="status-dot loading" id="saveDot"></span><span class="save" id="saveState">carregando…</span><button type="button" id="demoBtn" aria-pressed="false">Modo demonstração</button></div><div class="src">Focus atualizado toda segunda · versão 429</div></div>
 </nav>
 <div class="sino-pop" id="sino-pop" role="dialog" aria-label="Atualizações das bases" hidden></div>
 <div class="sino-pop" id="pess-pop" role="dialog" aria-label="Seus avisos" hidden></div>
@@ -4886,6 +4892,7 @@ body.ct-modal { overflow: hidden; }
         <div class="params cad-params ac-params ac-3">
       <fieldset class="ac-imp">
         <legend><span class="cad-n">1</span>Importe da corretora</legend>
+        <div class="bk-banco" id="bk-cart" hidden><div class="bk-txt"><b>Direto do banco</b><span id="bk-cart-info" role="status" aria-live="polite">Lendo…</span></div><button type="button" class="btn" id="bk-cart-abrir" aria-label="Conferir as aplicações que vieram do banco">Conferir</button></div>
         <div class="gas-drop" id="cor-drop" role="button" tabindex="0" aria-label="Escolher os PDFs ou CSVs da corretora"><b>Solte aqui os PDFs ou CSVs da corretora</b><span>ou clique para escolher · posição, custódia ou movimentações, vários de uma vez</span><input type="file" id="cor-file" multiple hidden accept=".pdf,.csv,.txt,application/pdf,text/csv"></div>
         <p class="hint full" id="cor-msg" role="status">Dois tipos de arquivo. <b>Posição ou custódia</b> (ex.: Extrato de Custódia do Nubank, relatório mensal do C6, posição em CSV da B3): cadastra as aplicações novas e atualiza o valor atual das que você já tem. <b>Extrato de movimentações</b> (ex.: extrato detalhado mensal da Toro/Santander): soma juros, cupons, amortizações, resgates e proventos de cada aplicação e preenche o "Já recebido". Pode mandar vários de uma vez; você confere antes de salvar.</p>
       </fieldset>
@@ -15692,7 +15699,7 @@ function posCandidatos(r) {
   return ativos().map(a => { let s = 0; const n1 = normDesc(a.nome + ' ' + (a.inst || ''));
     if (r.data && a.data === r.data) s += 3; if (r.aplic && Math.abs(+a.aplic - r.aplic) <= Math.max(1, r.aplic * 0.01)) s += 3; if (r.venc && a.venc === r.venc) s += 2;
     if (toks.some(t => n1.includes(t))) s += 2; if ((r.grupo === 'caixinha' || r.grupo === 'fundo') && normDesc(a.nome).length > 4 && (normDesc(a.nome) === normDesc(r.nome) || normDesc(r.nome).startsWith(normDesc(a.nome)))) s += 6;
-    if (r.taxa != null && +a.taxa === r.taxa) s += 1; if (!!ATIVO_RV[a.tipo] !== !!ATIVO_RV[r.tipo]) s -= 5;
+    if (r.taxa != null && +a.taxa === r.taxa) s += 1; if (r.plg && a.plg === r.plg) s += 20; if (!!ATIVO_RV[a.tipo] !== !!ATIVO_RV[r.tipo]) s -= 5;
     return { a, s }; }).filter(x => x.s >= 2).sort((x, y) => y.s - x.s);
 }
 let posPrev = null;
@@ -15724,10 +15731,10 @@ function aplicarPos() {
   posPrev.linhas.forEach(r => {
     if (r.acao === 'ignorar') return;
     if (r.acao === 'nova') { const tp = TIPOS[r.tipo] || {}, rv = !!ATIVO_RV[r.tipo];
-      state.ativos = ativos().concat({ id: uid(), nome: r.nome, inst: r.inst || r.banco || '', tipo: r.tipo, idx: rv ? '' : (tp.idxs || []).includes(r.idx) ? r.idx : (tp.idxs || ['pos'])[0], taxa: rv ? '' : r.taxa ?? (r.idx === 'pos' ? 100 : 0), adm: tp.fundo ? 0 : '', cc: 'lp', data: r.data || r.ref, venc: r.venc || '', aplic: r.aplic || r.atual, atual: r.atual, receb: 0, liq: r.liq || 'Diária', classe: '' });
+      state.ativos = ativos().concat({ id: uid(), nome: r.nome, inst: r.inst || r.banco || '', tipo: r.tipo, idx: rv ? '' : (tp.idxs || []).includes(r.idx) ? r.idx : (tp.idxs || ['pos'])[0], taxa: rv ? '' : r.taxa ?? (r.idx === 'pos' ? 100 : 0), adm: tp.fundo ? 0 : '', cc: 'lp', data: r.data || r.ref, venc: r.venc || '', aplic: r.aplic || r.atual, atual: r.atual, receb: 0, liq: r.liq || 'Diária', classe: '', ...(r.plg ? { plg: r.plg } : {}) });
       nN++; nomes.push(`nova: ${r.nome}`); return; }
     state.ativos = ativos().map(a => { if (a.id !== r.acao) return a; nA++; nomes.push(`${a.nome}: ${fm(+a.atual || 0)} → ${fm2(r.atual)}`);
-      return Object.assign({}, a, { atual: r.atual, venc: a.venc || r.venc || '', taxa: a.taxa === '' || a.taxa == null || (!+a.taxa && r.taxa != null) ? r.taxa ?? a.taxa : a.taxa, data: a.data || r.data || a.data, aplic: isFinite(+a.aplic) && +a.aplic ? a.aplic : r.aplic || a.aplic }); });
+      return Object.assign({}, a, r.plg ? { plg: r.plg } : {}, { atual: r.atual, venc: a.venc || r.venc || '', taxa: a.taxa === '' || a.taxa == null || (!+a.taxa && r.taxa != null) ? r.taxa ?? a.taxa : a.taxa, data: a.data || r.data || a.data, aplic: isFinite(+a.aplic) && +a.aplic ? a.aplic : r.aplic || a.aplic }); });
   });
   save(); posPrev = null; renderPosPrev(); renderCarteira();
   $('cor-msg').textContent = `${plural(nA, 'aplicação atualizada', 'aplicações atualizadas')} e ${plural(nN, 'nova cadastrada', 'novas cadastradas')}.`;
@@ -17717,6 +17724,42 @@ function bkAbrir() {
   impPop('gas', 'ok', 'Lançamentos do banco', [...res, 'A categoria vem sugerida. Nada foi salvo ainda: clique em Conferir para revisar e importar.'], 'Conferir', itens.length ? 'fat-prev' : 'ext-prev');
 }
 $('bk-abrir').addEventListener('click', bkAbrir);
+// ---------- banco2: Carteira e checkpoint pelo banco ----------
+let bkPos = false;
+function bkCartMostrar() {
+  const box = $('bk-cart'); if (!box) return; const inv = BK && Array.isArray(BK.inv) ? BK.inv : [];
+  if (!inv.length) { box.hidden = true; return; } box.hidden = false;
+  const tot = inv.reduce((s, x) => s + (+x.atual || 0), 0), bancos = [...new Set(inv.map(x => x.banco))];
+  $('bk-cart-info').textContent = `${bancos.join(', ')} · ${plural(inv.length, 'aplicação', 'aplicações')}, ${fm(tot)} líquidos · buscado em ${bkQuando(BK.em)}`;
+}
+function bkCartAbrir() {
+  const inv = BK && Array.isArray(BK.inv) ? BK.inv : []; if (!inv.length) return;
+  const ref = String(BK.em || '').slice(0, 10) || hojeISO(), grupos = {};
+  inv.forEach(x => { (grupos[x.banco] || (grupos[x.banco] = { banco: x.banco, ref, arq: 'banco', linhas: [] })).linhas.push(Object.assign({}, x)); });
+  prepPos(Object.values(grupos)); bkPos = true;
+  posPrev.bk = true; posPrev.sair = new Set(posPrev.soltas.filter(a => !ATIVO_RV[a.tipo]).map(a => a.id));   // o banco vira a fonte dessas instituições
+  renderPosPrev();
+  $('cor-msg').textContent = 'Confira as aplicações que vieram do banco: cada linha já vem ligada à sua aplicação quando o painel acha o par.';
+  $('pos-prev').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('bk-cart-abrir').addEventListener('click', bkCartAbrir);
+{ const rp = renderPosPrev; renderPosPrev = function () { const r = rp.apply(this, arguments);
+    if (posPrev && posPrev.bk && posPrev.soltas.length) { const bt = $('pos-go') && $('pos-go').closest('.btns'); if (bt) bt.insertAdjacentHTML('beforebegin', `<div class="bk-sair"><h3>Não vieram do banco</h3><p class="hint">Estão na sua Carteira, mas o banco não mostra mais: foram resgatadas, venceram ou agora aparecem quebradas em várias aplicações acima. As marcadas saem da Carteira ao aplicar.</p><ul>${posPrev.soltas.map(a => `<li><label><input type="checkbox" data-bksair="${a.id}"${posPrev.sair.has(a.id) ? ' checked' : ''}> ${esc(a.nome)} <span class="subdet">${esc(a.inst || '')}${a.venc ? ' · vence ' + a.venc.split('-').reverse().join('/') : ''} · ${fm(+a.atual || +a.aplic || 0)}</span></label></li>`).join('')}</ul></div>`); const g = $('pos-go'); if (g && posPrev.sair.size) g.textContent += ` (${plural(posPrev.sair.size, 'sai', 'saem')})`; }
+    return r; }; }
+$('pos-prev').addEventListener('change', e => { const id = e.target.dataset && e.target.dataset.bksair; if (!id || !posPrev || !posPrev.sair) return; e.stopPropagation(); if (e.target.checked) posPrev.sair.add(id); else posPrev.sair.delete(id); renderPosPrev(); }, true);
+$('pos-prev').addEventListener('click', e => {
+  if (e.target.id === 'pos-cancel') { bkPos = false; return; }
+  if (e.target.id !== 'pos-go' || !bkPos) return; bkPos = false;
+  if (posPrev && posPrev.sair && posPrev.sair.size) { const fora = posPrev.sair; state.ativos = ativos().filter(a => !fora.has(a.id)); }
+  setTimeout(() => {   // depois de aplicarPos: checkpoint já preenchido com o total da Carteira
+    const tot = Math.round(ativos().reduce((s, a) => s + (avaliar(a).atual || 0), 0)), mes = mKey(cpPendente() ? HOJE_IDX - 1 : HOJE_IDX);
+    $('imp-pop').hidden = true; const pp = $('cp-pop'); if (pp && pp.parentElement !== document.body) document.body.append(pp); cpPopAbrir(mes); $('cp-valor').value = tot;
+    $('cp-msg').textContent = `Preenchi com o total da Carteira atualizada pelo banco em ${bkQuando(BK.em)} (${fm(tot)}). Confira e salve.`;
+  }, 0);
+}, true);
+{ const rc = renderCarteira; renderCarteira = function () { const r = rc.apply(this, arguments); bkCarregar().then(bkCartMostrar); return r; }; }
+{ const bm = bkMostrar; bkMostrar = function () { const r = bm.apply(this, arguments); bkCartMostrar(); return r; }; }
+
 { const rg = renderGastos; renderGastos = function () { const r = rg.apply(this, arguments); bkCarregar(); return r; }; }
 
 // Nubank: Data, Valor, Identificador, Descrição. C6 Bank: cabeçalho do banco antes da tabela e colunas Data Lançamento, Título, Descrição, Entrada(R$), Saída(R$)
