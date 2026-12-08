@@ -8,6 +8,86 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1290x2796.png"><link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1179x2556.png"><link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1206x2622.png"><link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1320x2868.png"><link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1284x2778.png"><link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1170x2532.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1125x2436.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/splash-1242x2688.png"><link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-828x1792.png"><link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/splash-750x1334.png">
 <script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});</script></head><body>
 <title>LifeBoard</title>
+<style>
+/* olho (v428): esconder valores */
+#olhoBtn.on, [data-olho].on { color: var(--accent, #F0A46B); }
+html.lb-olho input[type="number"]:not(:focus), html.lb-olho input.num-milhar:not(:focus), html.lb-olho input[inputmode="decimal"]:not(:focus) { filter: blur(5px); }
+</style>
+<script>
+/* ---------- olho (v428): esconde na tela os valores em dinheiro, como nos apps de banco ----------
+   Troca R$ 1.234,56 por R$ •••••; "1,2 mi" e "350 mil" também viram •••••. Percentuais, quantidades e datas ficam.
+   Campos numéricos ficam borrados, menos o que está sendo editado. Nada salvo muda.
+   A escolha fica salva neste aparelho (localStorage 'painel-olho'). Botões: #olhoBtn (topo do computador) e [data-olho] (topo do celular). */
+(function () {
+  const KEY = 'painel-olho', P = '•••••';
+  let on = false;
+  const txt = new Map(), att = new Map();
+  const N = '\\d{1,3}(?:\\.\\d{3})+(?:,\\d+)?|\\d+(?:,\\d+)?';
+  const RE = new RegExp('((?:R|US)\\$|€)([\\s\\u00a0]*)([−-]?)(?:' + N + ')(?:[\\s\\u00a0](?:mil|mi|bi)(?![A-Za-zÀ-ÿ]))?|(^|[^\\w$€,.])([−-]?)(?:' + N + ')[\\s\\u00a0](?:mil|mi|bi)(?![A-Za-zÀ-ÿ])', 'g');
+  const troca = s => (!s || !/\d/.test(s)) ? s : s.replace(RE, (m, cur, esp, sg, pre, sg2) => cur ? cur + (esp || ' ') + P : pre + P);
+  const pula = n => { const p = n.parentNode; return !p || /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.nodeName) || (p.closest && p.closest('#lg-ov, #onb, #onb-aviso, #olhoBtn, [data-olho]')); };
+  function fazTexto(n) {
+    if (pula(n)) return;
+    const r = txt.get(n), v = n.nodeValue;
+    if (r && v === r.s) return;
+    const s = troca(v);
+    if (s !== v) { txt.set(n, { o: v, s }); n.nodeValue = s; } else if (r) txt.delete(n);
+  }
+  function fazAttr(el) {
+    const r = att.get(el), v = el.getAttribute('title');
+    if (v == null || (r && v === r.s)) return;
+    const s = troca(v);
+    if (s !== v) { att.set(el, { o: v, s }); el.setAttribute('title', s); } else if (r) att.delete(el);
+  }
+  function varre(raiz) {
+    if (raiz.nodeType === 3) return fazTexto(raiz);
+    if (raiz.nodeType !== 1 && raiz.nodeType !== 9) return;
+    const w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) fazTexto(n);
+    if (raiz.nodeType === 1 && raiz.hasAttribute('title')) fazAttr(raiz);
+    if (raiz.querySelectorAll) raiz.querySelectorAll('[title]').forEach(fazAttr);
+  }
+  const obs = new MutationObserver(rs => {
+    if (!on) return;
+    for (const r of rs) {
+      if (r.type === 'characterData') fazTexto(r.target);
+      else if (r.type === 'attributes') fazAttr(r.target);
+      else r.addedNodes.forEach(varre);
+    }
+  });
+  function limpa() {
+    txt.forEach((r, n) => { if (n.nodeValue === r.s) n.nodeValue = r.o; }); txt.clear();
+    att.forEach((r, el) => { if (el.getAttribute('title') === r.s) el.setAttribute('title', r.o); }); att.clear();
+  }
+  const SV = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">';
+  const ABERTO = SV + '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const FECHADO = SV + '<path d="M3.5 9.5C5.3 11.6 8.3 13.5 12 13.5s6.7-1.9 8.5-4"/><path d="M6.2 12.2 4.6 14.4M10 13.4l-.6 2.6M14 13.4l.6 2.6M17.8 12.2l1.6 2.2"/></svg>';
+  const rotulo = () => on ? 'Mostrar valores' : 'Esconder valores';
+  window.lbOlhoBtn = cls => `<button type="button" class="${cls}" data-olho aria-pressed="${on}" aria-label="${rotulo()}" title="${rotulo()}">${on ? FECHADO : ABERTO}</button>`;
+  function pintaBotoes() {
+    document.querySelectorAll('#olhoBtn, [data-olho]').forEach(b => {
+      b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', rotulo()); b.title = rotulo();
+      b.classList.toggle('on', on); b.innerHTML = on ? FECHADO : ABERTO;
+    });
+  }
+  function aplica(liga) {
+    on = liga;
+    document.documentElement.classList.toggle('lb-olho', on);
+    pintaBotoes();
+    if (on) { obs.observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['title'] }); varre(document.body); }
+    else { obs.disconnect(); limpa(); }
+  }
+  window.lbOlho = function (liga) {
+    if (liga === undefined) liga = !on;
+    try { liga ? localStorage.setItem(KEY, '1') : localStorage.removeItem(KEY); } catch (e) {}
+    aplica(liga);
+  };
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#olhoBtn, [data-olho]'); if (b) { e.preventDefault(); e.stopPropagation(); window.lbOlho(); } }, true);
+  let salvo = false; try { salvo = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  const ini = () => aplica(salvo);
+  if (document.body) ini(); else document.addEventListener('DOMContentLoaded', ini);
+})();
+</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2827,7 +2907,7 @@ body.ct-modal { overflow: hidden; }
 
 
 <nav class="sidebar" aria-label="Módulos">
-  <div class="side-logo"><div class="box lb" title="Ir para os módulos" data-home role="link" tabindex="0"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><mask id="lb-furo"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/><circle cx="50" cy="50" r="9" fill="#000"/></mask><g mask="url(#lb-furo)"><path d="M50 50 L51.33 12.02 A38 38 0 0 1 85.71 37.00 Z" fill="#5B8DEF"/><path d="M50 50 L86.53 39.53 A38 38 0 0 1 73.40 79.94 Z" fill="#F0A46B" transform="translate(6.66 2.16)"/><path d="M50 50 L71.25 81.50 A38 38 0 0 1 28.75 81.50 Z" fill="#EE6C4D"/><path d="M50 50 L26.60 79.94 A38 38 0 0 1 13.47 39.53 Z" fill="#3FB58A"/><path d="M50 50 L14.29 37.00 A38 38 0 0 1 48.67 12.02 Z" fill="#8E7CF0"/></g></svg></div><div class="side-nome" data-home role="link" tabindex="0" title="Ir para os módulos"><b>Jogo da Vida (Real)</b><span id="side-quem"></span><span id="side-pts" class="side-pts" hidden></span></div><div class="side-acoes"><button type="button" class="sino pess-sino" id="pess-sino" aria-label="Seus avisos" aria-expanded="false" aria-haspopup="dialog" title="Seus avisos: checkpoint da semana, lembretes da Agenda e alertas de preço"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="sino-n" id="pess-n" hidden></span></button><button type="button" class="sino" id="sino" data-sodono hidden aria-label="Atualizações das bases" title="Atualizações das bases: como foram as rotinas que buscam preços e dados" aria-expanded="false" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="11" cy="5.5" rx="7" ry="2.5"/><path d="M4 5.5v6c0 1.4 3.1 2.5 7 2.5M18 5.5v4"/><path d="M4 11.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="M20.5 14.5a4 4 0 1 0-.4 4.3M20.6 12.3v2.4h-2.4"/></svg><span class="sino-n" id="sino-n" hidden></span></button></div></div>
+  <div class="side-logo"><div class="box lb" title="Ir para os módulos" data-home role="link" tabindex="0"><svg viewBox="0 0 100 100" width="34" height="34" aria-hidden="true"><mask id="lb-furo"><rect x="-10" y="-10" width="120" height="120" fill="#fff"/><circle cx="50" cy="50" r="9" fill="#000"/></mask><g mask="url(#lb-furo)"><path d="M50 50 L51.33 12.02 A38 38 0 0 1 85.71 37.00 Z" fill="#5B8DEF"/><path d="M50 50 L86.53 39.53 A38 38 0 0 1 73.40 79.94 Z" fill="#F0A46B" transform="translate(6.66 2.16)"/><path d="M50 50 L71.25 81.50 A38 38 0 0 1 28.75 81.50 Z" fill="#EE6C4D"/><path d="M50 50 L26.60 79.94 A38 38 0 0 1 13.47 39.53 Z" fill="#3FB58A"/><path d="M50 50 L14.29 37.00 A38 38 0 0 1 48.67 12.02 Z" fill="#8E7CF0"/></g></svg></div><div class="side-nome" data-home role="link" tabindex="0" title="Ir para os módulos"><b>Jogo da Vida (Real)</b><span id="side-quem"></span><span id="side-pts" class="side-pts" hidden></span></div><div class="side-acoes"><button type="button" class="sino" id="olhoBtn" data-olho aria-pressed="false" aria-label="Esconder valores" title="Esconder valores"></button><button type="button" class="sino pess-sino" id="pess-sino" aria-label="Seus avisos" aria-expanded="false" aria-haspopup="dialog" title="Seus avisos: checkpoint da semana, lembretes da Agenda e alertas de preço"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="sino-n" id="pess-n" hidden></span></button><button type="button" class="sino" id="sino" data-sodono hidden aria-label="Atualizações das bases" title="Atualizações das bases: como foram as rotinas que buscam preços e dados" aria-expanded="false" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="11" cy="5.5" rx="7" ry="2.5"/><path d="M4 5.5v6c0 1.4 3.1 2.5 7 2.5M18 5.5v4"/><path d="M4 11.5v6c0 1.4 3.1 2.5 7 2.5"/><path d="M20.5 14.5a4 4 0 1 0-.4 4.3M20.6 12.3v2.4h-2.4"/></svg><span class="sino-n" id="sino-n" hidden></span></button></div></div>
   <div class="nav">
     <div class="nav-modh" id="nav-modh"><button type="button" class="nav-voltar" data-tab="modulos"><span aria-hidden="true">‹</span> Todos os módulos</button><div class="nav-modwrap"><button type="button" class="nav-modbox" id="nav-modbox" aria-haspopup="true" aria-expanded="false" aria-controls="nav-mod-pop"><span class="ic" id="nav-mod-ic" aria-hidden="true"></span><span class="tx"><span class="l">Você está em</span><span class="nm" id="nav-mod-nome"></span></span><span class="car" aria-hidden="true">▾</span></button><div class="nav-modpop" id="nav-mod-pop" role="menu" aria-label="Trocar de módulo" hidden></div></div></div>
     <div class="nav-tools"><button type="button" id="nav-recolher">Recolher todos</button><button type="button" id="nav-abrir">Abrir todos</button></div>
@@ -5613,7 +5693,7 @@ html[data-lb="a"] .sec-tog:hover,html[data-lb="a"] .sec-tog:focus-visible{border
     return new Promise(resolve => { const { data } = sb.auth.onAuthStateChange(async (ev) => { if (ev !== 'PASSWORD_RECOVERY') return; const s = prompt('Digite a nova senha (mínimo 8 caracteres):'); if (s && s.length >= 8) { const { error } = await sb.auth.updateUser({ password: s }); alert(error ? 'Não deu para trocar a senha: ' + error.message : 'Senha trocada.'); } }); resolve(data); });
   }
   // ---------- rodapé: compartilhar, administração e sair ----------
-  const SITE_V = 313;
+  const SITE_V = 331;
   const escH = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const dataBR = v => v ? new Date(v).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit' }) : '–';
   const css2 = `.side-foot .r{flex-wrap:wrap}.side-foot .lg-acoes{margin-left:auto;display:inline-flex;gap:10px}
@@ -23720,7 +23800,7 @@ function renderCfgObj() {
     top.innerHTML = (raiz ? '' : `<button type="button" class="cb" data-celvoltar aria-label="Voltar">${ico(I.voltar)}</button>`) +
       (k === 'inicio' ? `<div class="tt"><span class="logo" role="img" aria-label="LifeBoard">${window.__LB_WM || 'LifeBoard'}</span></div>` : `<div class="tt"><small><i></i>${E(crumb)}</small><b>${E(tit)}</b></div>`) +
       (guiaChave() ? `<button type="button" class="cb" data-celguia aria-label="Guia desta tela">${ico(I.guia)}</button>` : '') +
-      `<button type="button" class="cb" data-celsino aria-label="${n ? 'Seus avisos: ' + E(n) + ' novos' : 'Seus avisos'}">${ico(I.sino)}${n ? `<span class="dot">${E(n)}</span>` : ''}</button>`;
+      (window.lbOlhoBtn ? window.lbOlhoBtn('cb') : '') + `<button type="button" class="cb" data-celsino aria-label="${n ? 'Seus avisos: ' + E(n) + ' novos' : 'Seus avisos'}">${ico(I.sino)}${n ? `<span class="dot">${E(n)}</span>` : ''}</button>`;
   }
   function pintaNav() { const a = aba(); nav.innerHTML = [['inicio', 'Início', I.casa], ['resumo', 'Resumo', I.res], ['fin', 'Finanças', I.fin], ['missoes', 'Missões', I.mis], ['mais', 'Mais', I.mais]]
     .map(([id, l, ic]) => `<button type="button" data-celnav="${id}"${a === id ? ' aria-current="page"' : ''}><span class="nb">${ico(ic)}</span>${l}</button>`).join(''); }
